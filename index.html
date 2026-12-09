@@ -382,7 +382,7 @@
 
 <header class="hero">
   <div class="container">
-    <div class="sprint-pill"><span class="sprint-dot"></span>Sprint 3 Complete &middot; Live Research Progress</div>
+    <div class="sprint-pill"><span class="sprint-dot"></span>Sprint 4 Complete &middot; Live Research Progress</div>
     <h1 class="publication-title">PhotoPlace: Real-Time Photorealistic &amp; Collision-Aware 3D Furniture Placement</h1>
     <p class="publication-subtitle">
       Turning ~10 sparse phone photos into a 26-second metric 3D digital twin with language- &amp; lighting-aware placement,
@@ -396,7 +396,7 @@
       <a class="btn-pill secondary" href="#failures" onclick="switchTab('failures')">Failure Cases</a>
       <a class="btn-pill secondary" href="PROGRESS_LOG.md">Plain-Text Log</a>
     </div>
-    <div class="status-note">Last updated: December 08, 2026 &middot; Smooth elliptical orbital videos play strictly on mouse hover (zero autoplay).</div>
+    <div class="status-note">Last updated: December 09, 2026 &middot; Smooth elliptical orbital videos play strictly on mouse hover (zero autoplay).</div>
   </div>
 </header>
 
@@ -536,6 +536,38 @@
             <span class="hover-badge">Hover to play</span>
           </div>
           <figcaption><strong>Live Gesture Drag &amp; Collision Blocking (Instant Mode):</strong> Dragging an Amazon chair across a real lounge. Status turns <strong style="color:#15803d;">Green</strong> on open floor and <strong style="color:#b91c1c;">Red</strong> whenever blocked by existing furniture while lighting updates in 0.03 ms.</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/orbit_07ff1c45bb_cluttered_multi.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 4 Tight-Clutter Multi-Asset Orbit (<code>07ff1c45bb</code>):</strong> 4 diverse non-chair items (Wall Bookshelf, Wood Side Table, Floor Lamp, Planter) tightly packed amidst real chairs (<strong>8.1 cm</strong> mean GT clearance, 4/4 collision-free) with crisp foreground chair occlusion!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/dynamic_astrotoy_9071e139d9_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 4 Dynamic Walking Toy in Live 3DGRUT (<code>9071e139d9</code>, 15.1 FPS):</strong> Articulated AstroToy walks, leaps, and kicks a bouncing space ball across walnut hardwood (Qwen &mu;=0.40) via <strong>4.1 ms OptiX BVH refitting</strong> with moving shadows, glossy reflections &amp; real sofa occlusion!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/dynamic_astrotoy_07ff1c45bb_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 4 Dynamic Walking Toy in Cluttered Room (<code>07ff1c45bb</code>, 12.3 FPS):</strong> AstroToy kicks the space ball down a narrow carpeted aisle (Qwen &mu;=0.88) and hops behind real red conference chairs with soft shadows and crisp occlusion.</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/furniture_ricochet_collision_demo.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 4 Zero-Penetration Phone AR Ricochet Physics (<code>0.77 ms</code>):</strong> Proves (1) elastic ricochet off real room clutter (<strong>0.00 cm penetration</strong>), (2) furniture-to-furniture bounce off pinned items, and (3) smart tabletop snapping for compact decor!</figcaption>
         </div>
       </div>
     </div>
@@ -874,6 +906,42 @@
         <figure><img src="assets/figures/digital_twin_benchmark.png" alt="Digital Twin Benchmark"><figcaption>MapAnything cuts metric 3D reconstruction error 18&times; over VGGT and ~3&times; over raw iPhone LiDAR.</figcaption></figure>
       </div>
     </div>
+
+    <!-- Results 7: Sprint 4 Tight-Clutter Stress Tests, 3-Engine Phone Physics & Dynamic Articulated Toy -->
+    <div class="section-block">
+      <h2 class="title">7. Sprint 4: Tight-Clutter Multi-Room Stress Tests, 3-Engine Physics &amp; Dynamic Walking Toy <span class="badge-new">NEW</span></h2>
+      <p>
+        Moving decisively beyond lone chairs in open space, we verified our 3D collision meshes &amp; segmentation by tightly packing <strong>2&ndash;4 diverse non-chair categories</strong>
+        (bookshelves, desks, side/coffee tables, ottomans, benches, cabinets, floor lamps, planters) amidst real clutter across <strong>9 diverse rooms spanning all 3 datasets</strong>
+        (<strong>12/12 GT collision-free</strong> in <code>3DGRUT</code> at <code>6.2&ndash;10.2 cm</code> mean clearance!), benchmarked <strong>3 real physics engines</strong> for our Live Phone AR WebXR PWA
+        (<code>PhotoPlace OBB-SDF</code> vs. <code>PyBullet 3D</code> vs. <code>Skild AI Steel / Newton 1.8 GPU</code>), and demonstrated <strong>dynamic articulated walking toys + interactive bouncing props</strong>
+        with moving shadows &amp; glossy reflections via <strong>4.1 ms in-place OptiX BVH refitting</strong>.
+      </p>
+
+      <figure style="margin-bottom:18px;"><img src="assets/figures/cluttered_6room_multiasset_gallery.png" alt="6-Room Tight-Clutter Gallery"><figcaption><strong>6-Room Cross-Dataset Tight-Clutter Gallery (ScanNet v2, ScanNet++, ARKitScenes Val):</strong> Non-chair multi-asset staging at <code>6&ndash;26 cm</code> clearance amidst real room clutter, including 7 cm low-clutter shoe avoidance and foreground chair Z-occlusion.</figcaption></figure>
+
+      <figure style="margin-bottom:16px;"><img src="assets/figures/cluttered_multi_3dgrut_07ff1c45bb.png" alt="Cluttered 3DGRUT 07ff1c45bb"><figcaption><strong>Cluttered 3DGRUT Stress Test &mdash; Conference Room (<code>07ff1c45bb</code>):</strong> 4 diverse non-chair items (Wall Bookshelf 9 cm, Wood Side Table 11 cm, Floor Lamp 4 cm, Planter 8 cm; <strong>4/4 GT collision-free</strong>) tightly packed with crisp foreground red-chair occlusion.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/cluttered_multi_3dgrut_acd69a1746.png" alt="Cluttered 3DGRUT acd69a1746"><figcaption><strong>Cluttered 3DGRUT Stress Test &mdash; Multi-Desk Office (<code>acd69a1746</code>):</strong> Compact Desk (10 cm), Fabric Ottoman (5 cm), Tall Floor Lamp (6 cm), and Planter (4 cm) neatly wedged into narrow office aisles (<strong>6.2 cm mean GT clearance</strong>).</figcaption></figure>
+      <figure style="margin-bottom:18px;"><img src="assets/figures/cluttered_multi_3dgrut_9071e139d9.png" alt="Cluttered 3DGRUT 9071e139d9"><figcaption><strong>Cluttered 3DGRUT Stress Test &mdash; Hardwood Lounge (<code>9071e139d9</code>):</strong> Lounge Ottoman (7 cm), Coffee Table (11 cm), Bench (14 cm), and Floor Lamp (8 cm) with glossy walnut hardwood reflections and soft shadows.</figcaption></figure>
+
+      <h3 class="subtitle">Live Phone AR Physics Benchmark: PhotoPlace OBB-SDF vs. PyBullet 3D vs. Skild AI Steel (Newton 1.8 GPU)</h3>
+      <details open>
+        <summary>View 3-Engine Physics Deployment Tradeoff Table (Measured on RTX A5000 across 3 ScanNet++ Rooms)</summary>
+        <table>
+          <thead><tr><th>Physics Engine Backend</th><th>Room Setup (Cold / Warm) &darr;</th><th>Step Latency (30 Hz, 4 substeps) &darr;</th><th>Max Rate &uarr;</th><th>Max Clutter Penetration &darr;</th><th>Peak Ricochet &uarr;</th><th>GPU Contention w/ 3DGRUT</th></tr></thead>
+          <tbody>
+            <tr class="best"><td><code>PhotoPlace OBB-SDF Ricochet (Ours, Default)</code></td><td><strong>0.02 s / 0.02 s</strong></td><td><strong>0.77 ms</strong> (p95 1.19 ms)</td><td><strong>1,323 Hz</strong></td><td><strong>0.00 cm</strong></td><td><strong>2.51 m/s</strong></td><td><strong>Zero</strong> (CPU only)</td></tr>
+            <tr><td><code>PyBullet 3D Rigid-Body (CPU Bullet)</code></td><td>0.14 s / 0.14 s</td><td>1.03 ms (p95 1.22 ms)</td><td>1,041 Hz</td><td>2.37 cm (voxel slop)</td><td>1.89 m/s</td><td>Zero (CPU only)</td></tr>
+            <tr><td><code>Skild AI Steel (Newton 1.8, RTX A5000 GPU)</code></td><td>109.3 s cold / 0.40 s warm</td><td>14.22 ms (p95 14.62 ms)</td><td>70 Hz</td><td>2.37 cm (voxelized)</td><td>0.78 m/s</td><td>High (Warp sync per substep)</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <figure style="margin-bottom:18px;"><img src="assets/figures/physics_3backend_benchmark.png" alt="3-Engine Physics Benchmark"><figcaption><strong>Why PhotoPlace OBB-SDF Wins Single-Room Live Phone AR Deployment:</strong> Skild Steel excels at 1,000+ batched RL environments, whereas for 1 live phone room host&harr;GPU substep sync makes it 18.5&times; slower (14.2 ms vs. 0.77 ms). PhotoPlace OBB-SDF guarantees strictly <strong>0.00 cm penetration</strong> with lively ricochet, pinned-item bounce, and zero GPU contention!</figcaption></figure>
+
+      <h3 class="subtitle">Dynamic Articulated Walking Toy &amp; Interactive Props in Real-Time 3DGRUT (4.1 ms OptiX BVH Refit)</h3>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/dynamic_astrotoy_9071e139d9_3dgrut.png" alt="Dynamic AstroToy Walnut Lounge"><figcaption><strong>Dynamic Walking Toy on Walnut Hardwood (<code>9071e139d9</code>, 15.1 FPS, 4.14 ms BVH refit):</strong> AstroToy walks, kicks the checkered space ball, hops in mid-air with moving shadows + glossy wood reflections, and ducks cleanly behind the real grey sofa (Qwen &mu;=0.40, e=0.40).</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/dynamic_astrotoy_07ff1c45bb_3dgrut.png" alt="Dynamic AstroToy Carpet Conference Room"><figcaption><strong>Dynamic Walking Toy in Crowded Carpeted Room (<code>07ff1c45bb</code>, 12.3 FPS, 4.11 ms BVH refit):</strong> High-friction carpet braking (Qwen &mu;=0.88, e=0.18), crisp mid-kick pose, mid-air leap beside real red chairs, and exact foreground chair occlusion!</figcaption></figure>
+    </div>
   </div>
 
   <!-- ==================== TAB 4: FAILURE CASES ==================== -->
@@ -935,13 +1003,13 @@
       <div class="scrum-banner">
         <div>
           <h3>PhotoPlace Experiment Scrum Board</h3>
-          <div style="font-size:0.88rem;color:#4b5563;">A quick, visual bird's-eye flow of everything we tested across Sprints 1&ndash;3 &mdash; what made the paper, what just landed overnight, what's up next, and what we honestly dropped!</div>
+          <div style="font-size:0.88rem;color:#4b5563;">A quick, visual bird's-eye flow of everything we tested across Sprints 1&ndash;4 &mdash; what made the paper, what just shipped in Sprint 4, what's strictly next for submission, and what we honestly dropped!</div>
         </div>
         <div class="scrum-counters">
-          <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">6 Shipped &amp; Proven</span>
-          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">6 Sprint 3 Fresh Wins</span>
-          <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">3 Next Up</span>
-          <span class="scrum-chip" style="background:#fecdd3;color:#881337;">5 Tried &amp; Dropped</span>
+          <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">9 Shipped &amp; Proven</span>
+          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">5 Sprint 4 Fresh Wins</span>
+          <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">3 Paper Finalization</span>
+          <span class="scrum-chip" style="background:#fecdd3;color:#881337;">6 Tried &amp; Dropped</span>
         </div>
       </div>
 
@@ -987,67 +1055,61 @@
           </div>
         </div>
 
-        <!-- Column 2: Sprint 3 Fresh Wins -->
+        <!-- Column 2: Sprint 4 Fresh Wins -->
         <div class="scrum-col col-s3">
-          <div class="scrum-col-head"><span>Sprint 3 Fresh Wins</span><span>6</span></div>
+          <div class="scrum-col-head"><span>Sprint 4 Fresh Wins</span><span>5</span></div>
 
           <div class="sticky-card">
-            <div class="sticky-title">97-Task Official PlaceIt3D Head-to-Head</div>
-            <p class="sticky-body">Benchmarked across all 16 overlapping real ScanNet v2 rooms + 5 close baselines (end-to-end &amp; decoupled same-pose).</p>
-            <div class="sticky-tags"><span class="stag hot">2.4&times; Sunlit</span><span class="stag">95% CIs</span></div>
+            <div class="sticky-title">Tight-Clutter 9-Room Multi-Asset Stress Tests</div>
+            <p class="sticky-body">Packed 2&ndash;4 non-chair categories tightly (6&ndash;10 cm GT clearance, 12/12 valid in 3DGRUT) across ScanNet v2, ScanNet++, and ARKitScenes!</p>
+            <div class="sticky-tags"><span class="stag hot">12/12 Tight Fit</span><span class="stag">3 Datasets</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Reason2Relight-Lite (Qwen 7B &amp; 30B)</div>
-            <p class="sticky-body">Zero-API local VLM + zero-centered 3D voxel material fusion beats Nie&szlig;ner's IIF (CVPR'26) on Albedo, Roughness &amp; Metallic RMSE!</p>
-            <div class="sticky-tags"><span class="stag hot">3.4&times; Lower Metal Err</span><span class="stag">$0 Local</span></div>
+            <div class="sticky-title">Installable Phone AR PWA (WebXR + HTTPS)</div>
+            <p class="sticky-body">1-command HTTPS mobile app (Android ARCore WebXR + iOS rear cam), 12 Amazon ABO GLBs, live 6-photo GPU scan &amp; CC0 rigged toys!</p>
+            <div class="sticky-tags"><span class="stag hot">Phone Live</span><span class="stag">Zero App Store</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">PhotoPlace-AnySplat (IsoReg)</div>
-            <p class="sticky-body">Fine-tuned 32.8M head on 24 &amp; 60 ARKitScenes rooms: needles slashed 135&times;, streaks gone, +18% faster OptiX 3DGRUT!</p>
-            <div class="sticky-tags"><span class="stag hot">60.6 FPS (+18%)</span><span class="stag">26 s Setup</span></div>
+            <div class="sticky-title">Zero-Penetration Ricochet Physics (0.77 ms)</div>
+            <p class="sticky-body">Hard OBB-SDF non-penetration (0.00 cm pen), arcade ricochet, pinned-item bounce, Android haptics &amp; smart tabletop snapping!</p>
+            <div class="sticky-tags"><span class="stag hot">0.00 cm Pen</span><span class="stag">1,323 Hz</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Glossy Hardwood Floor Reflections</div>
-            <p class="sticky-body">VLM floor roughness selectively activates OptiX planar Fresnel reflections on satin wood (13% alpha) while skipping matte carpet in 0.03 ms.</p>
-            <div class="sticky-tags"><span class="stag hot">Auto Material</span><span class="stag">0.0000 Leak</span></div>
+            <div class="sticky-title">3-Engine Physics Benchmark (+Skild Steel)</div>
+            <p class="sticky-body">Head-to-head on RTX A5000: OBB-SDF (0.77 ms) beats PyBullet (1.03 ms) and Skild Steel / Newton 1.8 (14.22 ms) by 18.5&times; for 1-room AR!</p>
+            <div class="sticky-tags"><span class="stag hot">18.5&times; Faster</span><span class="stag">0 GPU Conflict</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Smooth C&sup;&infin; Elliptical Orbits</div>
-            <p class="sticky-body">Replaced jittery circular pans with collision-free closed parametric 3D ellipses across all 3 ScanNet++ rooms.</p>
-            <div class="sticky-tags"><span class="stag hot">0.56 mm Jerk</span><span class="stag">Silky Video</span></div>
-          </div>
-
-          <div class="sticky-card">
-            <div class="sticky-title">ARKitScenes Val + Blind 2AFC Judge</div>
-            <p class="sticky-body">Zero-shot transfer to unseen iPhone rooms across 4 furniture categories + symmetric AB/BA Qwen3-VL-30B blind 2AFC study!</p>
-            <div class="sticky-tags"><span class="stag hot">3 Datasets</span><span class="stag">4 Categories</span></div>
+            <div class="sticky-title">Dynamic Walking Toy in Live 3DGRUT</div>
+            <p class="sticky-body">Fixed-topology UV-PBR AstroToy + kicking/bouncing ball + Qwen floor physics via 4.1 ms OptiX BVH refit at 12&ndash;15 FPS!</p>
+            <div class="sticky-tags"><span class="stag hot">4.1 ms BVH</span><span class="stag">15.1 FPS</span></div>
           </div>
         </div>
 
-        <!-- Column 3: Next Up / Paper Polish -->
+        <!-- Column 3: Next Up / Paper Finalization -->
         <div class="scrum-col col-next">
-          <div class="scrum-col-head"><span>Next Up / Polish</span><span>3</span></div>
+          <div class="scrum-col-head"><span>Paper Finalization</span><span>3</span></div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Human 2AFC Perceptual Study</div>
-            <p class="sticky-body">Complement our automated Qwen3-VL-30B blind 2AFC proxy with 20&ndash;30 human raters across static &amp; elliptical orbit clips.</p>
-            <div class="sticky-tags"><span class="stag todo">Paper Ready</span><span class="stag">Human Study</span></div>
+            <div class="sticky-title">Human 2AFC Perceptual Study (20&ndash;30 Raters)</div>
+            <p class="sticky-body">Complement our automated Qwen3-VL-30B blind 2AFC proxy with real human raters on static &amp; elliptical orbit clips.</p>
+            <div class="sticky-tags"><span class="stag todo">High Paper ROI</span><span class="stag">Human Study</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Live iPhone-to-GPU Wi-Fi Demo</div>
-            <p class="sticky-body">Stream real handheld ARKit frames to workstation GPU running 26 s onboarding + 25 FPS Material- &amp; Shadow-Aware 3DGRUT.</p>
-            <div class="sticky-tags"><span class="stag todo">Video Demo</span><span class="stag">Live ARKit</span></div>
+            <div class="sticky-title">Live Handheld Phone Teaser Recording</div>
+            <p class="sticky-body">Screen-record your Android phone running <code>launch_phone_ar_demo.sh</code> in a real room (furniture ricochet + AstroToy walking) for the paper teaser!</p>
+            <div class="sticky-tags"><span class="stag todo">Video Demo</span><span class="stag">Ready Today</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Multi-Room &amp; Multi-Floor Planes</div>
-            <p class="sticky-body">Connected-component local floor-plane segmentation so loft stairwells and multi-room scans ground assets on the active landing.</p>
-            <div class="sticky-tags"><span class="stag todo">Robustness</span><span class="stag">Open Edge Case</span></div>
+            <div class="sticky-title">Meta LoopMap + ARKit Sim(3) Ablation</div>
+            <p class="sticky-body">Once HF manual access to <code>facebook/loopmap</code> is approved, benchmark 1-table SfM ablation (MapAnything vs LoopMap+Sim3) on multi-room scans.</p>
+            <div class="sticky-tags"><span class="stag todo">Optional Ablation</span><span class="stag">Needs HF Gate</span></div>
           </div>
         </div>
 
@@ -1209,9 +1271,25 @@
       <p>Plain-English log of every sprint's goals, experiments, and quantitative takeaways (also mirrored at <a href="PROGRESS_LOG.md">PROGRESS_LOG.md</a>).</p>
       <pre class="log-box"># PhotoPlace Research Progress Log
 
-Last updated: December 08, 2026
+Last updated: December 09, 2026
 
-## Update 3 (December 08, 2026) - Sprint 3: Official PlaceIt3D Head-to-Head, Reason2Relight-Lite (Qwen 7B &amp; 30B), PhotoPlace-AnySplat (+18% RT), Glossy Reflections &amp; ARKitScenes Val
+## Update 4 (December 09, 2026) - Sprint 4: Tight-Clutter Multi-Room Stress Tests, Live Phone AR PWA + 3-Engine Physics Benchmark, &amp; Dynamic Articulated Toy in 3DGRUT
+
+### Goal
+Directly stress-test PhotoPlace beyond single chairs in open space: (1) tightly pack 2-4 diverse non-chair furniture categories amidst real room clutter across all 3 datasets, (2) build an installable Android Chrome WebXR + iOS fallback Phone AR PWA with real-time zero-penetration ricochet collision physics &amp; benchmark 3 physics engines (PhotoPlace OBB-SDF vs PyBullet 3D vs Skild AI Steel / Newton 1.8 GPU), and (3) prove dynamic articulated toy locomotion + Qwen surface physics + interactive bouncing ball in live NVIDIA 3DGRUT via in-place OptiX BVH refitting.
+
+### What We Tested &amp; Found
+1. **Tight-Clutter Multi-Furniture Stress Tests (9 Diverse Rooms Across 3 Datasets):**
+   - **3DGRUT Tight-Clutter Multi-Asset Showcase:** Packed 4 diverse non-chair assets per room (Bookshelf, Side/Coffee Table, Compact Desk, Ottoman, Bench, Floor Lamp, Planter) across 3 ScanNet++ rooms (`07ff1c45bb`: 4/4 GT valid, 8.1 cm mean clearance; `acd69a1746`: 4/4 GT valid, 6.2 cm; `9071e139d9`: 4/4 GT valid, 10.2 cm) — 12/12 tight insertions with zero clipping and crisp foreground occlusion across smooth elliptical orbits.
+   - **6-Room Cross-Dataset Gallery:** Packed 2-3 non-chair items tightly (6-26 cm clearance) across ScanNet v2 (`scene0046_00`, `scene0011_01`, `scene0050_00`, `scene0084_00`), ScanNet++ (`1b75758486`), and ARKitScenes Val (`41069021`) with 7 cm low-clutter shoe detection &amp; Z-buffer occlusion.
+2. **Live Phone AR Installable PWA &amp; 3-Engine Physics Benchmark (RTX A5000, 3 ScanNet++ Rooms):**
+   - Built a 1-command HTTPS PWA (`scripts/launch_phone_ar_demo.sh` via `cloudflared`) supporting Android Chrome native WebXR `immersive-ar` + iOS rear-camera fallback, 12 Amazon ABO `.glb` items, live 6-photo MapAnything GPU room scanning, CC0 rigged dynamic toys (`RobotExpressive.glb`, `Fox.glb`, `CesiumMan.glb`), arcade ricochet non-penetration physics, furniture-to-furniture collisions, Android haptics, impact shockwave ripples, and smart tabletop snapping.
+   - **3-Engine Physics Benchmark:** PhotoPlace OBB-SDF (`0.77 ms/step`, `1,323 Hz`, `0.02 s` setup, **`0.00 cm` max penetration**, 0 MB GPU contention) vs. PyBullet 3D (`1.03 ms/step`, `0.14 s` setup, `2.37 cm` voxel slop) vs. Skild AI Steel / Newton 1.8 GPU (`14.22 ms/step`, `109.3 s` cold Warp JIT / `0.40 s` warm, `2.37 cm` voxel slop). OBB-SDF is 18.5x faster than Steel for single-room live phone AR with zero GPU contention against 3DGRUT!
+3. **Dynamic Articulated Walking Toy ("AstroToy") + Qwen Surface Physics in Real-Time 3DGRUT:**
+   - Using fixed-topology UV-textured PBR meshes + in-place OptiX BVH refitting (`rebuild_bvh_if_needed(force=True, rebuild=False)` = **4.11-4.14 ms/frame**!), AstroToy walks, hops, and kicks an interactive checkered space ball with moving floor shadows, glossy hardwood reflections, and foreground sofa/chair occlusion at **15.1 FPS** on walnut hardwood (`9071e139d9`, Qwen μ=0.40) and **12.3 FPS** on carpet (`07ff1c45bb`, Qwen μ=0.88).
+---
+
+## Update 3 (December 09, 2026) - Sprint 3: Official PlaceIt3D Head-to-Head, Reason2Relight-Lite (Qwen 7B &amp; 30B), PhotoPlace-AnySplat (+18% RT), Glossy Reflections &amp; ARKitScenes Val
 
 ### Goal
 Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark directly head-to-head against official PlaceIt3D (ICCV'25) plus 5 close baselines on official PlaceIt3D ScanNet v2 scenes and ScanNet++, (2) evaluate VLM-guided 3D material inference (Reason2Relight-Lite with local Qwen2.5-VL-7B &amp; Qwen3-VL-30B-A3B) against Matthias Niessner's IIF (CVPR'26) and Marigold-IID, (3) fine-tune indoor scale-regularized PhotoPlace-AnySplat for &lt;30s artifact-free 3DGRUT onboarding, (4) upgrade Shadow-Aware 3DGRUT with material-conditioned glossy hardwood reflections and C-infinity smooth elliptical orbits, and (5) test zero-shot generalization on unseen ARKitScenes Validation iPhone rooms across 4 furniture categories.
@@ -1265,7 +1343,7 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
 
 <footer>
   <div class="container">
-    PhotoPlace3D &middot; Layout adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> &middot; Updated December 08, 2026
+    PhotoPlace3D &middot; Layout adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> &middot; Updated December 09, 2026
   </div>
 </footer>
 

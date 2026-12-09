@@ -1,8 +1,24 @@
 # PhotoPlace Research Progress Log
 
-Last updated: December 08, 2026
+Last updated: December 09, 2026
 
-## Update 3 (December 08, 2026) - Sprint 3: Official PlaceIt3D Head-to-Head, Reason2Relight-Lite (Qwen 7B & 30B), PhotoPlace-AnySplat (+18% RT), Glossy Reflections & ARKitScenes Val
+## Update 4 (December 09, 2026) - Sprint 4: Tight-Clutter Multi-Room Stress Tests, Live Phone AR PWA + 3-Engine Physics Benchmark, & Dynamic Articulated Toy in 3DGRUT
+
+### Goal
+Directly stress-test PhotoPlace beyond single chairs in open space: (1) tightly pack 2-4 diverse non-chair furniture categories amidst real room clutter across all 3 datasets, (2) build an installable Android Chrome WebXR + iOS fallback Phone AR PWA with real-time zero-penetration ricochet collision physics & benchmark 3 physics engines (PhotoPlace OBB-SDF vs PyBullet 3D vs Skild AI Steel / Newton 1.8 GPU), and (3) prove dynamic articulated toy locomotion + Qwen surface physics + interactive bouncing ball in live NVIDIA 3DGRUT via in-place OptiX BVH refitting.
+
+### What We Tested & Found
+1. **Tight-Clutter Multi-Furniture Stress Tests (9 Diverse Rooms Across 3 Datasets):**
+   - **3DGRUT Tight-Clutter Multi-Asset Showcase:** Packed 4 diverse non-chair assets per room (Bookshelf, Side/Coffee Table, Compact Desk, Ottoman, Bench, Floor Lamp, Planter) across 3 ScanNet++ rooms (`07ff1c45bb`: 4/4 GT valid, 8.1 cm mean clearance; `acd69a1746`: 4/4 GT valid, 6.2 cm; `9071e139d9`: 4/4 GT valid, 10.2 cm) — 12/12 tight insertions with zero clipping and crisp foreground occlusion across smooth elliptical orbits.
+   - **6-Room Cross-Dataset Gallery:** Packed 2-3 non-chair items tightly (6-26 cm clearance) across ScanNet v2 (`scene0046_00`, `scene0011_01`, `scene0050_00`, `scene0084_00`), ScanNet++ (`1b75758486`), and ARKitScenes Val (`41069021`) with 7 cm low-clutter shoe detection & Z-buffer occlusion.
+2. **Live Phone AR Installable PWA & 3-Engine Physics Benchmark (RTX A5000, 3 ScanNet++ Rooms):**
+   - Built a 1-command HTTPS PWA (`scripts/launch_phone_ar_demo.sh` via `cloudflared`) supporting Android Chrome native WebXR `immersive-ar` + iOS rear-camera fallback, 12 Amazon ABO `.glb` items, live 6-photo MapAnything GPU room scanning, CC0 rigged dynamic toys (`RobotExpressive.glb`, `Fox.glb`, `CesiumMan.glb`), arcade ricochet non-penetration physics, furniture-to-furniture collisions, Android haptics, impact shockwave ripples, and smart tabletop snapping.
+   - **3-Engine Physics Benchmark:** PhotoPlace OBB-SDF (`0.77 ms/step`, `1,323 Hz`, `0.02 s` setup, **`0.00 cm` max penetration**, 0 MB GPU contention) vs. PyBullet 3D (`1.03 ms/step`, `0.14 s` setup, `2.37 cm` voxel slop) vs. Skild AI Steel / Newton 1.8 GPU (`14.22 ms/step`, `109.3 s` cold Warp JIT / `0.40 s` warm, `2.37 cm` voxel slop). OBB-SDF is 18.5x faster than Steel for single-room live phone AR with zero GPU contention against 3DGRUT!
+3. **Dynamic Articulated Walking Toy ("AstroToy") + Qwen Surface Physics in Real-Time 3DGRUT:**
+   - Using fixed-topology UV-textured PBR meshes + in-place OptiX BVH refitting (`rebuild_bvh_if_needed(force=True, rebuild=False)` = **4.11-4.14 ms/frame**!), AstroToy walks, hops, and kicks an interactive checkered space ball with moving floor shadows, glossy hardwood reflections, and foreground sofa/chair occlusion at **15.1 FPS** on walnut hardwood (`9071e139d9`, Qwen μ=0.40) and **12.3 FPS** on carpet (`07ff1c45bb`, Qwen μ=0.88).
+---
+
+## Update 3 (December 09, 2026) - Sprint 3: Official PlaceIt3D Head-to-Head, Reason2Relight-Lite (Qwen 7B & 30B), PhotoPlace-AnySplat (+18% RT), Glossy Reflections & ARKitScenes Val
 
 ### Goal
 Execute a full paper-grade comparative & systems sprint: (1) benchmark directly head-to-head against official PlaceIt3D (ICCV'25) plus 5 close baselines on official PlaceIt3D ScanNet v2 scenes and ScanNet++, (2) evaluate VLM-guided 3D material inference (Reason2Relight-Lite with local Qwen2.5-VL-7B & Qwen3-VL-30B-A3B) against Matthias Niessner's IIF (CVPR'26) and Marigold-IID, (3) fine-tune indoor scale-regularized PhotoPlace-AnySplat for <30s artifact-free 3DGRUT onboarding, (4) upgrade Shadow-Aware 3DGRUT with material-conditioned glossy hardwood reflections and C-infinity smooth elliptical orbits, and (5) test zero-shot generalization on unseen ARKitScenes Validation iPhone rooms across 4 furniture categories.
