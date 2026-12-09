@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoPlace 2AFC — Admin &amp; Statistical Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>PhotoPlace 2AFC Admin</span>
+      <span id="admin-source-pill" class="brand-badge">Analysis</span>
+    </div>
+    <div class="nav-right">
+      <a class="btn" href="index.html">← Back to Study</a>
+      <button id="btn-refresh" class="btn" type="button">🔄 Refresh</button>
+      <button id="btn-export-csv" class="btn primary" type="button">⬇️ Export Paper CSV</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi-box"><div id="kpi-raters" class="val">0</div><div class="lbl">Participants</div></div>
+      <div class="kpi-box"><div id="kpi-votes" class="val">0</div><div class="lbl">Total Blind 2AFC Votes</div></div>
+      <div class="kpi-box"><div id="kpi-overall" class="val" style="color:#10b981;">--%</div><div class="lbl">PhotoPlace Overall Win Rate</div></div>
+      <div class="kpi-box"><div id="kpi-attn" class="val">--%</div><div class="lbl">Attention-Check Pass Rate</div></div>
+    </div>
+
+    <div class="vote-panel" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2 style="margin:0;font-size:17px;">PhotoPlace Win Rate vs. Every Baseline (95% Wilson CI)</h2>
+        <div class="filter-group">
+          <button class="filter-tab active" data-mt="all" type="button">All Media</button>
+          <button class="filter-tab" data-mt="image" type="button">Still Photos</button>
+          <button class="filter-tab" data-mt="video" type="button">3D Orbit Videos</button>
+        </div>
+      </div>
+      <div id="baseline-table-wrap"></div>
+    </div>
+
+    <div class="vote-panel">
+      <h2 style="margin:0 0 8px;font-size:17px;">Participant Quality &amp; Attention Checks</h2>
+      <div id="rater-table-wrap"></div>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

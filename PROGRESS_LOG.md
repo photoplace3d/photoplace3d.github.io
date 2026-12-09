@@ -2,6 +2,31 @@
 
 Last updated: December 09, 2026
 
+## Update 5 (December 09, 2026) - Sprint 5 & Large-Scale Multi-Dataset Scale-Up: 126-Room PlaceIt3D, 20-Room LoopMap SfM Ablation, 12-Room 3DGRUT Scale-Up, Zero-Flicker C++ Fix, 8-Way SOTA & 10-Room 2AFC Study
+
+### Goal
+Bring every benchmark to full paper-grade scale and close every visual-artifact, baseline, and human-study gap: (1) scale Official PlaceIt3D ScanNet v2 placement evaluation to ALL 126 furniture-scale test rooms (701 tasks), (2) scale our ScanNet++ SfM ablation (Meta LoopMap + ARKit Sim(3) vs. MapAnything) to 20 real rooms (80 full reconstructions), (3) scale 26s PhotoPlace-AnySplat + Floor-Safe Floater Pruning + Zero-Flicker 3DGRUT to 12 diverse ScanNet++ rooms across 6 furniture categories, (4) permanently fix 3DGRUT frame-to-frame video flicker via a 2-file C++/CUDA patch and verify Phone AR PWA flicker status, (5) add Qwen/Qwen-Image-Edit (20B) and Isolated Claude Opus 5.5 coding agent baselines to our 4-room head-to-head suite, and (6) deploy our expanded 10-room Blind 2AFC Human Evaluation Study (`human-eval/`, 47 pairs).
+
+### What We Tested & Found
+1. **Full Official PlaceIt3D ScanNet v2 Benchmark (ALL 126 Furniture-Scale Test Rooms, 701 Tasks):**
+   - Evaluated 100% of furniture-scale official test rooms in `placeit3d_test.h5` with exact ScanNet v2 GT meshes and 95% bootstrap CIs:
+   - Commercial AR Naive: 41.7% GT coll-free, 39.7% sunlit, 30.4% full success.
+   - Official PlaceIt3D Protocol (ICCV'25, Geom Only): 98.4% GT coll-free, 50.0% sunlit, 84.7% full success (0.20 ms) — zero relighting/shadows.
+   - **PhotoPlace-Lang (Ours + SV-HDR Light Field):** **98.4% GT coll-free**, **92.9% sunlit lighting satisfaction [88.1, 96.8] (+42.9 pts!)**, and **90.4% full success [88.2, 92.6]** (non-overlapping 95% CI vs. PlaceIt3D!) in 0.22 ms.
+2. **Scaled 20-Room ScanNet++ SfM Front-End Ablation (80 Reconstructions, 95% CIs):**
+   - Raw scale-free LoopMap suffers 71.9 cm raw Chamfer error (scale ambiguity), breaking metric furniture sizing.
+   - Pairing **Meta LoopMap (20v) + ARKit 7-DoF Sim(3)** slashes full-room Chamfer by **40.6%** (20.7 -> **12.3 cm**), delivers a non-overlapping 95% CI jump in F1@5cm (**0.693** vs. 0.452), cuts floor-Z error to **1.48 cm**, and achieves top Collision F1 (**0.948**)!
+   - Meanwhile, **MapAnything + ARKit (10v)** remains **3.5x faster (2.46 s vs. 8.53 s)**, natively metric without Sim(3), and sharpest on observed surface accuracy (**5.38 cm**) & pose rotation (**0.30 deg**).
+3. **Root-Cause Diagnosis & Permanent C++/CUDA Fix of 3DGRUT Video Flicker + Floor-Safe Pruning (3 Full 3DGRT + 12 Fast 26s ScanNet++ Rooms):**
+   - Traced video flicker and flashing floor blobs to two upstream bugs in NVIDIA 3DGRUT Playground: (a) `playgroundKernel.cu` never wrote `params.rayHitDistance`, leaving `hyb_raw["pred_dist"]` as raw uninitialized `torch::empty(...)` CUDA memory read by both `obj_mask` and `trace_floor_glossy_reflection`, and (b) `hybridTracer.cpp` destroyed stack-allocated `cuEnvMap` before asynchronous `optixLaunch` finished.
+   - Patched `playgroundKernel.cu` (`firstMeshHitT`) and `hybridTracer.cpp` (`torch::full` + `cudaStreamSynchronize`), dropping stationary-camera flicker to **0.000000 L1**, re-rendering ALL 8 overview videos + 5 matched 2AFC videos cleanly, and confirming the Live Phone AR WebXR PWA (deterministic Three.js PBR) NEVER flickers.
+   - Added a metric floor-slab guard (`|z - z_floor| <= 24 cm`) to geometry-guided floater pruning: clears mid-air fog veils with **0 floor holes** and boosts OptiX FPS +24–49% on full 3DGRT rooms and across all **12 ScanNet++ fast 26s rooms** across 6 diverse ABO furniture categories!
+   - Generated close-up dynamic shadow proof (`dynamic_astrotoy_shadow_proof.png`) verifying AstroToy's walking, kicking, and jumping shadows.
+4. **8-Way SOTA + Isolated Agentic Baseline & Expanded 10-Room Blind 2AFC Human Evaluation Study (`human-eval/`):**
+   - Ran **Qwen/Qwen-Image-Edit (20B)** (473 s/frame (far-BG L1=0.0754)) and **Isolated Claude Opus 5.5** (156.5 s/frame (far-BG L1=0.00026, 4/4 succeeded), zero repo context, pure self-authored Python) on all 4 real ScanNet v2 / ScanNet++ head-to-head rooms.
+   - Built & mirrored our zero-CAPTCHA Blind 2AFC Human Study (`human-eval/`, Cloudflare Worker D1 + Local Preview mode, 3 forced-choice criteria, keyboard shortcuts, synchronized dual-video playback, Admin 95% Wilson CI leaderboard) expanded across **10 real rooms (47 total pairs: 40 static stills + 5 synchronized 3D orbit/toy videos + 2 attention checks)**!
+---
+
 ## Update 4 (December 09, 2026) - Sprint 4: Tight-Clutter Multi-Room Stress Tests, Live Phone AR PWA + 3-Engine Physics Benchmark, & Dynamic Articulated Toy in 3DGRUT
 
 ### Goal

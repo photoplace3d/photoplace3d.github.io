@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoPlace — Blind 2AFC Human Realism Study</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>PhotoPlace 2AFC Studio</span>
+      <span id="mode-pill" class="brand-badge">Blind Evaluation</span>
+    </div>
+    <div class="nav-right">
+      <a class="btn" href="../">← Project Page</a>
+      <div id="progress-pill" class="progress-pill" style="display:none;">
+        <span id="progress-text">0 / 0 voted</span>
+        <div class="progress-bar-mini"><div id="progress-fill"></div></div>
+      </div>
+      <button id="btn-my-votes" class="btn" type="button" style="display:none;">📋 My Votes</button>
+      <a id="btn-admin-link" class="btn" href="admin.html" style="display:none;">📊 Admin</a>
+      <button id="btn-logout" class="btn" type="button" style="display:none;">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Step 1: Friction-Free Participant Login & Rubric -->
+    <section id="auth-view" class="auth-shell">
+      <h1>Indoor 3D Furniture Realism Study</h1>
+      <p>
+        Thank you for participating! You will compare <strong>two unlabeled results (Option A vs. Option B)</strong>
+        showing virtual furniture inserted into real indoor rooms (both still photographs and 3D camera-orbit videos).
+        Pick the better option for each of the <strong>3 quick criteria</strong> — takes ~4 minutes total.
+      </p>
+
+      <div class="rubric-grid">
+        <div class="rubric-box">
+          <strong>1. Shadow &amp; Contact Grounding</strong>
+          <span>Does the furniture sit firmly on the floor with believable contact shadows (instead of floating or smudging other objects)?</span>
+        </div>
+        <div class="rubric-box">
+          <strong>2. Lighting &amp; Material Harmony</strong>
+          <span>Do brightness, color warmth, specular sheen, and floor reflections naturally match the room?</span>
+        </div>
+        <div class="rubric-box">
+          <strong>3. Overall Photorealism</strong>
+          <span>Ignoring minor preferences, which image or video looks most like a real, unaltered room capture?</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="inp-name">Your Name or Nickname</label>
+          <input id="inp-name" type="text" placeholder="e.g. Alex / Reviewer 1" />
+        </div>
+        <div class="field">
+          <label for="inp-code">Invite Code</label>
+          <input id="inp-code" type="text" value="photoplace2026" placeholder="photoplace2026" />
+        </div>
+      </div>
+
+      <details style="margin-bottom:16px;font-size:12.5px;color:#94a3b8;">
+        <summary style="cursor:pointer;font-weight:600;color:#cbd5e1;">Backend Settings (Optional — works offline in Local Preview mode too!)</summary>
+        <div class="field" style="margin-top:10px;">
+          <label for="inp-api">Cloudflare Worker API URL (leave blank for Local Preview Mode)</label>
+          <input id="inp-api" type="url" placeholder="https://photoplace-2afc-eval.your-domain.workers.dev" />
+        </div>
+      </details>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button id="btn-start" class="btn primary" type="button" style="padding:11px 22px;font-size:14px;">🚀 Start Evaluating</button>
+        <span id="auth-error" style="color:#f87171;font-size:12.5px;font-weight:600;"></span>
+      </div>
+    </section>
+
+    <!-- Step 2: Blind 2AFC Comparison Studio -->
+    <section id="study-view" style="display:none;">
+      <div class="studio-head">
+        <div class="filter-group" role="tablist">
+          <button class="filter-tab active" data-filter="all" type="button">All Pairs</button>
+          <button class="filter-tab" data-filter="image" type="button">🖼️ Still Photos</button>
+          <button class="filter-tab" data-filter="video" type="button">🎬 3D Orbit Videos</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button id="btn-toggle-ref" class="btn" type="button">🏠 Show Empty Room Ref</button>
+          <span class="hotkey-hint">
+            Shortcuts: <kbd>1</kbd>/<kbd>2</kbd> pick all A/B &middot; <kbd>Space</kbd> play videos &middot; <kbd>Enter</kbd> submit
+          </span>
+        </div>
+      </div>
+
+      <div id="ref-drawer" class="ref-box">
+        <img id="ref-img" src="" alt="Original Empty Room Reference" />
+        <div style="font-size:13px;color:#cbd5e1;line-height:1.5;">
+          <strong style="color:#7dd3fc;">Original Empty Room Reference</strong><br />
+          Check whether the real walls, existing furniture, and far-field floor stayed unchanged while the newly inserted furniture blends naturally into the scene.
+        </div>
+      </div>
+
+      <!-- Synchronized Dual Video Controls (auto-shown on video pairs) -->
+      <div id="video-sync-bar" class="sync-bar" style="display:none;">
+        <button id="btn-sync-play" class="btn primary" type="button">▶ Sync Play Both (Space)</button>
+        <button id="btn-sync-restart" class="btn" type="button">↺ Restart Both</button>
+        <span style="font-size:12px;color:#94a3b8;">Both 3D camera orbits stay frame-locked for fair comparison.</span>
+      </div>
+
+      <div class="stage-grid">
+        <article id="card-a" class="media-card">
+          <div class="media-card-head">
+            <span class="badge-a">OPTION A</span>
+            <span id="meta-a" style="font-size:11.5px;color:#94a3b8;font-weight:500;">Click image to zoom</span>
+          </div>
+          <div id="viewport-a" class="media-viewport"></div>
+        </article>
+
+        <article id="card-b" class="media-card">
+          <div class="media-card-head">
+            <span class="badge-b">OPTION B</span>
+            <span id="meta-b" style="font-size:11.5px;color:#94a3b8;font-weight:500;">Click image to zoom</span>
+          </div>
+          <div id="viewport-b" class="media-viewport"></div>
+        </article>
+      </div>
+
+      <!-- 3 Forced-Choice Criteria -->
+      <div class="vote-panel">
+        <div class="crit-row">
+          <div class="crit-meta">
+            <strong>1. Shadow &amp; Contact Grounding</strong>
+            <span>Which result grounds the object more believably on the floor with realistic contact &amp; cast shadows?</span>
+          </div>
+          <div class="choice-pair">
+            <button class="choice-btn" data-crit="shadow" data-val="A" type="button">Option A</button>
+            <button class="choice-btn" data-crit="shadow" data-val="B" type="button">Option B</button>
+          </div>
+        </div>
+
+        <div class="crit-row">
+          <div class="crit-meta">
+            <strong>2. Lighting &amp; Material Harmony</strong>
+            <span>Which result better matches the room's light direction, color temperature, and floor material reflections?</span>
+          </div>
+          <div class="choice-pair">
+            <button class="choice-btn" data-crit="lighting" data-val="A" type="button">Option A</button>
+            <button class="choice-btn" data-crit="lighting" data-val="B" type="button">Option B</button>
+          </div>
+        </div>
+
+        <div class="crit-row">
+          <div class="crit-meta">
+            <strong>3. Overall Photorealism</strong>
+            <span>Overall, which result looks more like an authentic real-world photograph or video?</span>
+          </div>
+          <div class="choice-pair">
+            <button class="choice-btn" data-crit="overall" data-val="A" type="button">Option A</button>
+            <button class="choice-btn" data-crit="overall" data-val="B" type="button">Option B</button>
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="btn-skip" class="btn" type="button">Skip Pair (S)</button>
+            <span id="pair-counter" style="font-size:12.5px;color:#94a3b8;">Pair 1 of 1</span>
+          </div>
+          <button id="btn-submit" class="btn primary" type="button" disabled style="padding:10px 24px;font-size:14px;">✓ Submit &amp; Next Pair (Enter)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion Screen -->
+    <section id="done-view" class="auth-shell" style="display:none;text-align:center;">
+      <h1>🎉 All Pairs Completed!</h1>
+      <p>Thank you so much for completing the PhotoPlace blind 2AFC realism evaluation. Your responses have been recorded.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="btn-export-local" class="btn primary" type="button">⬇️ Download My Votes JSON</button>
+        <button id="btn-review-done" class="btn" type="button">📋 Review My Votes</button>
+        <a class="btn" href="admin.html">📊 View Results Dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- My Votes Modal -->
+  <div id="votes-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:18px;">My Submitted Votes</h2>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-dl-json" class="btn" type="button">⬇️ Export JSON</button>
+          <button id="btn-close-votes" class="btn" type="button">✕ Close</button>
+        </div>
+      </div>
+      <div id="my-votes-body" style="color:#94a3b8;font-size:13px;"></div>
+    </div>
+  </div>
+
+  <!-- Zoom Lightbox -->
+  <div id="lightbox" class="modal-backdrop" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Zoomed view" />
+  </div>
+
+  <div id="toast" class="toast">Saved!</div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
