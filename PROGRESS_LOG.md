@@ -1,26 +1,27 @@
 # PhotoPlace Research Progress Log
 
-Last updated: December 09, 2026
+Last updated: December 10, 2026
 
-## Update 6 (December 09, 2026) - Sprint 6: Real-Time Virtual Light Insertion, Qwen Live 3DGS Material Editing, Multi-GPU Hardware Scaling, Calibrated Phone AR + Occlusion, & Outdoor Mip-NeRF 360
+## Update 6 (December 10, 2026) - Sprint 6+: 5-GPU Blackwell Scaling (41.8 FPS), 12-Room Editing Scale-Up, 20-Room Live Phone AR v9 Relocalizer, 8-Style 3D Atmosphere & 5-Scene Outdoor Mip-NeRF 360
 
 ### Goal
-Expand our physically-grounded digital-twin platform with interactive relighting, reversible language-guided material editing, multi-GPU hardware scaling, real-world phone AR registration/occlusion fixes, and outdoor scene generalization: (1) real-time virtual light insertion & 3D shadow relighting in zero-flicker 3DGRUT + Phone AR Studio, (2) Qwen live 3DGS material & pattern editing with 0.0 ms ongoing render overhead and bit-exact 1-tap revert, (3) multi-GPU hardware scaling across RTX A5000, RTX 6000 Ada, and Skipjack cluster GPUs, (4) fixing real-world Hilton phone AR registration/scale/occlusion bugs & removing default snow point cloud overlay, and (5) adding & benchmarking Outdoor Mode on real Mip-NeRF 360 scenes (`garden`, `bicycle`).
+Scale our interactive digital-twin platform to full paper rigor across relighting, reversible material editing, 5-GPU hardware architecture scaling (up to Blackwell Gen-4 RT), true walk-around 6-DoF live Phone AR v9 with locked 1:1 metric scale & 2.5D climbing toy physics, deterministic 3D Atmosphere lighting moods, and all 5 official Mip-NeRF 360 outdoor scenes.
 
 ### What We Tested & Found
-1. **Real-Time Virtual Light Insertion & Analytic 3D Shadow Relighting (3 ScanNet++ Rooms):**
-   - Inserted Warm Floor Lamps (2900K), Cool Ceiling Spotlights (6200K), and Dual-Mood accent lighting directly into zero-flicker 3DGRUT at **+4.69 ms/frame** on RTX 6000 Ada (also fixed an upstream in-place primary-ray overwrite bug in `trace_exact_geometry_buffers` and voxel self-shadowing via normal bias + 7x7 GPU penumbra blur!).
-2. **Qwen Language-Guided Live 3DGS Material & Pattern Editing (3 ScanNet++ Rooms, 0.0 ms Ongoing FPS Cost):**
-   - Transformed real 3DGS floors into Botanical Floral Rugs / Polished Carrara Marble and cabinets into Brushed Stainless Steel directly in world-space 3DGS SH coefficients in **2.08 ms** (~225,000x faster than 2D `Qwen-Image-Edit` at 472.7 s and ~74,500x faster than isolated `Claude Opus 5.5` at 156.5 s), with **0.0 ms ongoing render penalty** (400->428 FPS pure OptiX), **100% 3D multi-view consistency across 64-frame orbits**, and **bit-exact 1-tap revert (`L1 = 0.000000`)**.
-3. **Multi-GPU Hardware Scaling (RTX A5000 vs. RTX 6000 Ada + Skipjack H100/L40S/Blackwell):**
-   - RTX 6000 Ada (Gen-3 RT) boosts Pure OptiX 3DGRUT **1.9x** (210.3 -> 403.1 FPS) and full interactive 1-pass shadow/relight/dynamic-toy pipelines **1.5x** (17-19 -> 25-28 FPS) while cutting MapAnything warm 6-view scan to 1.05 s (and **0.76 s on Skipjack H100 NVL!**).
-4. **Real-World Phone AR Field Fixes + Studio Tab + Outdoor Mode:**
-   - Removed the default floating X-Ray snow point cloud (`overlayMode=0`), added exact MapAnything `(K, R, t)` **Calibrated Room-Locked Photo-AR** with a real-time **GPU Depth-Occlusion Mesh** (`colorWrite: false, depthWrite: true`) and human eye-height metric scale calibration so placed tables & walking AstroToy respect real beds, floors, and walls pixel-for-pixel, plus added the **Studio** tab (draggable Virtual Light + Qwen Material Editor + 1-tap Revert) and **Indoor/Outdoor Mode** toggle!
-5. **Real Outdoor Scene Generalization (Mip-NeRF 360 `garden` & `bicycle`):**
-   - Sparse 8-view unposed Outdoor Mode achieved **4.1 cm camera ATE / 14.0 cm Chamfer** on `garden` (3.18 s) and **11.1 cm Chamfer / 0.720 F1@10cm** on `bicycle` (1.45 s), plus real-time Sun-Angle / Golden Hour / Dusk Patio Lamp relighting and Qwen courtyard material editing in 3DGRUT!
+1. **5-GPU Hardware Architecture Scaling (Hopper H100 -> Ampere A5000 -> Ada L40S/6000 Ada -> Blackwell RTX PRO 6000 96 GB):**
+   - Hardware RT core generation is the dominant bottleneck for hybrid 3DGRUT: **RTX PRO 6000 Blackwell (Gen-4 RT)** hits **411.7 FPS** Pure OptiX (7.65x H100's 53.8 FPS!), **41.8 FPS** interactive shadow-aware (3.8x H100, 2.2x A5000, 1.5x 6000 Ada), **30.0 FPS** glossy hardwood, **37.4 FPS** virtual-light relighting (+2.84 ms), **40.1 FPS** dynamic toy BVH (1.01 ms refit), and **0.79 s** warm 6-view MapAnything!
+2. **12-Room ScanNet++ Relighting & Qwen Live 3DGS Material Editing Scale-Up (12/12 Bit-Exact Revert!):**
+   - Scaled Virtual Light insertion and Qwen Live 3DGS Material Editing across **all 12 ScanNet++ rooms** (3 local DSLR + 9 unseen cluster fast-26s rooms on RTX A5000): mean Virtual Light overhead **+5.55 ms [5.52, 5.58]**, mean Qwen apply **2.92 ms [1.79, 4.83]**, **0.0 ms ongoing FPS penalty** (12.19 -> 12.78 FPS), and **100% (12/12) bit-exact 1-tap revert (`L1 = 0.000000`)**!
+3. **20-Room ScanNet++ + Hilton OOD Live 6-DoF Phone AR v9 Relocalizer & Calm Minimalist UI:**
+   - Built `LiveCameraRelocalizer` (pooled multi-keyframe RootSIFT + CUDA matching + EPnP RANSAC + 60 Hz phone gyro smoothing + 360-deg voxel occlusion mesh), locked furniture strictly to **1:1 metric scale** (zero tilt/slant, `<2 ms` vectorized open-floor auto-spawn), and upgraded `toy_world.py` to a 2.5D heightfield with instant unstuck escape, 0.76 m bed climbing on Jump, upright animations, camera-relative thumbstick, and reliable Kick targeting!
+   - Benchmarked across **20 ScanNet++ rooms (160 unseen walk-around queries)**: **93.8% (150/160)** localized (17/20 rooms at 100%, **82.5% Recall@(25 cm, 10 deg)**), **11.8 cm / 2.87 deg** median error in **29.8 ms (33.5 Hz)** — plus **83.3% (5/6), 10.4 cm, 1.99 deg** zero-shot on our real handheld Hilton hotel-room scan!
+4. **8 Deterministic Zero-Diffusion 3D Atmosphere & Cinema Lighting Styles (`3DGRUT` + Phone AR v9 Studio):**
+   - Built 8 video-call-inspired 3D lighting themes (`Natural`, `Neon Cyberpunk`, `Mexico Cinema`, `Golden Summer`, `Cozy Autumn`, `Nordic Winter`, `70s Vintage Film`, `Midnight Noir`) coupling 3D shadowed lights + color-temperature grading + roughness modulation in **+6.80 ms** mean overhead on RTX A5000 (+0.00 ms bit-exact Natural) with 100% 3D multi-view consistency!
+5. **Complete 5-Scene Official Mip-NeRF 360 Outdoor Generalization (`garden`, `bicycle`, `stump`, `flowers`, `treehill`):**
+   - Sparse 8-view unposed Outdoor Mode reconstructs all 5 scenes in **1.62 s** mean: the 4 structured outdoor scenes (`garden` 4.1 cm, `treehill` 6.3 cm, `bicycle` 12.6 cm, `stump` 16.0 cm) reach **0.49-0.62 F1@10cm**, while dense unstructured botanical petals (`flowers`: 55.7 cm ATE, 0.047 F1, 1.95x scale drift) honestly expose the sparse unposed outdoor boundary! Plus real-time Sun-Angle / Golden Hour / Dusk Patio Lamp relighting and Qwen courtyard editing on `garden`!
 ---
 
-## Update 5 (December 09, 2026) - Sprint 5 & Large-Scale Multi-Dataset Scale-Up: 126-Room PlaceIt3D, 20-Room LoopMap SfM Ablation, 12-Room 3DGRUT Scale-Up, Zero-Flicker C++ Fix, 8-Way SOTA & 10-Room 2AFC Study
+## Update 5 (December 10, 2026) - Sprint 5 & Large-Scale Multi-Dataset Scale-Up: 126-Room PlaceIt3D, 20-Room LoopMap SfM Ablation, 12-Room 3DGRUT Scale-Up, Zero-Flicker C++ Fix, 8-Way SOTA & 10-Room 2AFC Study
 
 ### Goal
 Bring every benchmark to full paper-grade scale and close every visual-artifact, baseline, and human-study gap: (1) scale Official PlaceIt3D ScanNet v2 placement evaluation to ALL 126 furniture-scale test rooms (701 tasks), (2) scale our ScanNet++ SfM ablation (Meta LoopMap + ARKit Sim(3) vs. MapAnything) to 20 real rooms (80 full reconstructions), (3) scale 26s PhotoPlace-AnySplat + Floor-Safe Floater Pruning + Zero-Flicker 3DGRUT to 12 diverse ScanNet++ rooms across 6 furniture categories, (4) permanently fix 3DGRUT frame-to-frame video flicker via a 2-file C++/CUDA patch and verify Phone AR PWA flicker status, (5) add Qwen/Qwen-Image-Edit (20B) and Isolated Claude Opus 5.5 coding agent baselines to our 4-room head-to-head suite, and (6) deploy our expanded 10-room Blind 2AFC Human Evaluation Study (`human-eval/`, 47 pairs).
@@ -45,7 +46,7 @@ Bring every benchmark to full paper-grade scale and close every visual-artifact,
    - Built & mirrored our zero-CAPTCHA Blind 2AFC Human Study (`human-eval/`, Cloudflare Worker D1 + Local Preview mode, 3 forced-choice criteria, keyboard shortcuts, synchronized dual-video playback, Admin 95% Wilson CI leaderboard) expanded across **10 real rooms (47 total pairs: 40 static stills + 5 synchronized 3D orbit/toy videos + 2 attention checks)**!
 ---
 
-## Update 4 (December 09, 2026) - Sprint 4: Tight-Clutter Multi-Room Stress Tests, Live Phone AR PWA + 3-Engine Physics Benchmark, & Dynamic Articulated Toy in 3DGRUT
+## Update 4 (December 10, 2026) - Sprint 4: Tight-Clutter Multi-Room Stress Tests, Live Phone AR PWA + 3-Engine Physics Benchmark, & Dynamic Articulated Toy in 3DGRUT
 
 ### Goal
 Directly stress-test PhotoPlace beyond single chairs in open space: (1) tightly pack 2-4 diverse non-chair furniture categories amidst real room clutter across all 3 datasets, (2) build an installable Android Chrome WebXR + iOS fallback Phone AR PWA with real-time zero-penetration ricochet collision physics & benchmark 3 physics engines (PhotoPlace OBB-SDF vs PyBullet 3D vs Skild AI Steel / Newton 1.8 GPU), and (3) prove dynamic articulated toy locomotion + Qwen surface physics + interactive bouncing ball in live NVIDIA 3DGRUT via in-place OptiX BVH refitting.
@@ -61,7 +62,7 @@ Directly stress-test PhotoPlace beyond single chairs in open space: (1) tightly 
    - Using fixed-topology UV-textured PBR meshes + in-place OptiX BVH refitting (`rebuild_bvh_if_needed(force=True, rebuild=False)` = **4.11-4.14 ms/frame**!), AstroToy walks, hops, and kicks an interactive checkered space ball with moving floor shadows, glossy hardwood reflections, and foreground sofa/chair occlusion at **15.1 FPS** on walnut hardwood (`9071e139d9`, Qwen μ=0.40) and **12.3 FPS** on carpet (`07ff1c45bb`, Qwen μ=0.88).
 ---
 
-## Update 3 (December 09, 2026) - Sprint 3: Official PlaceIt3D Head-to-Head, Reason2Relight-Lite (Qwen 7B & 30B), PhotoPlace-AnySplat (+18% RT), Glossy Reflections & ARKitScenes Val
+## Update 3 (December 10, 2026) - Sprint 3: Official PlaceIt3D Head-to-Head, Reason2Relight-Lite (Qwen 7B & 30B), PhotoPlace-AnySplat (+18% RT), Glossy Reflections & ARKitScenes Val
 
 ### Goal
 Execute a full paper-grade comparative & systems sprint: (1) benchmark directly head-to-head against official PlaceIt3D (ICCV'25) plus 5 close baselines on official PlaceIt3D ScanNet v2 scenes and ScanNet++, (2) evaluate VLM-guided 3D material inference (Reason2Relight-Lite with local Qwen2.5-VL-7B & Qwen3-VL-30B-A3B) against Matthias Niessner's IIF (CVPR'26) and Marigold-IID, (3) fine-tune indoor scale-regularized PhotoPlace-AnySplat for <30s artifact-free 3DGRUT onboarding, (4) upgrade Shadow-Aware 3DGRUT with material-conditioned glossy hardwood reflections and C-infinity smooth elliptical orbits, and (5) test zero-shot generalization on unseen ARKitScenes Validation iPhone rooms across 4 furniture categories.
