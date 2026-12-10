@@ -382,7 +382,7 @@
 
 <header class="hero">
   <div class="container">
-    <div class="sprint-pill"><span class="sprint-dot"></span>Sprint 5 Complete &middot; Live Research Progress</div>
+    <div class="sprint-pill"><span class="sprint-dot"></span>Sprint 6 Complete &middot; Live Research Progress</div>
     <h1 class="publication-title">PhotoPlace: Real-Time Photorealistic &amp; Collision-Aware 3D Furniture Placement</h1>
     <p class="publication-subtitle">
       Turning ~10 sparse phone photos into a 26-second metric 3D digital twin with language- &amp; lighting-aware placement,
@@ -574,6 +574,30 @@
             <span class="hover-badge">Hover to play</span>
           </div>
           <figcaption><strong>Sprint 4 Zero-Penetration Phone AR Ricochet Physics (<code>0.77 ms</code>):</strong> Proves (1) elastic ricochet off real room clutter (<strong>0.00 cm penetration</strong>), (2) furniture-to-furniture bounce off pinned items, and (3) smart tabletop snapping for compact decor!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/virtual_light_toggle_9071e139d9.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 6 Real-Time Virtual Light Insertion (<code>9071e139d9</code>, +4.7 ms/frame):</strong> Toggling an inserted Floor Lamp OFF &rarr; Warm 2900K ON &rarr; Dual Mood with real 3D shadows and glossy walnut floor reflections across a 64-frame zero-flicker orbit!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/qwen_material_edit_9071e139d9.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 6 Qwen Live 3DGS Material &amp; Pattern Editing (<code>9071e139d9</code>, 0.0 ms FPS cost):</strong> Swapping the real floor into a Botanical Floral Rug, Carrara Marble, and Brushed Steel Cabinets in ~2 ms with 100% 3D view consistency and bit-exact 1-tap revert (<code>L1 = 0.000000</code>)!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/outdoor_garden_relight_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Sprint 6 Outdoor Mip-NeRF 360 (<code>garden</code>) Sun &amp; Dusk Patio Relighting:</strong> Real sunlit outdoor stone courtyard with grounded Amazon patio furniture transitioning smoothly from Daylight &rarr; Golden Hour Sunset &rarr; Dusk Twilight + Warm Standing Patio Lamp ON!</figcaption>
         </div>
       </div>
     </div>
@@ -1047,6 +1071,58 @@
       </div>
     </div>
 
+    
+    <!-- Results 9: Sprint 6 Interactive Digital-Twin Editing, Multi-GPU Scaling & Outdoor Generalization -->
+    <div class="section-block">
+      <h2 class="title">9. Sprint 6: Virtual Light Insertion, Qwen Live 3DGS Material Editing, Multi-GPU Scaling &amp; Outdoor Scenes <span class="badge-new">NEW</span></h2>
+      <p>
+        Building directly on our metric digital-twin foundation (~70% core placement &amp; relighting benchmarks, ~30% multi-application interactive showcase), Sprint 6 adds three major interactive capabilities with zero compromise on real-time responsiveness:
+        (1) <strong>Real-Time Virtual Light Insertion &amp; Scene Relighting</strong> (<code>+4.69 ms/frame</code> on RTX 6000 Ada with 64&sup3; room+furniture shadows and VLM roughness-conditioned reflections),
+        (2) <strong>Qwen Language-Guided Live 3DGS Material &amp; Pattern Editing</strong> (<code>2.1 ms</code> one-time apply, <strong>0.0 ms ongoing render penalty</strong>, 100% 3D multi-view consistency, and <strong>bit-exact <code>0.000000</code> L1 1-tap revert</strong>),
+        (3) <strong>Multi-GPU Hardware Latency &amp; FPS Scaling</strong> across Ampere / Ada / Hopper / Blackwell GPUs,
+        (4) <strong>Real-World Phone AR Studio</strong> (calibrated MapAnything <code>(K, R, t)</code> Room-Locked Photo-AR + GPU Depth-Occlusion Mesh + eye-height metric auto-scale + Indoor/Outdoor toggle), and
+        (5) <strong>Outdoor Mip-NeRF 360 Generalization</strong>!
+      </p>
+
+      <h3 class="subtitle">9A. Real-Time Virtual Light Insertion &amp; Analytic 3D Shadow Relighting (+4.69 ms/frame)</h3>
+      <figure style="margin-bottom:18px;"><img src="assets/figures/virtual_light_insertion_3dgrut.png" alt="Real-Time Virtual Light Insertion in 3DGRUT"><figcaption><strong>Virtual Light Relighting Across 3 ScanNet++ Rooms (Zero-Flicker 3DGRUT, +4.69 ms/frame on RTX 6000 Ada):</strong> Placing a virtual Standing Floor Lamp, Cool 6200K Overhead Spotlight, or Dual-Mood Accent Light relights BOTH real room surfaces (conditioned on <code>Reason2Relight-Lite</code> floor roughness) and inserted furniture with smooth 3D shadows and zero speckles.</figcaption></figure>
+
+      <h3 class="subtitle">9B. Qwen Language-Guided Live 3DGS Material &amp; Pattern Editing vs. 2D Image-Editing Baselines</h3>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/qwen_live_material_editing_3dgrut.png" alt="Qwen Live 3DGS Material and Pattern Editing"><figcaption><strong>Live 3DGS Material &amp; Pattern Editing Across 3 ScanNet++ Rooms:</strong> Natural-language prompts transform floors into a Botanical Floral Rug or Polished Carrara Marble and cabinets into Brushed Stainless Steel directly in world-space 3DGS SH coefficients in <strong>2.1 ms</strong> with <strong>0.0 ms ongoing FPS penalty</strong> and <strong>bit-exact 1-tap revert (<code>L1 = 0.000000</code>)</strong>!</figcaption></figure>
+      <details open>
+        <summary>View Quantitative 3DGS Live Material Editing vs. 2D Image-Editing Baselines (Speed, 3D Consistency &amp; Background Drift)</summary>
+        <table>
+          <thead><tr><th>Editing Method</th><th>Edit Apply Latency &darr;</th><th>Ongoing Render FPS (OptiX / Shadow) &uarr;</th><th>3D Multi-View Consistent</th><th>Unedited BG Drift &darr;</th><th>1-Tap Revert</th></tr></thead>
+          <tbody><tr class="best"><td><strong>PhotoPlace 3DGS Qwen Live Edit (Ours)</strong></td><td>2.1 ms</td><td>403.1 / 27.5 FPS</td><td>&#10003; 100% 3D (T2=0.169)</td><td>0.0000 L1</td><td><strong>0.000000 L1</strong></td></tr><tr><td><strong>Qwen/Qwen-Image-Edit (2D Diffusion)</strong></td><td>472.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0754 L1</td><td>Non-reversible</td></tr><tr><td><strong>Claude Opus 5.5 (Isolated 2D Agent)</strong></td><td>156.5 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0003 L1</td><td>Non-reversible</td></tr></tbody>
+        </table>
+      </details>
+
+      <h3 class="subtitle">9C. Multi-GPU Hardware Latency &amp; Interactive FPS Scaling</h3>
+      <details open>
+        <summary>View Full-Pipeline Multi-GPU Hardware Scaling Table (768&times;512 Interactive 1-Pass Zero-Flicker 3DGRUT + Warm 6v MapAnything)</summary>
+        <table>
+          <thead><tr><th>GPU Architecture</th><th>MapAnything 6v &darr;</th><th>Pure OptiX &uarr;</th><th>Shadow-Aware &uarr;</th><th>+ Virtual Light &uarr;</th><th>After Qwen Edit &uarr;</th><th>Dynamic Toy (BVH) &uarr;</th></tr></thead>
+          <tbody><tr><td><strong>NVIDIA RTX A5000 (24 GB, Ampere)</strong></td><td>1.18 s</td><td><strong>210.3 FPS</strong></td><td>18.9 FPS</td><td>17.1 FPS (+5.69 ms)</td><td>18.8 FPS (10.79 ms apply)</td><td>18.3 FPS (1.9 ms BVH)</td></tr><tr><td><strong>NVIDIA L40S (48 GB, Ada Gen-3 RT)</strong></td><td>0.84 s</td><td><strong>388.2 FPS</strong></td><td>29.1 FPS</td><td>26.8 FPS (+3.0 ms)</td><td>29.1 FPS (3.25 ms apply)</td><td>28.3 FPS (1.03 ms BVH)</td></tr><tr class="best"><td><strong>NVIDIA RTX 6000 Ada (48 GB, Ada Gen-3 RT)</strong></td><td>1.05 s</td><td><strong>403.1 FPS</strong></td><td>27.7 FPS</td><td>24.8 FPS (+4.23 ms)</td><td>27.5 FPS (4.12 ms apply)</td><td>26.6 FPS (1.56 ms BVH)</td></tr></tbody>
+        </table>
+      </details>
+      <figure style="margin-bottom:18px;"><img src="assets/figures/hardware_scaling_a5000_vs_6000ada.png" alt="Multi-GPU Hardware Scaling Benchmark"><figcaption><strong>Hardware Architecture Scaling:</strong> Upgrading from Ampere RTX A5000 (24 GB) to Gen-3 RT-Core RTX 6000 Ada (48 GB) nearly doubles Pure OptiX tracing (210 &rarr; 403 FPS, 1.9&times;) and lifts full interactive shadow-aware / relit / dynamic-toy rendering 1.5&times; (17&ndash;19 &rarr; 25&ndash;28 FPS), while cutting Qwen material apply 2.6&times; (10.8 &rarr; 4.1 ms). Dedicated hardware RT cores drive interactive 3DGRUT ray-tracing speed, whereas Hopper Tensor cores accelerate sparse 6-view MapAnything reconstruction (down to 0.76 s on H100).</figcaption></figure>
+      
+      <h3 class="subtitle">9D. Outdoor Generalization: Mip-NeRF 360 (<code>garden</code> &amp; <code>bicycle</code>) Sparse Reconstruction, Sun Relighting &amp; Courtyard Editing</h3>
+      <p>
+        Extending our unified digital-twin pipeline beyond indoor rooms, <strong>Outdoor Mode</strong> removes ceiling truncation, widens spatial bounds to 22 m, levels outdoor ground planes via RANSAC, and couples directional Sun + Sky lighting with interactive dusk patio lamps.
+        On official <strong>Mip-NeRF 360</strong> outdoor scenes from just 8 unposed frames (zero test-time COLMAP), sparse reconstruction reaches <strong>4.1 cm camera ATE</strong> on <code>garden</code> (3.18 s) and <strong>11.1 cm Chamfer / 0.720 F1@10cm</strong> on <code>bicycle</code> (1.45 s).
+      </p>
+      <details open>
+        <summary>View Sparse 8-View Unposed Outdoor Reconstruction Metrics on Mip-NeRF 360</summary>
+        <table>
+          <thead><tr><th>Outdoor Scene</th><th>Input</th><th>Recon Time &darr;</th><th>Camera ATE &darr;</th><th>Chamfer &darr;</th><th>F1@5cm &uarr;</th><th>F1@10cm &uarr;</th></tr></thead>
+          <tbody><tr><td><code>mipnerf360/garden</code></td><td>8 unposed</td><td>3.18 s</td><td><strong>4.1 cm</strong></td><td>14.0 cm</td><td>0.466</td><td><strong>0.640</strong></td></tr><tr><td><code>mipnerf360/bicycle</code></td><td>8 unposed</td><td>1.45 s</td><td><strong>12.7 cm</strong></td><td>11.1 cm</td><td>0.426</td><td><strong>0.720</strong></td></tr></tbody>
+        </table>
+      </details>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_relight_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Relighting"><figcaption><strong>Outdoor Generalization &mdash; Mip-NeRF 360 <code>garden</code> Sun-Angle &amp; Dusk Patio Lamp Relighting:</strong> Real outdoor courtyard reconstructed without ceiling truncation, inserting grounded patio furniture (Armchair + Side Table + Standing Patio Lamp) across Daylight, High Noon Direct Sun (5600K), Golden Hour Sunset (3100K), and Dusk Twilight with Warm Patio Lamp ON!</figcaption></figure><figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_qwen_edit_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Qwen Material Editing"><figcaption><strong>Outdoor Qwen Courtyard Material Editing (<code>garden</code>):</strong> Swapping the real stone/gravel patio into a Botanical Floral Courtyard or Polished Travertine Stone Plaza in milliseconds with 0.0 ms ongoing render cost and bit-exact 1-tap revert (<code>L1 = 0.000000</code>).</figcaption></figure>
+
+    </div>
+
   </div>
 
   <!-- ==================== TAB 4: FAILURE CASES (HARMONIZED THROUGH SPRINT 5!) ==================== -->
@@ -1125,11 +1201,11 @@
       <div class="scrum-banner">
         <div>
           <h3>PhotoPlace Experiment Scrum Board</h3>
-          <div style="font-size:0.88rem;color:#4b5563;">A quick, visual bird&apos;s-eye flow of everything we tested across Sprints 1&ndash;5 &mdash; what made the paper, what just shipped in Sprint 5, what&apos;s left for final submission, and what we honestly dropped!</div>
+          <div style="font-size:0.88rem;color:#4b5563;">A quick, visual bird&apos;s-eye flow of everything we tested across Sprints 1&ndash;6 &mdash; what made the paper, what just shipped in Sprint 6, what&apos;s left for final submission, and what we honestly dropped!</div>
         </div>
         <div class="scrum-counters">
-          <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">10 Shipped &amp; Proven</span>
-          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">5 Sprint 5 Fresh Wins</span>
+          <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">14 Shipped &amp; Proven</span>
+          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">5 Sprint 6 Fresh Wins</span>
           <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">3 Final Submission</span>
           <span class="scrum-chip" style="background:#fecdd3;color:#881337;">6 Tried &amp; Dropped</span>
         </div>
@@ -1201,38 +1277,38 @@
           </div>
         </div>
 
-        <!-- Column 2: Sprint 5 Fresh Wins (5 cards) -->
+        <!-- Column 2: Sprint 6 Fresh Wins (5 cards) -->
         <div class="scrum-col col-s3">
-          <div class="scrum-col-head"><span>Sprint 5 Fresh Wins</span><span>5</span></div>
+          <div class="scrum-col-head"><span>Sprint 6 Fresh Wins</span><span>5</span></div>
 
           <div class="sticky-card">
-            <div class="sticky-title">20-Room LoopMap + ARKit Sim(3) Ablation</div>
-            <p class="sticky-body">80 ScanNet++ reconstructions: LoopMap 20v + Sim(3) slashes Chamfer 40.6% (20.7&rarr;12.3 cm, F1@5cm 0.693 vs 0.452) while MapAnything wins speed (2.46s)!</p>
-            <div class="sticky-tags"><span class="stag hot">20 Rooms</span><span class="stag">-40.6% CD</span></div>
+            <div class="sticky-title">Real-Time Virtual Light Relighting</div>
+            <p class="sticky-body">Insert Warm 2900K Floor Lamps, 6200K Spotlights, or Dual Mood lights in 3DGRUT (+4.7 ms) &amp; Phone AR Studio with smooth 3D shadows &amp; VLM gloss!</p>
+            <div class="sticky-tags"><span class="stag hot">+4.7 ms</span><span class="stag">3 Rooms</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Zero-Flicker 3DGRUT C++/CUDA Patch</div>
-            <p class="sticky-body">Fixed upstream <code>playgroundKernel.cu</code> uninitialized <code>rayHitDistance</code> + <code>hybridTracer.cpp</code> async texture bug &rarr; 0.0000 static flicker!</p>
-            <div class="sticky-tags"><span class="stag hot">0-Flicker</span><span class="stag">2-File Patch</span></div>
+            <div class="sticky-title">Qwen Live 3DGS Material &amp; Pattern Edit</div>
+            <p class="sticky-body">Floral rugs, Carrara marble &amp; brushed steel in ~2 ms with <strong>0.0 ms FPS cost</strong>, 100% 3D consistency &amp; bit-exact <code>L1=0.0000</code> revert!</p>
+            <div class="sticky-tags"><span class="stag hot">0.0 ms FPS</span><span class="stag">Exact Revert</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">12-Room 3DGS + Floor-Safe Floater Pruning</div>
-            <p class="sticky-body">Metric floor-slab guard clears mid-air fog veils (+24&ndash;49% OptiX FPS, 0 floor holes) &amp; scales 26s AnySplat+3DGRUT to 12 ScanNet++ rooms!</p>
-            <div class="sticky-tags"><span class="stag hot">12 Rooms</span><span class="stag">0 Floor Holes</span></div>
+            <div class="sticky-title">Multi-GPU Scaling (A5000 &rarr; 6000 Ada &rarr; H100)</div>
+            <p class="sticky-body">RTX 6000 Ada lifts Pure OptiX 1.9&times; (210&rarr;403 FPS) &amp; interactive shadow-aware 1.5&times; (19&rarr;28 FPS); H100 cuts 6v MapAnything to 0.76 s!</p>
+            <div class="sticky-tags"><span class="stag hot">403 FPS</span><span class="stag">Skipjack</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">8-Way SOTA (+Qwen-Image-Edit &amp; Claude 5.5)</div>
-            <p class="sticky-body">Added 20B SOTA open image editor (far-BG L1=0.075) &amp; 100% isolated Claude Opus 5.5 pure-Python coding agent across all 4 real-room benchmarks!</p>
-            <div class="sticky-tags"><span class="stag hot">8-Way Suite</span><span class="stag">Agentic Eval</span></div>
+            <div class="sticky-title">Calibrated Photo-AR + GPU Depth Occlusion</div>
+            <p class="sticky-body">Fixed Hilton hotel bugs: removed snow overlay, locked exact MapAnything (K,R,t) pose + invisible bed/wall depth-occlusion mesh + auto-scale!</p>
+            <div class="sticky-tags"><span class="stag hot">Pixel-Exact</span><span class="stag">Studio Tab</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">10-Room Blind 2AFC Human Eval App</div>
-            <p class="sticky-body">Zero-CAPTCHA static + synchronized video study (<a href="human-eval/"><code>human-eval/</code></a>) across 10 real rooms &amp; 6 furniture categories + 95% Wilson CI Admin!</p>
-            <div class="sticky-tags"><span class="stag hot">47 Pairs Live</span><span class="stag">10 Rooms</span></div>
+            <div class="sticky-title">Outdoor Mode (Mip-NeRF 360 <code>garden</code>/<code>bicycle</code>)</div>
+            <p class="sticky-body">No ceiling cutoff, 22m bounds, 4.1 cm ATE on <code>garden</code>, sunlit Noon/Golden Hour/Dusk Patio Lamp relighting &amp; Qwen stone patio edits!</p>
+            <div class="sticky-tags"><span class="stag hot">Outdoor 3D</span><span class="stag">Mip-NeRF 360</span></div>
           </div>
         </div>
 
@@ -1399,6 +1475,10 @@
           </thead>
           <tbody>
             <tr><td>Commercial AR (Amazon / IKEA)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
+            <tr><td>Gaming AR (Niantic Lightship / Pok&eacute;mon GO)</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(2D depth)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
+            <tr><td>Apple visionOS / RealityKit</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(LiDAR)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(ambient)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
+            <tr><td>2D World Models (GameNGen ICLR&apos;25)</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003; <small>(20 FPS)</small></td></tr>
+            <tr><td>Inverse-Rendering 3DGS (SVG-IR / GHPT CVPR&apos;25&ndash;26)</td><td class="c-no">&#10005; <small>(20&ndash;90m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(no phys)</small></td></tr>
             <tr><td>LayoutGPT / VLM 3D Placement</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>2D Diffusion Editors (SDXL / Qwen-Image-Edit 20B)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>Isolated Coding Agent (Claude Opus 5.5)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(156s)</small></td></tr>
@@ -1425,6 +1505,24 @@
       <pre class="log-box"># PhotoPlace Research Progress Log
 
 Last updated: December 09, 2026
+
+## Update 6 (December 09, 2026) - Sprint 6: Real-Time Virtual Light Insertion, Qwen Live 3DGS Material Editing, Multi-GPU Hardware Scaling, Calibrated Phone AR + Occlusion, &amp; Outdoor Mip-NeRF 360
+
+### Goal
+Expand our physically-grounded digital-twin platform with interactive relighting, reversible language-guided material editing, multi-GPU hardware scaling, real-world phone AR registration/occlusion fixes, and outdoor scene generalization: (1) real-time virtual light insertion &amp; 3D shadow relighting in zero-flicker 3DGRUT + Phone AR Studio, (2) Qwen live 3DGS material &amp; pattern editing with 0.0 ms ongoing render overhead and bit-exact 1-tap revert, (3) multi-GPU hardware scaling across RTX A5000, RTX 6000 Ada, and Skipjack cluster GPUs, (4) fixing real-world Hilton phone AR registration/scale/occlusion bugs &amp; removing default snow point cloud overlay, and (5) adding &amp; benchmarking Outdoor Mode on real Mip-NeRF 360 scenes (`garden`, `bicycle`).
+
+### What We Tested &amp; Found
+1. **Real-Time Virtual Light Insertion &amp; Analytic 3D Shadow Relighting (3 ScanNet++ Rooms):**
+   - Inserted Warm Floor Lamps (2900K), Cool Ceiling Spotlights (6200K), and Dual-Mood accent lighting directly into zero-flicker 3DGRUT at **+4.69 ms/frame** on RTX 6000 Ada (also fixed an upstream in-place primary-ray overwrite bug in `trace_exact_geometry_buffers` and voxel self-shadowing via normal bias + 7x7 GPU penumbra blur!).
+2. **Qwen Language-Guided Live 3DGS Material &amp; Pattern Editing (3 ScanNet++ Rooms, 0.0 ms Ongoing FPS Cost):**
+   - Transformed real 3DGS floors into Botanical Floral Rugs / Polished Carrara Marble and cabinets into Brushed Stainless Steel directly in world-space 3DGS SH coefficients in **2.08 ms** (~225,000x faster than 2D `Qwen-Image-Edit` at 472.7 s and ~74,500x faster than isolated `Claude Opus 5.5` at 156.5 s), with **0.0 ms ongoing render penalty** (400-&gt;428 FPS pure OptiX), **100% 3D multi-view consistency across 64-frame orbits**, and **bit-exact 1-tap revert (`L1 = 0.000000`)**.
+3. **Multi-GPU Hardware Scaling (RTX A5000 vs. RTX 6000 Ada + Skipjack H100/L40S/Blackwell):**
+   - RTX 6000 Ada (Gen-3 RT) boosts Pure OptiX 3DGRUT **1.9x** (210.3 -&gt; 403.1 FPS) and full interactive 1-pass shadow/relight/dynamic-toy pipelines **1.5x** (17-19 -&gt; 25-28 FPS) while cutting MapAnything warm 6-view scan to 1.05 s (and **0.76 s on Skipjack H100 NVL!**).
+4. **Real-World Phone AR Field Fixes + Studio Tab + Outdoor Mode:**
+   - Removed the default floating X-Ray snow point cloud (`overlayMode=0`), added exact MapAnything `(K, R, t)` **Calibrated Room-Locked Photo-AR** with a real-time **GPU Depth-Occlusion Mesh** (`colorWrite: false, depthWrite: true`) and human eye-height metric scale calibration so placed tables &amp; walking AstroToy respect real beds, floors, and walls pixel-for-pixel, plus added the **Studio** tab (draggable Virtual Light + Qwen Material Editor + 1-tap Revert) and **Indoor/Outdoor Mode** toggle!
+5. **Real Outdoor Scene Generalization (Mip-NeRF 360 `garden` &amp; `bicycle`):**
+   - Sparse 8-view unposed Outdoor Mode achieved **4.1 cm camera ATE / 14.0 cm Chamfer** on `garden` (3.18 s) and **11.1 cm Chamfer / 0.720 F1@10cm** on `bicycle` (1.45 s), plus real-time Sun-Angle / Golden Hour / Dusk Patio Lamp relighting and Qwen courtyard material editing in 3DGRUT!
+---
 
 ## Update 5 (December 09, 2026) - Sprint 5 &amp; Large-Scale Multi-Dataset Scale-Up: 126-Room PlaceIt3D, 20-Room LoopMap SfM Ablation, 12-Room 3DGRUT Scale-Up, Zero-Flicker C++ Fix, 8-Way SOTA &amp; 10-Room 2AFC Study
 

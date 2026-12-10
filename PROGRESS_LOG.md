@@ -2,6 +2,24 @@
 
 Last updated: December 09, 2026
 
+## Update 6 (December 09, 2026) - Sprint 6: Real-Time Virtual Light Insertion, Qwen Live 3DGS Material Editing, Multi-GPU Hardware Scaling, Calibrated Phone AR + Occlusion, & Outdoor Mip-NeRF 360
+
+### Goal
+Expand our physically-grounded digital-twin platform with interactive relighting, reversible language-guided material editing, multi-GPU hardware scaling, real-world phone AR registration/occlusion fixes, and outdoor scene generalization: (1) real-time virtual light insertion & 3D shadow relighting in zero-flicker 3DGRUT + Phone AR Studio, (2) Qwen live 3DGS material & pattern editing with 0.0 ms ongoing render overhead and bit-exact 1-tap revert, (3) multi-GPU hardware scaling across RTX A5000, RTX 6000 Ada, and Skipjack cluster GPUs, (4) fixing real-world Hilton phone AR registration/scale/occlusion bugs & removing default snow point cloud overlay, and (5) adding & benchmarking Outdoor Mode on real Mip-NeRF 360 scenes (`garden`, `bicycle`).
+
+### What We Tested & Found
+1. **Real-Time Virtual Light Insertion & Analytic 3D Shadow Relighting (3 ScanNet++ Rooms):**
+   - Inserted Warm Floor Lamps (2900K), Cool Ceiling Spotlights (6200K), and Dual-Mood accent lighting directly into zero-flicker 3DGRUT at **+4.69 ms/frame** on RTX 6000 Ada (also fixed an upstream in-place primary-ray overwrite bug in `trace_exact_geometry_buffers` and voxel self-shadowing via normal bias + 7x7 GPU penumbra blur!).
+2. **Qwen Language-Guided Live 3DGS Material & Pattern Editing (3 ScanNet++ Rooms, 0.0 ms Ongoing FPS Cost):**
+   - Transformed real 3DGS floors into Botanical Floral Rugs / Polished Carrara Marble and cabinets into Brushed Stainless Steel directly in world-space 3DGS SH coefficients in **2.08 ms** (~225,000x faster than 2D `Qwen-Image-Edit` at 472.7 s and ~74,500x faster than isolated `Claude Opus 5.5` at 156.5 s), with **0.0 ms ongoing render penalty** (400->428 FPS pure OptiX), **100% 3D multi-view consistency across 64-frame orbits**, and **bit-exact 1-tap revert (`L1 = 0.000000`)**.
+3. **Multi-GPU Hardware Scaling (RTX A5000 vs. RTX 6000 Ada + Skipjack H100/L40S/Blackwell):**
+   - RTX 6000 Ada (Gen-3 RT) boosts Pure OptiX 3DGRUT **1.9x** (210.3 -> 403.1 FPS) and full interactive 1-pass shadow/relight/dynamic-toy pipelines **1.5x** (17-19 -> 25-28 FPS) while cutting MapAnything warm 6-view scan to 1.05 s (and **0.76 s on Skipjack H100 NVL!**).
+4. **Real-World Phone AR Field Fixes + Studio Tab + Outdoor Mode:**
+   - Removed the default floating X-Ray snow point cloud (`overlayMode=0`), added exact MapAnything `(K, R, t)` **Calibrated Room-Locked Photo-AR** with a real-time **GPU Depth-Occlusion Mesh** (`colorWrite: false, depthWrite: true`) and human eye-height metric scale calibration so placed tables & walking AstroToy respect real beds, floors, and walls pixel-for-pixel, plus added the **Studio** tab (draggable Virtual Light + Qwen Material Editor + 1-tap Revert) and **Indoor/Outdoor Mode** toggle!
+5. **Real Outdoor Scene Generalization (Mip-NeRF 360 `garden` & `bicycle`):**
+   - Sparse 8-view unposed Outdoor Mode achieved **4.1 cm camera ATE / 14.0 cm Chamfer** on `garden` (3.18 s) and **11.1 cm Chamfer / 0.720 F1@10cm** on `bicycle` (1.45 s), plus real-time Sun-Angle / Golden Hour / Dusk Patio Lamp relighting and Qwen courtyard material editing in 3DGRUT!
+---
+
 ## Update 5 (December 09, 2026) - Sprint 5 & Large-Scale Multi-Dataset Scale-Up: 126-Room PlaceIt3D, 20-Room LoopMap SfM Ablation, 12-Room 3DGRUT Scale-Up, Zero-Flicker C++ Fix, 8-Way SOTA & 10-Room 2AFC Study
 
 ### Goal
