@@ -1,6 +1,28 @@
 # PhotoPlace Research Progress Log
 
-Last updated: December 10, 2026
+Last updated: December 11, 2026
+
+## Update 7 (December 11, 2026) - Continuous Coverage-Driven Auto-Scan, 4-Game Scene-Aware AR Suite, Photorealistic 3DGRUT Gameplay Videos & Full Dashboard Synchronization
+
+### Goal
+Remove manual photo-clicking friction via hands-free continuous roaming, prove scene-aware physical interaction through 4 full AR mini-games running on real metric digital twins, render photorealistic zero-flicker NVIDIA 3DGRUT gameplay reels of all 4 games inside real ScanNet++ rooms, and harmonize every dashboard tab with inline hover-to-play videos throughout the main Results page.
+
+### What We Built, Verified & Rendered
+1. **Continuous Coverage-Driven Auto-Scan (`webapp/static/auto_scan.js`, `src/photoplace/webapp/server.py`):**
+   - Users roam naturally with a calm HUD guidance compass instead of manually clicking 6-8 photos and waiting.
+   - Scores every candidate frame for Laplacian sharpness, angular/positional baseline diversity, and panoramic coverage; automatically triggers Stage-1 digital twin unlock as soon as 6 diverse sharp views arrive (soft chime + 0-ms same-session Android Chrome WebXR lock).
+   - Continues silently accumulating up to 16 farthest-point keyframes for non-destructive background twin refinements that preserve all user-pinned furniture and active toys! Verified via `tests/test_auto_scan.mjs` + `tests/test_xr_math.mjs`.
+2. **4-Game Scene-Aware AR Suite (`src/photoplace/physics/ar_games.py`, `webapp/static/ar_games.js`):**
+   - **Street RoboSoccer (`3v3` / `5v5`):** Automatically discovers the longest open floor corridor, installs 2 physical 3D goals inset inside open floor (0 back-net clipping), adapts `5v5` vs. `3v3` to open floor area (with crowding advisory on `5v5` toggle in tight rooms), and rewards furniture/wall ricochets (`BANK-SHOT GOAL!`) at `0.38-0.61 ms/tick` with `0` clipping!
+   - **RoboKombat AR Duel (`1P vs. AI`, Best of 3):** Heavy kicks and Uppercuts launch knocked-back fighters into real room sofas/chairs/walls triggering elastic `WALL / FURNITURE SLAM! +12` rebounds, while intentional jumps vault onto real climbable furniture for `HIGH GROUND +4` (`0.09-0.11 ms/tick`, `0` wall pass-thru).
+   - **Room Trick-Shot Mini-Golf:** 9-hole auto-course around real clutter with live 2-bounce 3D bank-shot aim laser preview, Qwen floor friction (`wood` vs. `carpet`), Loft Chip over low shoes/cables, and bonus stars (`0.05-0.28 ms/tick`).
+   - **Floor-Is-Lava Furniture Parkour:** Cyclic rising lava tide floods ONLY real floor zones while real beds/sofas/tables (or fallback Safe Pads) act as safe high-ground above wall-bouncing Room Drones (`0.07-0.09 ms/tick`).
+   - Verified with **41/41 pytest PASSED**, Node tests PASSED, and 2x2 real ScanNet++ verification proof (`ar_games_scene_aware_proof.png`).
+3. **4 Photorealistic Zero-Flicker `3DGRUT` ScanNet++ Gameplay Videos (`scripts/render_ar_games_3dgrut_videos.py`):**
+   - Rendered all 4 games inside real ScanNet++ digital twins on GPU with moving shadows, hardwood Fresnel reflections, and exact foreground chair/table occlusion: `ar_game_soccer_9071e139d9_3dgrut.mp4` (`BANK-SHOT GOAL!`), `ar_game_duel_07ff1c45bb_3dgrut.mp4` (`FURNITURE SLAM! +12` + `4x COMBO!`), `ar_game_golf_acd69a1746_3dgrut.mp4` (`BANK-SHOT HOLE IN ONE!`), and `ar_game_parkour_9071e139d9_3dgrut.mp4` (depth-aware glowing floor magma around café table/chair legs).
+4. **Full Dashboard Harmonization & Inline Results Videos (`site/index.html`):**
+   - Embedded all 16 hover-to-play zero-flicker videos directly alongside static figures across Results Sections `2`, `6`, `7`, `9A`, `9B`, `9D`, `9F`, and `9G` (strictly hover-only, zero autoplay) and synchronized Header, Overview KPIs, Methodology, Failure Cases (aligned Card 7 with unbiased Section 9E relocalizer metrics), Scrum Board counters/cards, Literature matrix, and Progress Log!
+---
 
 ## Update 6 (December 10, 2026) - Sprint 6+: 5-GPU Blackwell Scaling (41.8 FPS), 12-Room Editing Scale-Up, 20-Room Live Phone AR v9 Relocalizer, 8-Style 3D Atmosphere & 5-Scene Outdoor Mip-NeRF 360
 

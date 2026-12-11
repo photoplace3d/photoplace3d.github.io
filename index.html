@@ -382,11 +382,11 @@
 
 <header class="hero">
   <div class="container">
-    <div class="sprint-pill"><span class="sprint-dot"></span>Sprint 6 Complete &middot; Live Research Progress</div>
+    <div class="sprint-pill"><span class="sprint-dot"></span>Sprint 6+ Complete &middot; Live Research Progress</div>
     <h1 class="publication-title">PhotoPlace: Real-Time Photorealistic &amp; Collision-Aware 3D Furniture Placement</h1>
     <p class="publication-subtitle">
-      Turning ~10 sparse phone photos into a 26-second metric 3D digital twin with language- &amp; lighting-aware placement,
-      VLM-guided floor materials, zero-flicker shadow- &amp; reflection-aware hybrid ray tracing, and live phone AR physics.
+      Turning hands-free continuous phone roaming (~6&ndash;16 keyframes) into a metric 3D digital twin with language- &amp; lighting-aware placement,
+      VLM-guided materials, zero-flicker hybrid ray tracing (up to 41.8 FPS on Blackwell), reversible relighting/editing, and live Phone AR physics &amp; games.
     </p>
     <div class="publication-links">
       <a class="btn-pill" href="#overview" onclick="switchTab('overview')">Overview &amp; Demos</a>
@@ -397,7 +397,7 @@
       <a class="btn-pill secondary" href="#failures" onclick="switchTab('failures')">Failure Cases</a>
       <a class="btn-pill secondary" href="PROGRESS_LOG.md">Plain-Text Log</a>
     </div>
-    <div class="status-note">Last updated: December 10, 2026 &middot; Zero-flicker elliptical orbital &amp; dynamic toy videos play strictly on mouse hover (zero autoplay).</div>
+    <div class="status-note">Last updated: December 11, 2026 &middot; All 17 zero-flicker 3D orbit, relighting, material-editing, dynamic toy &amp; AR game videos play strictly on mouse hover (zero autoplay).</div>
   </div>
 </header>
 
@@ -421,32 +421,32 @@
   <!-- ==================== TAB 1: OVERVIEW ==================== -->
   <div id="tab-overview" class="tab-panel active">
     <div class="abstract-box">
-      <h2 class="title" style="text-align:left;font-size:1.28rem;margin-bottom:10px;">Unified System Overview (Sprints 1&ndash;6)</h2>
+      <h2 class="title" style="text-align:left;font-size:1.28rem;margin-bottom:10px;">Unified System Overview (Sprints 1&ndash;6+)</h2>
       <p>
         Current furniture placement methods force an awkward tradeoff: 3D placement systems like <strong>PlaceIt3D (ICCV&apos;25)</strong> find collision-free
         coordinates but paste unlit CAD meshes with zero shadows or reflections, whereas 2D generative editors (<strong>SDXL</strong>, <strong>PIXLRelight</strong>, <strong>Qwen-Image-Edit 20B</strong>)
         take 3&ndash;500 seconds per frame, drift the real room background, alter product textures, and break 3D multi-view consistency.
-        <strong>PhotoPlace</strong> unifies 26-second sparse-photo onboarding, collision- &amp; sunlit-aware language placement, local VLM material estimation,
-        zero-flicker <strong>Material- &amp; Shadow-Aware 3DGRUT</strong> ray tracing, a cross-platform <strong>Phone AR PWA</strong> with exact 3D OBB collision physics,
-        and dynamic articulated walking toys (plus an instant 135 FPS single-photo <code>NeuralRT v2</code> mode).
+        <strong>PhotoPlace</strong> unifies hands-free <strong>Continuous Auto-Scan</strong> / 26-second onboarding, collision- &amp; sunlit-aware language placement, local VLM material estimation,
+        zero-flicker <strong>Material- &amp; Shadow-Aware 3DGRUT</strong> ray tracing, reversible virtual lighting / Qwen material editing / 8 deterministic 3D Atmosphere moods,
+        and an Android WebXR + iOS <strong>Phone AR PWA</strong> featuring exact 3D OBB collision physics, dynamic walking toys, and <strong>4 scene-aware AR games</strong> (plus 135 FPS single-photo <code>NeuralRT v2</code>).
       </p>
       <p>
-        <strong>Key Highlights (Sprints 3&ndash;5 &amp; Large-Scale Scale-Up):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (701 tasks)</strong>,
-        PhotoPlace hits <strong>98.4% GT collision-free</strong> in 0.22 ms with <strong>92.9% vs. 50.0% sunlit satisfaction</strong> and <strong>90.4% vs. 84.7% full success</strong> (non-overlapping 95% CIs!);
+        <strong>Key Highlights (Sprints 3&ndash;6+):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (701 tasks)</strong>,
+        PhotoPlace hits <strong>98.4% GT collision-free</strong> in 0.22 ms with <strong>92.9% vs. 50.0% sunlit satisfaction</strong> and <strong>90.4% vs. 84.7% full success</strong> (non-overlapping 95% CIs);
         local <strong>Reason2Relight-Lite</strong> cuts metallic RMSE <strong>3.4&times;</strong> vs. Nie&szlig;ner&apos;s <code>IIF (CVPR&apos;26)</code>;
-        <strong>PhotoPlace-AnySplat</strong> boosts OptiX 3DGRUT speed <strong>+18.1%</strong> in 26 s onboarding (verified across <strong>12 diverse ScanNet++ rooms</strong>!);
-        and <strong>Sprint 5</strong> adds a <strong>20-room Meta LoopMap (+ARKit Sim(3))</strong> SfM ablation (-40.6% Chamfer at 20v!), floor-safe <strong>3DGS floater pruning</strong> (+24&ndash;49% OptiX FPS),
-        a permanent <strong>C++/CUDA zero-flicker fix</strong> in NVIDIA 3DGRUT (<code>0.000000</code> static flicker!), an <strong>8-way SOTA + Isolated Claude Opus 5.5</strong> benchmark,
-        and our live <a href="human-eval/"><strong>10-Room Blind 2AFC Human Evaluation Study (47 pairs)</strong></a>!
+        <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
+        our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
+        <strong>Blackwell RTX PRO 6000</strong> scales zero-flicker 3DGRUT to <strong>41.8 FPS</strong> shadow-aware (<strong>411.7 FPS</strong> Pure OptiX, <strong>0.79 s</strong> warm 6v scan);
+        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> (&lt;0.6 ms physics, 0 clipping, verified in photorealistic 3DGRUT reels) alongside our live <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (47 pairs)</strong></a>!
       </p>
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-card"><div class="kpi-val green">98.4%</div><div class="kpi-lbl">GT coll-free across ALL 126 PlaceIt3D ScanNet v2 rooms (701 tasks · 93% vs 50% sunlit)</div></div>
-      <div class="kpi-card"><div class="kpi-val green">20.9 FPS</div><div class="kpi-lbl">Zero-flicker Material- &amp; Shadow-Aware 3DGRUT (0.0000 leak + wood reflections)</div></div>
-      <div class="kpi-card"><div class="kpi-val green">69%</div><div class="kpi-lbl">Blind 2AFC VLM-Judge preference vs. 5 baselines (48 AB+BA trials)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">98.4%</div><div class="kpi-lbl">GT coll-free across ALL 126 PlaceIt3D ScanNet v2 rooms (701 tasks &middot; 93% vs 50% sunlit)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">41.8 FPS</div><div class="kpi-lbl">Zero-flicker shadow-aware 3DGRUT on Blackwell RTX PRO 6000 (20.9 FPS A5000 &middot; 0.0000 leak)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">24.38 dB</div><div class="kpi-lbl">12-room ScanNet++ clean MCMC rebuild (+5.68 dB &middot; 12/12 bit-exact L1=0.0000 revert)</div></div>
       <div class="kpi-card"><div class="kpi-val">12.3 cm</div><div class="kpi-lbl">20-room ScanNet++ SfM Chamfer via LoopMap 20v + Sim(3) (-40.6% vs MapAnything)</div></div>
-      <div class="kpi-card"><div class="kpi-val">10 Rooms</div><div class="kpi-lbl">Live Blind 2AFC Human Study (47 pairs: stills + zero-flicker 3D videos)</div></div>
+      <div class="kpi-card"><div class="kpi-val">4 Games</div><div class="kpi-lbl">Scene-aware AR Suite (&lt;0.6 ms physics, 0 clipping) + 10-Room Blind 2AFC Study (47 pairs)</div></div>
     </div>
 
     <div class="section-block">
@@ -507,9 +507,9 @@
     </div>
 
     <div class="section-block">
-      <h2 class="title">Zero-Flicker 3D Orbit, Tight-Clutter &amp; Dynamic Toy Demos (Hover Mouse to Play)</h2>
+      <h2 class="title">Zero-Flicker 3D Orbit, Relighting, Material Editing, Dynamic Toy &amp; AR Game Demos (Hover Mouse to Play)</h2>
       <p style="text-align:center;color:var(--muted);font-size:0.9rem;margin-top:-8px;margin-bottom:16px;">
-        <strong>Sprint 5 Zero-Flicker Upgrade:</strong> All 3DGRUT videos below are re-rendered with our patched <code>hybridTracer.cpp</code> sync fix + fixed BRDF seed + deterministic Gaussian background + floor-safe floater pruning (zero frame-to-frame flicker; the live Phone AR PWA renders locally via deterministic Three.js PBR and never flickers).
+        <strong>Zero-Flicker 3DGRUT Video Suite (16 Demos &mdash; Also Embedded Inline Across Results):</strong> All 3DGRUT videos are rendered with our patched <code>playgroundKernel.cu</code> + <code>hybridTracer.cpp</code> sync fix, fixed BRDF seed, deterministic Gaussian background, and floor-safe floater pruning (<code>0.000000</code> stationary flicker; the live Phone AR PWA renders via deterministic Three.js PBR and never flickers).
       </p>
       <div class="grid-2">
         <div class="card">
@@ -648,8 +648,8 @@
     <div class="section-block">
       <h2 class="title">Unified Two-Stage Architecture</h2>
       <p>
-        PhotoPlace separates a <strong>26-second one-time room scan</strong> (metric 3D geometry, SV-HDR light field, VLM floor materials, and scale-regularized 3DGS twin)
-        from a <strong>real-time placement &amp; hybrid ray-tracing loop</strong> running interactively at 24&ndash;27 FPS (or 135 FPS in single-photo mode).
+        PhotoPlace separates a <strong>fast room scan</strong> (hands-free Continuous Auto-Scan / 26-second <code>PhotoPlace-AnySplat</code>, or 2.4-min posed <code>gsplat</code> MCMC rebuild at <strong>24.38 dB</strong> for metric geometry, SV-HDR light field, and VLM materials)
+        from a <strong>real-time placement, editing, physics &amp; hybrid ray-tracing loop</strong> running interactively at 21&ndash;42 FPS (A5000 &rarr; Blackwell RTX PRO 6000; or 135 FPS in single-photo mode).
       </p>
       <div class="card">
         
@@ -737,7 +737,7 @@
   <line x1="696" y1="334" x2="725" y2="318" stroke="#15803d" stroke-width="1.4" marker-end="url(#aGreen)"/>
 </svg>
 
-        <figcaption><strong>Unified PhotoPlace Architecture (Sprints 1&ndash;6):</strong> One 26-second onboarding pass (optional <code>LoopMap+ARKit Sim(3)</code> front-end + floor-safe 3DGS floater pruning) powers collision- &amp; sunlit-aware 3D placement, zero-flicker Material- &amp; Shadow-Aware 3DGRUT ray tracing, and our cross-platform Phone AR PWA.</figcaption>
+        <figcaption><strong>Unified PhotoPlace Architecture (Sprints 1&ndash;6+):</strong> One continuous roaming or 26-second onboarding pass (optional <code>LoopMap+ARKit Sim(3)</code> front-end + posed MCMC clean rebuild &amp; floor-safe pruning) powers collision- &amp; sunlit-aware 3D placement, zero-flicker Material- &amp; Shadow-Aware 3DGRUT ray tracing (up to 41.8 FPS on Blackwell), reversible relighting/editing, and our Android WebXR + iOS Phone AR PWA with 4 scene-aware AR games.</figcaption>
       </div>
     </div>
 
@@ -759,7 +759,7 @@
           <h3 class="subtitle" style="margin-top:0;">2. Reason2Relight-Lite (Zero-API VLM 3D Materials &amp; Physics)</h3>
           <p>
             Inspired by <em>Reason2Relight</em> and Matthias Nie&szlig;ner&apos;s <em>IIF (CVPR&apos;26)</em>, we query a local open-weight VLM (<strong>Qwen2.5-VL-7B</strong> or
-            <strong>Qwen3-VL-30B-A3B</strong> at \$0 API cost) with numbered semantic regions, pair it with <code>Marigold-IID</code> albedo, and reconcile views in 3D via
+            <strong>Qwen3-VL-30B-A3B</strong> at $0 API cost) with numbered semantic regions, pair it with <code>Marigold-IID</code> albedo, and reconcile views in 3D via
             <strong>zero-centered log-scale albedo leveling + robust L1 absolute roughness/metallic voxel fusion</strong>.
           </p>
           <p>
@@ -768,20 +768,18 @@
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">3. PhotoPlace-AnySplat (26 s Setup) &amp; Floor-Safe Floater Pruning</h3>
+          <h3 class="subtitle" style="margin-top:0;">3. Continuous Auto-Scan, PhotoPlace-AnySplat (26 s) &amp; Clean MCMC 3DGS</h3>
           <p>
-            Freezing VGGT (1.16B) and fine-tuning AnySplat&apos;s 32.8M Gaussian head on real indoor ARKitScenes rooms with <strong>isotropy &amp; max-scale regularization</strong>
-            slashes needle splats <strong>135&times;</strong> (to 0.15&ndash;0.26%) and speeds up live 3DGRUT ray tracing by <strong>+18.1% (51.3 &rarr; 60.6 FPS)</strong>!
-            In Sprint 5, we further added <strong>floor-safe geometry-guided 3DGS floater pruning</strong> (explicitly guarding <code>|z - z_floor| &le; 24 cm</code>) to strip mid-air fog/smoke floaters with zero floor holes and higher OptiX FPS.
+            On live phones, <strong>Continuous Coverage-Driven Auto-Scan</strong> (<code>auto_scan.js</code>) lets users simply roam naturally: once 6 diverse, sharp keyframes land, Stage 1 unlocks automatically with a chime and zero-ms ARCore WebXR lock, while continuing to collect up to 16 farthest-point keyframes for silent background refinements that preserve pinned furniture.
+            For fast neural twins, isotropy-regularized <strong>PhotoPlace-AnySplat</strong> slashes needle splats <strong>135&times;</strong> and speeds OptiX <strong>+18.1%</strong> in 26 s; for hole-free full-room quality, posed <strong><code>gsplat</code> MCMC + flat-surfel + floor-safe floater pruning</strong> (~2.4 min) lifts 12-room ScanNet++ PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with zero floor holes.
           </p>
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">4. Zero-Flicker Material- &amp; Shadow-Aware 3DGRUT + Dynamic Toys</h3>
+          <h3 class="subtitle" style="margin-top:0;">4. Zero-Flicker 3DGRUT (41.8 FPS Blackwell), Reversible Edits &amp; 4 AR Games</h3>
           <p>
-            Inside live NVIDIA <strong>3DGRUT</strong> (patched in Sprint 5 to synchronize <code>cudaStream</code> before <code>cuEnvMap</code> destruction + fixed per-frame BRDF seed + deterministic <code>scene_mog.trace()</code> background for <strong>zero temporal flicker</strong>), we analytically intersect the metric floor plane,
-            march a 64&sup3; mesh shadow volume along dominant SV-HDR lights (+2&ndash;3 ms), and trace VLM-gated planar Fresnel floor reflections on hardwood with <strong>0.000000 far-field leakage</strong>.
-            Dynamic articulated toys run via <strong>4.1 ms in-place OptiX BVH refitting</strong>, while instant single-photo <code>NeuralRT v2</code> runs at 135 FPS.
+            Inside patched zero-flicker NVIDIA <strong>3DGRUT</strong>, we analytically intersect the metric floor plane, march a 64&sup3; shadow volume along SV-HDR + virtual lights, and trace VLM-gated planar Fresnel wood reflections (<strong>0.000000</strong> far-field leak; <strong>41.8 FPS</strong> shadow-aware and <strong>40.1 FPS</strong> dynamic BVH on Blackwell RTX PRO 6000), alongside 2.8 ms bit-exact reversible Qwen material edits and 8 zero-diffusion 3D Atmosphere moods.
+            On the same metric twin, our <strong>4-Game Scene-Aware AR Suite</strong> (<code>ar_games.py</code>: Street RoboSoccer, RoboKombat AR Duel, Room Trick-Shot Mini-Golf, Floor-Is-Lava Parkour) runs at <strong>&lt;0.6 ms/tick</strong> with 0% clipping over our free-tier persistent Cloudflare PWA (<code>photoplace-ar.mvp18.workers.dev</code>).
           </p>
         </div>
       </div>
@@ -859,6 +857,22 @@
           <tbody><tr><td><code>9071e139d9</code><br><small style='color:#6b7280'>satin hardwood floor (r=0.35)</small></td><td>35.6 ms</td><td><strong>+3.7 ms</strong></td><td>+34.0 ms (13.0%)</td><td><strong>13.7 FPS</strong></td><td>12.1 FPS</td><td><strong>0.000015</strong></td><td>0.00056 m</td></tr><tr><td><code>07ff1c45bb</code><br><small style='color:#6b7280'>carpet (r=0.86)</small></td><td>38.2 ms</td><td><strong>+3.2 ms</strong></td><td>+0.0 ms (0.0%)</td><td><strong>24.1 FPS</strong></td><td>19.7 FPS</td><td><strong>0.000000</strong></td><td>0.00043 m</td></tr><tr><td><code>acd69a1746</code><br><small style='color:#6b7280'>carpet (r=0.85)</small></td><td>37.6 ms</td><td><strong>+2.4 ms</strong></td><td>+0.0 ms (0.0%)</td><td><strong>25.0 FPS</strong></td><td>20.2 FPS</td><td><strong>0.000000</strong></td><td>0.00056 m</td></tr><tr class='best'><td><code>9071e139d9 (E2E 26s Fast PLY!)</code><br><small>PhotoPlace-AnySplat 26s + Mat+Shadow</small></td><td>34.6 ms</td><td><strong>+3.3 ms</strong></td><td>+34.2 ms (9.6%)</td><td><strong>13.9 FPS</strong></td><td>12.2 FPS</td><td><strong>0.000000</strong></td><td>0.00133 m</td></tr></tbody>
         </table>
       </details>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/orbit_9071e139d9_mat_ellipse.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Live Elliptical 3DGRUT Orbit &mdash; Walnut Hardwood (<code>9071e139d9</code>):</strong> Hover to play smooth C&sup;&infin; sweep with directional shadows &amp; glossy hardwood reflections.</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/orbit_07ff1c45bb_mat_ellipse.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Live Elliptical 3DGRUT Orbit &mdash; Matte Carpet (<code>07ff1c45bb</code>):</strong> Soft carpet shadows + exact foreground red-chair occlusion across continuous viewpoint sweeps.</figcaption>
+        </div>
+      </div>
       <figure style="margin-bottom:16px;"><img src="assets/figures/sprint3_component_ablations.png" alt="Component Ablations & OptiX BVH Speedup"><figcaption><strong>Component-Wise Latency, +18% OptiX BVH Speedup &amp; Material Adaptation:</strong> (Left) Sub-4 ms combined cost of voxel shadows + glossy reflections. (Middle) Gaussian isotropy regularization cuts OptiX ray-tracing frame time by 18%. (Right) Automatic floor reflection activation on satin hardwood vs. matte carpet.</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/shadow_aware_3dgrut_9071e139d9.png" alt="Material- & Shadow-Aware Lounge"><figcaption><strong>Walnut Hardwood Lounge (<code>9071e139d9</code>):</strong> Directional floor shadows + subtle glossy hardwood reflections underneath the club chair and marble coffee table across 3 interior views.</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/shadow_aware_3dgrut_07ff1c45bb.png" alt="Material- & Shadow-Aware Conference Room"><figcaption><strong>Matte Carpet Conference Room (<code>07ff1c45bb</code>):</strong> Soft carpet contact shadows with exact foreground occlusion behind the real red chairs.</figcaption></figure>
@@ -978,6 +992,22 @@
           </tbody>
         </table>
       </details>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/gesture_drag_9071e139d9_track_a.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Instant Single-Photo Gesture Drag (Track A, 135 FPS):</strong> Live green/red collision blocking with 0.03 ms SV-HDR lighting updates.</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/orbit_acd69a1746_mat_ellipse.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Zero-Flicker 3DGRUT Orbit &mdash; Office (<code>acd69a1746</code>):</strong> Grounded floor shadows stay rock-steady and neatly occluded behind office desks.</figcaption>
+        </div>
+      </div>
       <div class="grid-2">
         <figure><img src="assets/figures/neuralrt_v2_cluttered_comparison.png" alt="NeuralRT v2 Cluttered"><figcaption>Cluttered unseen-furniture generalization: <code>NeuralRT v2</code> respects foreground occluders and matches Cycles OptiX in 7.4 ms.</figcaption></figure>
         <figure><img src="assets/figures/digital_twin_benchmark.png" alt="Digital Twin Benchmark"><figcaption>MapAnything cuts metric 3D reconstruction error 18&times; over VGGT and ~3&times; over raw iPhone LiDAR.</figcaption></figure>
@@ -986,7 +1016,7 @@
 
     <!-- Results 7: Sprint 4 Tight-Clutter Stress Tests, 3-Engine Phone Physics & Dynamic Articulated Toy -->
     <div class="section-block">
-      <h2 class="title">7. Sprint 4: Tight-Clutter Multi-Room Stress Tests, 3-Engine Physics &amp; Dynamic Walking Toy <span class="badge-new">NEW</span></h2>
+      <h2 class="title">7. Sprint 4: Tight-Clutter Multi-Room Stress Tests, 3-Engine Physics &amp; Dynamic Walking Toy</h2>
       <p>
         Moving decisively beyond lone chairs in open space, we verified our 3D collision meshes &amp; segmentation by tightly packing <strong>2&ndash;4 diverse non-chair categories</strong>
         (bookshelves, desks, side/coffee tables, ottomans, benches, cabinets, floor lamps, planters) amidst real clutter across <strong>9 diverse rooms spanning all 3 datasets</strong>
@@ -994,6 +1024,23 @@
         (<code>PhotoPlace OBB-SDF</code> vs. <code>PyBullet 3D</code> vs. <code>Skild AI Steel / Newton 1.8 GPU</code>), and demonstrated <strong>dynamic articulated walking toys + interactive bouncing props</strong>
         with moving shadows &amp; glossy reflections via <strong>4.1 ms in-place OptiX BVH refitting</strong>.
       </p>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/orbit_07ff1c45bb_cluttered_multi.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Tight-Clutter 4-Asset 3DGRUT Orbit (<code>07ff1c45bb</code>):</strong> 4 non-chair items packed at 8.1 cm mean GT clearance with crisp foreground red-chair occlusion.</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/orbit_acd69a1746_cluttered_multi.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Tight-Clutter 4-Asset 3DGRUT Orbit (<code>acd69a1746</code>):</strong> Desk, Ottoman, Floor Lamp &amp; Planter wedged into narrow office aisles (6.2 cm mean GT clearance).</figcaption>
+        </div>
+      </div>
 
       <figure style="margin-bottom:18px;"><img src="assets/figures/cluttered_6room_multiasset_gallery.png" alt="6-Room Tight-Clutter Gallery"><figcaption><strong>6-Room Cross-Dataset Tight-Clutter Gallery (ScanNet v2, ScanNet++, ARKitScenes Val):</strong> Non-chair multi-asset staging at <code>6&ndash;26 cm</code> clearance amidst real room clutter, including 7 cm low-clutter shoe avoidance and foreground chair Z-occlusion.</figcaption></figure>
 
@@ -1013,9 +1060,34 @@
           </tbody>
         </table>
       </details>
-      <figure style="margin-bottom:18px;"><img src="assets/figures/physics_3backend_benchmark.png" alt="3-Engine Physics Benchmark"><figcaption><strong>Why PhotoPlace OBB-SDF Wins Single-Room Live Phone AR Deployment:</strong> Skild Steel excels at 1,000+ batched RL environments, whereas for 1 live phone room host&harr;GPU substep sync makes it 18.5&times; slower (14.2 ms vs. 0.77 ms). PhotoPlace OBB-SDF guarantees strictly <strong>0.00 cm penetration</strong> with lively ricochet, pinned-item bounce, and zero GPU contention!</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/furniture_ricochet_collision_demo.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Live 0.77 ms OBB-SDF Ricochet Physics Demo:</strong> Elastic rebound off real clutter (0.00 cm penetration), pinned-item bounce, and tabletop snapping.</figcaption>
+        </div>
+        <figure><img src="assets/figures/physics_3backend_benchmark.png" alt="3-Engine Physics Benchmark"><figcaption><strong>3-Engine Deployment Benchmark:</strong> PhotoPlace OBB-SDF is 18.5&times; faster than Skild Steel (0.77 vs. 14.2 ms) for single-room live AR with zero GPU contention.</figcaption></figure>
+      </div>
 
       <h3 class="subtitle">Dynamic Articulated Walking Toy &amp; Interactive Props in Real-Time 3DGRUT (4.1 ms OptiX BVH Refit)</h3>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/dynamic_astrotoy_9071e139d9_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Dynamic AstroToy on Walnut Hardwood (<code>9071e139d9</code>, 15.1 FPS):</strong> Walks, kicks space ball, hops with moving shadows, hardwood reflections &amp; real sofa occlusion.</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/dynamic_astrotoy_07ff1c45bb_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Dynamic AstroToy in Cluttered Room (<code>07ff1c45bb</code>, 12.3 FPS):</strong> High-friction carpet braking (Qwen &mu;=0.88) &amp; crisp foreground red-chair occlusion.</figcaption>
+        </div>
+      </div>
       <figure style="margin-bottom:16px;"><img src="assets/figures/dynamic_astrotoy_9071e139d9_3dgrut.png" alt="Dynamic AstroToy Walnut Lounge"><figcaption><strong>Dynamic Walking Toy on Walnut Hardwood (<code>9071e139d9</code>, 15.1 FPS, 4.14 ms BVH refit):</strong> AstroToy walks, kicks the checkered space ball, hops in mid-air with moving shadows + glossy wood reflections, and ducks cleanly behind the real grey sofa (Qwen &mu;=0.40, e=0.40).</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/dynamic_astrotoy_07ff1c45bb_3dgrut.png" alt="Dynamic AstroToy Carpet Conference Room"><figcaption><strong>Dynamic Walking Toy in Crowded Carpeted Room (<code>07ff1c45bb</code>, 12.3 FPS, 4.11 ms BVH refit):</strong> High-friction carpet braking (Qwen &mu;=0.88, e=0.18), crisp mid-kick pose, mid-air leap beside real red chairs, and exact foreground chair occlusion!</figcaption></figure>
     </div>
@@ -1023,7 +1095,7 @@
     
     <!-- Results 8: Sprint 5 & Large-Scale Evaluation Scale-Up -->
     <div class="section-block">
-      <h2 class="title">8. Sprint 5 &amp; Large-Scale Multi-Dataset Scale-Up: 20-Room SfM, 12-Room 3DGRUT, Zero-Flicker C++ Fix &amp; 10-Room 2AFC Study <span class="badge-new">NEW</span></h2>
+      <h2 class="title">8. Sprint 5 &amp; Large-Scale Multi-Dataset Scale-Up: 20-Room SfM, 12-Room 3DGRUT, Zero-Flicker C++ Fix &amp; 10-Room 2AFC Study</h2>
       <p>
         In Sprint 5 we closed every remaining geometric, visual-artifact, baseline, and sample-size gap to match top-venue evaluation standards:
         (1) scaled our <strong>Official PlaceIt3D ScanNet v2</strong> benchmark to <strong>ALL 126 furniture-scale test rooms (701 tasks, Section 1)</strong>,
@@ -1114,21 +1186,40 @@
     
     <!-- Results 9: Sprint 6 Interactive Digital-Twin Editing, 5-GPU Blackwell Scaling, 20-Room Phone Relocalizer, 8-Style Atmosphere & 5-Scene Outdoor -->
     <div class="section-block">
-      <h2 class="title">9. Sprint 6: Virtual Light Relighting, 12-Room Qwen Editing, 5-GPU Blackwell Scaling, Live 6-DoF Phone AR, 8-Style Atmosphere &amp; 5-Scene Outdoor <span class="badge-new">NEW</span></h2>
+      <h2 class="title">9. Sprint 6+: Clean 12-Room Editing, 5-GPU Blackwell Scaling, Live WebXR + Auto-Scan, 8-Style Atmosphere, 5-Scene Outdoor &amp; 4 AR Games <span class="badge-new">NEW</span></h2>
       <p>
-        Building directly on our metric digital-twin foundation (~70% core placement &amp; relighting benchmarks, ~30% multi-application interactive showcase), Sprint 6 scales interactive editing, hardware performance, live walk-around phone AR, and outdoor generalization to full paper rigor:
-        (1) <strong>Real-Time Virtual Light Insertion &amp; 12-Room ScanNet++ Editing Scale-Up</strong> (<code>+4.69 ms</code> on 6000 Ada; <strong>12/12 bit-exact <code>L1=0.000000</code> revert</strong> &amp; 0.0 ms ongoing FPS cost),
-        (2) <strong>5-GPU Hardware Scaling up to Blackwell Gen-4 RT</strong> (<strong>411.7 FPS</strong> OptiX, <strong>41.8 FPS</strong> shadow-aware, <strong>0.79 s</strong> warm 6v scan on RTX PRO 6000 Blackwell!),
+        Building directly on our metric digital-twin foundation (~70% core placement &amp; relighting benchmarks, ~30% multi-application interactive showcase), Sprint 6+ scales interactive editing, hardware performance, hands-free walk-around phone AR, outdoor generalization, and scene-aware AR games to full paper rigor:
+        (1) <strong>Clean 12-Room Posed MCMC Rebuild + Virtual Light &amp; Qwen Editing</strong> (<code>18.70 &rarr; 24.38 dB</code>, <strong>12/12 bit-exact <code>L1=0.000000</code> revert</strong> &amp; 0.0 ms ongoing FPS cost),
+        (2) <strong>5-GPU Hardware Scaling up to Blackwell Gen-4 RT</strong> (<strong>411.7 FPS</strong> OptiX, <strong>41.8 FPS</strong> shadow-aware, <strong>0.79 s</strong> warm 6v scan on RTX PRO 6000 Blackwell),
         (3) <strong>Complete 5-Scene Official Mip-NeRF 360 Outdoor Benchmark</strong> (honestly contrasting 4 structured scenes at 4.1&ndash;16.0 cm ATE vs. dense flowerbed failure),
-        (4) <strong>Unbiased 20-Room ScanNet++ + Production Hilton OOD Relocalizer Benchmark</strong> (AP3P + dense landmarks + 4.5&deg; gravity gate: <strong>29/36 correct, 0/36 wrong-accepts</strong> on Hilton sweep, angle-binned recall &amp; wrong-accept rates across 20 rooms) + exact 3D OBB collision, persisted scan manifests, and 3-state toy physics, and
-        (5) <strong>8 Deterministic Zero-Diffusion 3D Atmosphere Styles</strong> (<code>+6.8 ms</code> in 3DGRUT + Phone AR v9 Studio)!
+        (4) <strong>Unbiased 20-Room ScanNet++ (480 Queries) + Production Hilton OOD Relocalizer Benchmark</strong> + Android Chrome WebXR 6-DoF &amp; free-tier persistent domain (<code>photoplace-ar.mvp18.workers.dev</code>),
+        (5) <strong>8 Deterministic Zero-Diffusion 3D Atmosphere Styles</strong> (<code>+6.8 ms</code> in 3DGRUT + Phone AR Studio), and
+        (6) <strong>Continuous Coverage-Driven Auto-Scan &amp; 4-Game Scene-Aware AR Suite</strong> (RoboSoccer, AR Duel, Room Golf, Floor-Is-Lava Parkour &mdash; &lt;0.6 ms physics, 0% clipping, 4 photorealistic 3DGRUT reels)!
       </p>
 
       <h3 class="subtitle">9A. Real-Time Virtual Light Insertion &amp; Analytic 3D Shadow Relighting (+4.69 ms/frame on 6000 Ada)</h3>
-      <figure style="margin-bottom:18px;"><img src="assets/figures/virtual_light_insertion_3dgrut.png" alt="Real-Time Virtual Light Insertion in 3DGRUT"><figcaption><strong>Virtual Light Relighting Across 3 ScanNet++ Rooms (Zero-Flicker 3DGRUT, +4.69 ms/frame on RTX 6000 Ada):</strong> Placing a virtual Standing Floor Lamp, Cool 6200K Overhead Spotlight, or Dual-Mood Accent Light relights BOTH real room surfaces (conditioned on <code>Reason2Relight-Lite</code> floor roughness) and inserted furniture with smooth 3D shadows and zero speckles.</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/virtual_light_toggle_9071e139d9.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Live Virtual Light Toggle Orbit (<code>9071e139d9</code>, +4.7 ms/frame):</strong> Floor Lamp OFF &rarr; Warm 2900K ON &rarr; Dual Mood across a zero-flicker 64-frame orbit.</figcaption>
+        </div>
+        <figure><img src="assets/figures/virtual_light_insertion_3dgrut.png" alt="Real-Time Virtual Light Insertion in 3DGRUT"><figcaption><strong>3-Room Virtual Light Comparison:</strong> Standing Floor Lamp, Cool 6200K Overhead Spot, and Dual-Mood Accent relight both real surfaces &amp; inserted furniture cleanly.</figcaption></figure>
+      </div>
 
       <h3 class="subtitle">9B. Qwen Language-Guided Live 3DGS Material &amp; Pattern Editing vs. 2D Image-Editing Baselines</h3>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/qwen_live_material_editing_3dgrut.png" alt="Qwen Live 3DGS Material and Pattern Editing"><figcaption><strong>Live 3DGS Material &amp; Pattern Editing Across 3 ScanNet++ Rooms:</strong> Natural-language prompts transform floors into a Botanical Floral Rug or Polished Carrara Marble and cabinets into Brushed Stainless Steel directly in world-space 3DGS SH coefficients in <strong>2.1 ms</strong> with <strong>0.0 ms ongoing FPS penalty</strong> and <strong>bit-exact 1-tap revert (<code>L1 = 0.000000</code>)</strong>!</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/qwen_material_edit_9071e139d9.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Live Qwen 3DGS Material Edit Reel (<code>9071e139d9</code>, 0.0 ms FPS cost):</strong> Botanical Floral Rug, Carrara Marble &amp; Brushed Steel in ~2 ms with bit-exact 1-tap revert.</figcaption>
+        </div>
+        <figure><img src="assets/figures/qwen_live_material_editing_3dgrut.png" alt="Qwen Live 3DGS Material and Pattern Editing"><figcaption><strong>3-Room Material &amp; Pattern Swaps:</strong> Direct world-space 3DGS SH editing achieves 100% 3D multi-view consistency and <code>L1 = 0.000000</code> revert.</figcaption></figure>
+      </div>
       <details open>
         <summary>View Quantitative 3DGS Live Material Editing vs. 2D Image-Editing Baselines (Speed, 3D Consistency &amp; Background Drift)</summary>
         <table>
@@ -1180,7 +1271,17 @@
           <tbody><tr><td><code>garden</code></td><td>8 unposed</td><td>1.86 s</td><td><strong>4.1 cm</strong></td><td>15.9 cm</td><td><strong>0.606</strong></td><td>0.65&times;</td></tr><tr><td><code>bicycle</code></td><td>8 unposed</td><td>1.55 s</td><td><strong>12.6 cm</strong></td><td>21.5 cm</td><td><strong>0.490</strong></td><td>0.88&times;</td></tr><tr><td><code>stump</code></td><td>8 unposed</td><td>1.56 s</td><td><strong>16.0 cm</strong></td><td>16.3 cm</td><td><strong>0.621</strong></td><td>0.71&times;</td></tr><tr style="background:#fff1f2;"><td><code>flowers</code> <small style='color:#b91c1c'>(foliage failure)</small></td><td>8 unposed</td><td>1.56 s</td><td><span style='color:#b91c1c;font-weight:700'>55.7 cm</span></td><td>38.8 cm</td><td><span style='color:#b91c1c;font-weight:700'>0.047</span></td><td>1.95&times;</td></tr><tr><td><code>treehill</code></td><td>8 unposed</td><td>1.56 s</td><td><strong>6.3 cm</strong></td><td>19.2 cm</td><td><strong>0.565</strong></td><td>0.84&times;</td></tr></tbody>
         </table>
       </details>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_mipnerf360_all5_benchmark.png" alt="Complete 5-Scene Official Mip-NeRF 360 Outdoor Benchmark"><figcaption><strong>Complete 5-Scene Official Mip-NeRF 360 Outdoor Benchmark (8 Unposed Frames, Zero Test-Time COLMAP):</strong> Structured outdoor scenes (<code>garden</code> 4.1 cm, <code>treehill</code> 6.3 cm, <code>bicycle</code> 12.6 cm, <code>stump</code> 16.0 cm) reconstruct accurately in 1.6 s (F1@10cm 0.49&ndash;0.62), while dense unstructured botanical petals (<code>flowers</code>, 55.7 cm ATE, 0.047 F1) transparently mark the current sparse unposed outdoor boundary.</figcaption></figure><figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_relight_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Relighting"><figcaption><strong>Outdoor Generalization &mdash; Mip-NeRF 360 <code>garden</code> Sun-Angle &amp; Dusk Patio Lamp Relighting:</strong> Real outdoor courtyard reconstructed without ceiling truncation, inserting grounded patio furniture (Armchair + Side Table + Standing Patio Lamp) across Daylight, High Noon Direct Sun (5600K), Golden Hour Sunset (3100K), and Dusk Twilight with Warm Patio Lamp ON!</figcaption></figure><figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_qwen_edit_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Qwen Material Editing"><figcaption><strong>Outdoor Qwen Courtyard Material Editing (<code>garden</code>):</strong> Swapping the real stone/gravel patio into a Botanical Floral Courtyard or Polished Travertine Stone Plaza in milliseconds with 0.0 ms ongoing render cost and bit-exact 1-tap revert (<code>L1 = 0.000000</code>).</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/outdoor_garden_relight_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Live Outdoor Sun &amp; Dusk Patio Relighting Video (Mip-NeRF 360 <code>garden</code>):</strong> Smooth transition from Daylight &rarr; Golden Hour Sunset &rarr; Dusk Twilight + Warm Standing Patio Lamp ON.</figcaption>
+        </div>
+        <figure><img src="assets/figures/outdoor_mipnerf360_all5_benchmark.png" alt="Complete 5-Scene Official Mip-NeRF 360 Outdoor Benchmark"><figcaption><strong>All 5 Official Mip-NeRF 360 Outdoor Scenes:</strong> 4 structured scenes reach 4.1&ndash;16.0 cm ATE in 1.6 s, while dense petals (<code>flowers</code>, 55.7 cm) mark the sparse unposed boundary.</figcaption></figure>
+      </div>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_relight_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Relighting"><figcaption><strong>Outdoor Generalization &mdash; Mip-NeRF 360 <code>garden</code> Sun-Angle &amp; Dusk Patio Lamp Relighting:</strong> Real outdoor courtyard reconstructed without ceiling truncation, inserting grounded patio furniture (Armchair + Side Table + Standing Patio Lamp) across Daylight, High Noon Direct Sun (5600K), Golden Hour Sunset (3100K), and Dusk Twilight with Warm Patio Lamp ON!</figcaption></figure><figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_qwen_edit_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Qwen Material Editing"><figcaption><strong>Outdoor Qwen Courtyard Material Editing (<code>garden</code>):</strong> Swapping the real stone/gravel patio into a Botanical Floral Courtyard or Polished Travertine Stone Plaza in milliseconds with 0.0 ms ongoing render cost and bit-exact 1-tap revert (<code>L1 = 0.000000</code>).</figcaption></figure>
 
       
       <h3 class="subtitle">9E. Live Phone AR Relocalizer Benchmark (20 ScanNet++ Rooms, 480 Unbiased Queries + Production Hilton LOO)</h3>
@@ -1211,7 +1312,16 @@
       <p>
         Inspired by real-time video-call lighting themes (WhatsApp / Cinema filters) yet executed <strong>100% deterministically in 3D with zero diffusion</strong> (<code>src/photoplace/editing/atmosphere_filters.py</code>), each of our <strong>8 Atmosphere Styles</strong> couples physically placed 3D room lights &amp; 64&sup3; volumetric shadows with deterministic color-temperature grading, specular-roughness modulation, and atmospheric haze across both <code>3DGRUT</code> and Phone AR v9 Studio &mdash; adding just <strong>+6.80 ms</strong> on average on RTX A5000 (<code>+0.00 ms</code> bit-exact Natural revert) with 100% multi-view 3D consistency!
       </p>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/atmosphere_mood_styles_3dgrut.png" alt="8 Deterministic 3D Atmosphere and Cinema Lighting Styles in 3DGRUT"><figcaption><strong>8 Zero-Diffusion 3D Atmosphere Styles in Live 3DGRUT (<code>9071e139d9</code> Walnut Lounge with Armchair + Floor Lamp):</strong> Natural Real Room, Neon Cyberpunk (magenta lamp + cyan hardwood bounce), Mexico Cinema, Golden Summer, Cozy Autumn, Nordic Winter, 70s Vintage Film, and Midnight Noir &mdash; all casting real 3D shadows and floor reflections in +6.8 ms!</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/atmosphere_mood_reel_9071e139d9.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>8-Style Zero-Diffusion 3D Atmosphere Orbit Reel (<code>9071e139d9</code>):</strong> Hover to play all 8 styles live with real 3D shadows &amp; wood bounce.</figcaption>
+        </div>
+        <figure><img src="assets/figures/atmosphere_mood_styles_3dgrut.png" alt="8 Deterministic 3D Atmosphere and Cinema Lighting Styles in 3DGRUT"><figcaption><strong>All 8 Deterministic 3D Atmosphere Styles Side-by-Side:</strong> Natural, Neon Cyberpunk, Mexico Cinema, Summer, Autumn, Winter, 70s Vintage, and Midnight Noir.</figcaption></figure>
+      </div>
       <details>
         <summary>View 8 Deterministic 3D Atmosphere Style Timings (RTX A5000 Interactive 1-Pass 3DGRUT)</summary>
         <table>
@@ -1220,11 +1330,41 @@
         </table>
       </details>
 
-      <h3 class="subtitle">9G. Scene-Aware AR Games Suite in Real ScanNet++ Digital Twins (4 Games, 0% Clipping, &lt;0.6 ms Physics)</h3>
+      <h3 class="subtitle">9G. Scene-Aware AR Games Suite in Real ScanNet++ Digital Twins (4 Games, 0% Clipping, &lt;0.6 ms Physics) <span class="badge-new">NEW</span></h3>
       <p>
         Proving that our metric digital twins power far more than static background-wallpaper AR overlays, we built a modular 4-game physics &amp; AI suite (<code>src/photoplace/physics/ar_games.py</code>, <code>webapp/static/ar_games.js</code>) paired with hands-free <strong>Continuous Coverage-Driven Auto-Scan</strong> (<code>webapp/static/auto_scan.js</code>: 6-view fast unlock + ongoing diversity-maximizing refinements up to 16 views).
-        Every ball, bot, fighter, and drone strictly obeys real scanned walls, furniture obstacles, climbable surfaces (beds/sofas/tables), and user-pinned Amazon items &mdash; verified across all 3 ScanNet++ rooms + Outdoor Plaza with <strong>0 obstacle penetrations</strong> and rendered photorealistically in zero-flicker <code>3DGRUT</code> (see hover-to-play videos on the Overview tab!).
+        Every ball, bot, fighter, and drone strictly obeys real scanned walls, furniture obstacles, climbable surfaces (beds/sofas/tables), and user-pinned Amazon items &mdash; verified across all 3 ScanNet++ rooms + Outdoor Plaza with <strong>0 obstacle penetrations</strong> and rendered photorealistically below in zero-flicker <code>3DGRUT</code> (hover any video to play):
       </p>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_soccer_9071e139d9_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>1. Street RoboSoccer 5v5 (<code>9071e139d9</code>, 0.53 ms physics):</strong> 10 articulated PBR robots + 2 auto-placed goals, soft moving shadows, hardwood reflections &amp; <strong>Bank-Shot Goal</strong>!</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_duel_07ff1c45bb_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>2. RoboKombat AR Duel (<code>07ff1c45bb</code>, 0.10 ms physics):</strong> Cobalt vs. Crimson fighters trading combos &amp; <strong>Furniture Slam (+12)</strong> rebounds amidst real classroom chairs!</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_golf_acd69a1746_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>3. Room Trick-Shot Mini-Golf (<code>acd69a1746</code>, 0.28 ms physics):</strong> 3D bank-shot laser dots &amp; Qwen carpet friction (&mu;=0.88) into a <strong>Bank-Shot Hole In One</strong>!</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_parkour_9071e139d9_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>4. Floor-Is-Lava Parkour (<code>9071e139d9</code>, 0.08 ms physics):</strong> Depth-aware floor lava floods around table/chair legs while our runner vaults atop the real café table above bouncing drones!</figcaption>
+        </div>
+      </div>
       <figure style="margin-bottom:14px;"><img src="assets/figures/ar_games_scene_aware_proof.png" alt="4-Game Scene-Aware AR Suite Verification on Real ScanNet++ Digital Twins"><figcaption><strong>4-Game Scene-Aware Verification on Real ScanNet++ Twins:</strong> (1) <em>Street RoboSoccer</em> auto-places 2 physical goals on the longest open corridor (5v5 in spacious <code>9071e139d9</code>, adaptive 3v3 in tight rooms with crowding advisory on 5v5 toggle), (2) <em>RoboKombat AR Duel</em> rebounds knocked-back fighters off real furniture (<strong>Wall/Furniture Slams +12</strong>), (3) <em>Room Trick-Shot Golf</em> previews &amp; executes real furniture bank shots, and (4) <em>Floor-Is-Lava Parkour</em> vaults onto elevated furniture above wall-bouncing drones!</figcaption></figure>
       <details>
         <summary>View 4-Game Quantitative Physics Verification Across Real ScanNet++ Rooms &amp; Outdoor Plaza</summary>
@@ -1238,13 +1378,13 @@
 
   </div>
 
-  <!-- ==================== TAB 4: FAILURE CASES (HARMONIZED THROUGH SPRINT 5!) ==================== -->
+  <!-- ==================== TAB 4: FAILURE CASES (HARMONIZED THROUGH SPRINT 6+!) ==================== -->
   <div id="tab-failures" class="tab-panel">
     <div class="section-block">
       <h2 class="title">Honest Failure Cases, Root Causes &amp; Solved vs. Open Boundaries</h2>
       <p>
         Every major architectural improvement in PhotoPlace came directly from diagnosing real failure modes on real captures.
-        Below is the complete, Sprint-5-harmonized audit separating <strong>resolved failures</strong> from <strong>honest open limitations</strong>.
+        Below is the complete, Sprint-6+-harmonized audit separating <strong>resolved failures</strong> from <strong>honest open limitations</strong>.
       </p>
 
       <div class="card">
@@ -1267,10 +1407,10 @@
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">3. 3DGS Mid-Air Floaters &amp; Fog Veils <span class="badge-done">SOLVED IN SPRINT 5</span></h3>
+          <h3 class="subtitle" style="margin-top:0;">3. 3DGS Mid-Air Floaters, Fog Veils &amp; Blank Wall Holes <span class="badge-done">SOLVED IN SPRINTS 5&ndash;6</span></h3>
           <p>
-            <strong>Root Cause:</strong> Sparse-view 3DGS reconstructions accumulate translucent mid-air fog blobs (e.g., left-side haze wall on <code>acd69a1746</code>), while naive distance pruning against sparse 10-view clouds can carve floor holes on specular wood.
-            <strong>Fix:</strong> <strong>Floor-Safe Geometry-Guided 3DGS Floater Pruning</strong> explicitly guards the metric floor slab (<code>|z - z_floor| &le; 24 cm</code>) while removing mid-air haze, dust, and outliers &mdash; boosting OptiX FPS with zero floor holes!
+            <strong>Root Cause:</strong> Unposed 26 s sparse-view 3DGS scans accumulate translucent mid-air fog blobs (e.g., left-side haze wall on <code>acd69a1746</code>) and blank wall holes on unseen cluster scans, while naive distance pruning against sparse clouds carves floor holes on specular wood.
+            <strong>Fix:</strong> (1) <strong>Floor-Safe Geometry-Guided Floater Pruning</strong> protects the metric floor slab (<code>|z - z_floor| &le; 24 cm</code>) for +24&ndash;49% OptiX FPS with zero floor holes; and (2) our Sprint 6 <strong>posed <code>gsplat</code> MCMC + random-BG + flat-surfel rebuild</strong> (~2.4 min/room) lifted all 12 ScanNet++ rooms <strong>18.70 &rarr; 24.38 dB (+5.68 dB</strong>; cluster-9 <strong>+6.13 dB</strong>; restoring <code>e398684d27</code>&apos;s floor from 2 to <strong>16,023</strong> Gaussians) with zero wall holes!
           </p>
         </div>
 
@@ -1298,28 +1438,28 @@
         </div>
 
         <div class="card" style="border-color:#fca5a5;background:#fffafa;">
-          <h3 class="subtitle" style="margin-top:0;color:#b91c1c;">7. Honest Remaining Open Limitations (Harmonized Through Sprint 6)</h3>
+          <h3 class="subtitle" style="margin-top:0;color:#b91c1c;">7. Honest Remaining Open Limitations (Harmonized Through Sprint 6+)</h3>
           <p>
             <strong>(a) Multi-Level Stairwells &amp; Unobserved Hallways:</strong> On multi-floor lofts (e.g., ARKitScenes <code>41159538</code>), a single global floor Z picks the lower landing rather than the current room floor; similarly, 10&ndash;20 sparse photos of multi-room suites (<code>27dd4da69e</code>) leave unobserved hallways incomplete.<br>
-            <strong>(b) Dense Unstructured Outdoor Foliage &amp; Wide-Jump Relocalization:</strong> Across all 5 official Mip-NeRF 360 outdoor scenes, dense unstructured flowerbeds (<code>flowers</code>: 55.7 cm ATE, 1.95&times; scale drift) break unposed sparse reconstruction; similarly, in our 20-room live phone relocalizer benchmark, 1 texture-sparse wide-jump scan (<code>bcd2436daf</code>) dropped to 12.5% vs. 100% on 17/20 rooms.<br>
-            <strong>(c) Human Rater Collection:</strong> Our blind 2AFC study (<a href="human-eval/"><code>human-eval/</code></a>) is live and verified; collecting 20&ndash;30 real human rater sessions is the final submission step!
+            <strong>(b) Dense Unstructured Outdoor Foliage &amp; Wide-Angle Single-Frame Relocalization:</strong> Across all 5 official Mip-NeRF 360 outdoor scenes, dense unstructured flowerbeds (<code>flowers</code>: 55.7 cm ATE, 1.95&times; scale drift) break unposed sparse reconstruction. Similarly, in our unbiased 480-query angle-stratified 20-room ScanNet++ relocalizer benchmark (Section 9E), single-frame RootSIFT+AP3P recall is <strong>73.3%</strong> at 0&ndash;10&deg; and <strong>60.7%</strong> at 10&ndash;20&deg; but drops to <strong>3.2%</strong> beyond &gt;40&deg; from the nearest scan photo (<strong>33.8%</strong> overall; <strong>5.3%</strong> gravity-gated wrong-accept; production Hilton LOO <strong>29/36</strong> with <strong>0/36</strong> wrong) &mdash; motivating our Android Chrome WebXR 6-DoF + Continuous Auto-Scan upgrade.<br>
+            <strong>(c) Surfel AABB Speed Trade-Off, Physical Field Run &amp; Human Raters:</strong> Flat-surfel MCMC wall disks trade 12.2 &rarr; 8.4 FPS on older Ampere A5000 (while scaling &gt;2&times; faster on Ada/Blackwell RT cores); our Android Chrome WebXR + Continuous Auto-Scan + 4 AR Games PWA on <code>photoplace-ar.mvp18.workers.dev</code> awaits its first physical Android recording, and our live <a href="human-eval/"><code>human-eval/</code></a> study awaits 20&ndash;30 human raters!
           </p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TAB 5: FUN & FUNKY SCRUM BOARD (HARMONIZED THROUGH SPRINT 5!) ==================== -->
+  <!-- ==================== TAB 5: FUN & FUNKY SCRUM BOARD (HARMONIZED THROUGH SPRINT 6+!) ==================== -->
   <div id="tab-ideas" class="tab-panel">
     <div class="section-block">
       <div class="scrum-banner">
         <div>
           <h3>PhotoPlace Experiment Scrum Board</h3>
-          <div style="font-size:0.88rem;color:#4b5563;">A quick, visual bird&apos;s-eye flow of everything we tested across Sprints 1&ndash;6 &mdash; what made the paper, what just shipped in Sprint 6, what&apos;s left for final submission, and what we honestly dropped!</div>
+          <div style="font-size:0.88rem;color:#4b5563;">A quick, visual bird&apos;s-eye flow of everything we tested across Sprints 1&ndash;6+ &mdash; what made the paper, what just shipped in Sprint 6+, what&apos;s left for final submission, and what we honestly dropped!</div>
         </div>
         <div class="scrum-counters">
-          <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">14 Shipped &amp; Proven</span>
-          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">6 Sprint 6 Fresh Wins</span>
+          <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">10 Core Shipped &amp; Proven</span>
+          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">9 Sprint 6+ Fresh Wins</span>
           <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">3 Final Submission</span>
           <span class="scrum-chip" style="background:#fecdd3;color:#881337;">6 Tried &amp; Dropped</span>
         </div>
@@ -1344,8 +1484,8 @@
 
           <div class="sticky-card">
             <div class="sticky-title">Reason2Relight-Lite (Local Qwen 7B/30B)</div>
-            <p class="sticky-body">\$0 API VLM + zero-centered 3D voxel material fusion beats Nie&szlig;ner&apos;s IIF by 3.4&times; on metal RMSE &amp; separates wood vs. carpet cleanly.</p>
-            <div class="sticky-tags"><span class="stag win">3.4&times; Metal Win</span><span class="stag">\$0 API</span></div>
+            <p class="sticky-body">$0 API VLM + zero-centered 3D voxel material fusion beats Nie&szlig;ner&apos;s IIF by 3.4&times; on metal RMSE &amp; separates wood vs. carpet cleanly.</p>
+            <div class="sticky-tags"><span class="stag win">3.4&times; Metal Win</span><span class="stag">$0 API</span></div>
           </div>
 
           <div class="sticky-card">
@@ -1391,9 +1531,9 @@
           </div>
         </div>
 
-        <!-- Column 2: Sprint 6 Fresh Wins (6 cards) -->
+        <!-- Column 2: Sprint 6+ Fresh Wins (9 cards) -->
         <div class="scrum-col col-s3">
-          <div class="scrum-col-head"><span>Sprint 6 Fresh Wins</span><span>6</span></div>
+          <div class="scrum-col-head"><span>Sprint 6+ Fresh Wins</span><span>9</span></div>
 
           <div class="sticky-card">
             <div class="sticky-title">12-Room Clean MCMC 3DGS + Relighting &amp; Qwen Edit</div>
@@ -1427,8 +1567,26 @@
 
           <div class="sticky-card">
             <div class="sticky-title">Calm Apple/IKEA Minimalist Phone AR v9 UI</div>
-            <p class="sticky-body">Frosted-glass decluttered HUD, 360&deg; voxel occlusion, zero slant, live session telemetry logger &amp; instant Studio mood strip on RTX 6000 Ada!</p>
+            <p class="sticky-body">Frosted-glass decluttered HUD, 360&deg; voxel occlusion, zero slant, live session telemetry logger &amp; instant Studio mood strip!</p>
             <div class="sticky-tags"><span class="stag hot">Calm UI</span><span class="stag">Live PWA</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">Android Chrome WebXR 6-DoF + Free-Tier URL</div>
+            <p class="sticky-body">Persistent <strong>$0.00/mo</strong> Cloudflare Workers+KV+DO relay (<code>photoplace-ar.mvp18.workers.dev</code>), pose-conditioned scanning, 0-ms ARCore lock &amp; automatic iOS fallback!</p>
+            <div class="sticky-tags"><span class="stag hot">$0/mo URL</span><span class="stag">WebXR 6-DoF</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">Continuous Coverage-Driven Auto-Scan</div>
+            <p class="sticky-body">Hands-free roaming (<code>auto_scan.js</code>) replaces photo clicking: 6-view Stage 1 unlock + chime, then silent farthest-point refinements up to 16 views preserving pinned items!</p>
+            <div class="sticky-tags"><span class="stag hot">Hands-Free</span><span class="stag">Pin-Safe</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">4-Game Scene-Aware AR Suite + 3DGRUT Reels</div>
+            <p class="sticky-body">Street RoboSoccer (3v3/5v5), RoboKombat AR Duel (Wall/Furniture Slams), Room Trick-Shot Mini-Golf &amp; Floor-Is-Lava Parkour (&lt;0.6 ms, 0% clipping, 4 photorealistic 3DGRUT videos!)</p>
+            <div class="sticky-tags"><span class="stag hot">4 AR Games</span><span class="stag">41/41 Tests</span></div>
           </div>
         </div>
 
@@ -1443,9 +1601,9 @@
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Live OOD Hotel Room Phone Teaser</div>
-            <p class="sticky-body">Screen-record your phone running <code>bash scripts/launch_phone_ar_demo.sh 8765</code> in a real OOD room (furniture ricochet + AstroToy walking)!</p>
-            <div class="sticky-tags"><span class="stag todo">OOD Demo</span><span class="stag">Zero Flicker</span></div>
+            <div class="sticky-title">Live Android WebXR + Auto-Scan + Games Teaser</div>
+            <p class="sticky-body">Screen-record your Android phone on <code>https://photoplace-ar.mvp18.workers.dev</code> (hands-free Auto-Scan, 1:1 furniture ricochet, Atmosphere moods &amp; RoboSoccer/AR Duel)!</p>
+            <div class="sticky-tags"><span class="stag todo">Live Field Run</span><span class="stag">Zero Flicker</span></div>
           </div>
 
           <div class="sticky-card">
@@ -1574,7 +1732,7 @@
   <line x1="462" y1="286" x2="502" y2="286" stroke="#059669" stroke-width="2.0" marker-end="url(#arwN)"/>
 </svg>
 
-        <figcaption><strong>System Boundary &amp; Novelty Demarcation:</strong> Left (slate) shows existing off-the-shelf components we build upon; Right (emerald) highlights the exact algorithmic and systems contributions introduced by PhotoPlace (plus Sprint 4&ndash;5 dynamic BVH shadows, 0.77 ms ricochet physics, floor-safe floater pruning, and zero-flicker 3DGRUT).</figcaption>
+        <figcaption><strong>System Boundary &amp; Novelty Demarcation:</strong> Left (slate) shows existing off-the-shelf components we build upon; Right (emerald) highlights PhotoPlace&apos;s algorithmic &amp; systems contributions (including Sprint 4&ndash;6+ zero-flicker 3DGRUT, 12-room posed MCMC + bit-exact reversible editing/relighting, 8 deterministic 3D Atmosphere moods, Blackwell 41.8 FPS scaling, Android Chrome WebXR + Continuous Auto-Scan, and 4 scene-aware AR games).</figcaption>
       </div>
 
       <h3 class="subtitle">Head-to-Head Capability Matrix Against Existing Literature &amp; Modern Baselines</h3>
@@ -1609,10 +1767,10 @@
             <tr><td>IIF (Nie&szlig;ner, CVPR&apos;26) &amp; Reason2Relight</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>NVIDIA 3DGRUT (CVPR&apos;25)</td><td class="c-no">&#10005; <small>(15m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
             <tr><td>AnySplat (SIGGRAPH Asia&apos;25)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td></tr>
-            <tr class="best"><td><strong>PhotoPlace (Ours)</strong></td><td class="c-yes">&#10003; <small>(26s)</small></td><td class="c-yes">&#10003; <small>(98.4%)</small></td><td class="c-yes">&#10003; <small>(+Light)</small></td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(Static+Dyn)</small></td><td class="c-yes">&#10003; <small>(VLM-gated)</small></td><td class="c-yes">&#10003; <small>(0.0000)</small></td><td class="c-yes">&#10003; <small>(14&ndash;25 FPS)</small></td></tr>
+            <tr class="best"><td><strong>PhotoPlace (Ours)</strong></td><td class="c-yes">&#10003; <small>(Auto-Scan / 26s)</small></td><td class="c-yes">&#10003; <small>(98.4%)</small></td><td class="c-yes">&#10003; <small>(+Light)</small></td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(Static+Dyn)</small></td><td class="c-yes">&#10003; <small>(VLM-gated)</small></td><td class="c-yes">&#10003; <small>(0.0000)</small></td><td class="c-yes">&#10003; <small>(14&ndash;42 FPS)</small></td></tr>
           </tbody>
         </table>
-        <figcaption style="margin-top:10px;"><strong>Legend:</strong> <span style="color:#15803d;font-weight:700;">&#10003;</span> Fully supported &middot; <span style="color:#b45309;font-weight:700;">&#9680;</span> Partial / limited (e.g., placement without lighting, 2D-only heuristic shadow, or needs ARKit scale) &middot; <span style="color:#9ca3af;font-weight:700;">&#10005;</span> Not supported.</figcaption>
+        <figcaption style="margin-top:10px;"><strong>Legend:</strong> <span style="color:#15803d;font-weight:700;">&#10003;</span> Fully supported &middot; <span style="color:#b45309;font-weight:700;">&#9680;</span> Partial / limited (e.g., placement without lighting, 2D-only heuristic shadow, or needs ARKit scale) &middot; <span style="color:#9ca3af;font-weight:700;">&#10005;</span> Not supported. On the same metric twin, PhotoPlace uniquely adds <strong>bit-exact reversible 3DGS material editing</strong>, <strong>8 zero-diffusion 3D Atmosphere moods</strong>, and <strong>4 scene-aware AR games (&lt;0.6 ms physics)</strong>.</figcaption>
       </div>
     </div>
   </div>
@@ -1624,7 +1782,29 @@
       <p>Plain-English log of every sprint's goals, experiments, and quantitative takeaways (also mirrored at <a href="PROGRESS_LOG.md">PROGRESS_LOG.md</a>).</p>
       <pre class="log-box"># PhotoPlace Research Progress Log
 
-Last updated: December 10, 2026
+Last updated: December 11, 2026
+
+## Update 7 (December 11, 2026) - Continuous Coverage-Driven Auto-Scan, 4-Game Scene-Aware AR Suite, Photorealistic 3DGRUT Gameplay Videos &amp; Full Dashboard Synchronization
+
+### Goal
+Remove manual photo-clicking friction via hands-free continuous roaming, prove scene-aware physical interaction through 4 full AR mini-games running on real metric digital twins, render photorealistic zero-flicker NVIDIA 3DGRUT gameplay reels of all 4 games inside real ScanNet++ rooms, and harmonize every dashboard tab with inline hover-to-play videos throughout the main Results page.
+
+### What We Built, Verified &amp; Rendered
+1. **Continuous Coverage-Driven Auto-Scan (`webapp/static/auto_scan.js`, `src/photoplace/webapp/server.py`):**
+   - Users roam naturally with a calm HUD guidance compass instead of manually clicking 6-8 photos and waiting.
+   - Scores every candidate frame for Laplacian sharpness, angular/positional baseline diversity, and panoramic coverage; automatically triggers Stage-1 digital twin unlock as soon as 6 diverse sharp views arrive (soft chime + 0-ms same-session Android Chrome WebXR lock).
+   - Continues silently accumulating up to 16 farthest-point keyframes for non-destructive background twin refinements that preserve all user-pinned furniture and active toys! Verified via `tests/test_auto_scan.mjs` + `tests/test_xr_math.mjs`.
+2. **4-Game Scene-Aware AR Suite (`src/photoplace/physics/ar_games.py`, `webapp/static/ar_games.js`):**
+   - **Street RoboSoccer (`3v3` / `5v5`):** Automatically discovers the longest open floor corridor, installs 2 physical 3D goals inset inside open floor (0 back-net clipping), adapts `5v5` vs. `3v3` to open floor area (with crowding advisory on `5v5` toggle in tight rooms), and rewards furniture/wall ricochets (`BANK-SHOT GOAL!`) at `0.38-0.61 ms/tick` with `0` clipping!
+   - **RoboKombat AR Duel (`1P vs. AI`, Best of 3):** Heavy kicks and Uppercuts launch knocked-back fighters into real room sofas/chairs/walls triggering elastic `WALL / FURNITURE SLAM! +12` rebounds, while intentional jumps vault onto real climbable furniture for `HIGH GROUND +4` (`0.09-0.11 ms/tick`, `0` wall pass-thru).
+   - **Room Trick-Shot Mini-Golf:** 9-hole auto-course around real clutter with live 2-bounce 3D bank-shot aim laser preview, Qwen floor friction (`wood` vs. `carpet`), Loft Chip over low shoes/cables, and bonus stars (`0.05-0.28 ms/tick`).
+   - **Floor-Is-Lava Furniture Parkour:** Cyclic rising lava tide floods ONLY real floor zones while real beds/sofas/tables (or fallback Safe Pads) act as safe high-ground above wall-bouncing Room Drones (`0.07-0.09 ms/tick`).
+   - Verified with **41/41 pytest PASSED**, Node tests PASSED, and 2x2 real ScanNet++ verification proof (`ar_games_scene_aware_proof.png`).
+3. **4 Photorealistic Zero-Flicker `3DGRUT` ScanNet++ Gameplay Videos (`scripts/render_ar_games_3dgrut_videos.py`):**
+   - Rendered all 4 games inside real ScanNet++ digital twins on GPU with moving shadows, hardwood Fresnel reflections, and exact foreground chair/table occlusion: `ar_game_soccer_9071e139d9_3dgrut.mp4` (`BANK-SHOT GOAL!`), `ar_game_duel_07ff1c45bb_3dgrut.mp4` (`FURNITURE SLAM! +12` + `4x COMBO!`), `ar_game_golf_acd69a1746_3dgrut.mp4` (`BANK-SHOT HOLE IN ONE!`), and `ar_game_parkour_9071e139d9_3dgrut.mp4` (depth-aware glowing floor magma around café table/chair legs).
+4. **Full Dashboard Harmonization &amp; Inline Results Videos (`site/index.html`):**
+   - Embedded all 16 hover-to-play zero-flicker videos directly alongside static figures across Results Sections `2`, `6`, `7`, `9A`, `9B`, `9D`, `9F`, and `9G` (strictly hover-only, zero autoplay) and synchronized Header, Overview KPIs, Methodology, Failure Cases (aligned Card 7 with unbiased Section 9E relocalizer metrics), Scrum Board counters/cards, Literature matrix, and Progress Log!
+---
 
 ## Update 6 (December 10, 2026) - Sprint 6+: 5-GPU Blackwell Scaling (41.8 FPS), 12-Room Editing Scale-Up, 20-Room Live Phone AR v9 Relocalizer, 8-Style 3D Atmosphere &amp; 5-Scene Outdoor Mip-NeRF 360
 
@@ -1741,7 +1921,7 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
 
 <footer>
   <div class="container">
-    PhotoPlace3D &middot; Layout adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> &middot; Updated December 10, 2026
+    PhotoPlace3D &middot; Layout adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> &middot; Updated December 11, 2026
   </div>
 </footer>
 
