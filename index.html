@@ -607,6 +607,38 @@
           </div>
           <figcaption><strong>Sprint 6 Deterministic 3D Atmosphere Moods (<code>9071e139d9</code>, +6.8 ms, Zero Diffusion):</strong> Smooth 64-frame zero-flicker orbit cycling all 8 deterministic 3D lighting themes (Natural &rarr; Neon Cyberpunk &rarr; Mexico Cinema &rarr; Golden Summer &rarr; Cozy Autumn &rarr; Nordic Winter &rarr; 70s Vintage &rarr; Midnight Noir) with real 3D shadows &amp; wood reflections!</figcaption>
         </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_soccer_9071e139d9_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Scene-Aware Street RoboSoccer 5v5 in 3DGRUT (<code>9071e139d9</code>, 0.53 ms physics):</strong> 10 articulated PBR robots + 2 auto-placed physical 3D goals on the longest open café corridor, weaving around real sofas/tables with moving shadows, hardwood reflections &amp; a <strong>Bank-Shot Goal</strong>!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_duel_07ff1c45bb_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Scene-Aware RoboKombat AR Duel in 3DGRUT (<code>07ff1c45bb</code>, 0.10 ms physics):</strong> 1P Cobalt vs. AI Crimson fighter amidst real classroom chairs &amp; desks &mdash; heavy kicks launch opponents into real furniture triggering elastic <strong>Furniture Slam (+12)</strong> rebounds with foreground chair occlusion!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_golf_acd69a1746_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Scene-Aware Room Trick-Shot Mini-Golf in 3DGRUT (<code>acd69a1746</code>, 0.28 ms physics):</strong> Live 3D 2-bounce bank-shot laser dots aim around real cabinets &amp; desks (Qwen carpet &mu;=0.88) before rebounding off room geometry for a <strong>Bank-Shot Hole In One</strong> into the flagged cup!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_parkour_9071e139d9_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Floor-Is-Lava Furniture Parkour in 3DGRUT (<code>9071e139d9</code>, 0.08 ms physics):</strong> Depth-aware animated magma floods ONLY real floor pixels around café table &amp; chair legs while our runner double-jumps onto the real wooden table for <strong>2&times; High-Ground Orbs</strong> above wall-bouncing Room Drones!</figcaption>
+        </div>
       </div>
     </div>
   </div>
@@ -1185,6 +1217,20 @@
         <table>
           <thead><tr><th>Atmosphere Style</th><th>3D Shadow Lights</th><th>Added Style Latency &darr;</th><th>Interactive FPS (A5000) &uarr;</th></tr></thead>
           <tbody><tr><td><strong>Natural Real Room</strong> (<code>natural</code>)</td><td>0 3D light(s)</td><td><strong>+0.00 ms</strong></td><td>9.7 FPS</td></tr><tr class=best><td><strong>Neon Cyberpunk</strong> (<code>neon</code>)</td><td>2 3D light(s)</td><td><strong>+10.29 ms</strong></td><td>8.8 FPS</td></tr><tr class=best><td><strong>Mexico Cinema</strong> (<code>mexico</code>)</td><td>1 3D light(s)</td><td><strong>+6.14 ms</strong></td><td>9.2 FPS</td></tr><tr><td><strong>Golden Summer</strong> (<code>summer</code>)</td><td>1 3D light(s)</td><td><strong>+6.29 ms</strong></td><td>9.2 FPS</td></tr><tr><td><strong>Cozy Autumn</strong> (<code>autumn</code>)</td><td>1 3D light(s)</td><td><strong>+6.10 ms</strong></td><td>9.2 FPS</td></tr><tr><td><strong>Nordic Winter</strong> (<code>winter</code>)</td><td>1 3D light(s)</td><td><strong>+6.38 ms</strong></td><td>9.2 FPS</td></tr><tr><td><strong>70s Vintage Film</strong> (<code>vintage</code>)</td><td>1 3D light(s)</td><td><strong>+6.11 ms</strong></td><td>9.2 FPS</td></tr><tr><td><strong>Midnight Noir</strong> (<code>noir</code>)</td><td>1 3D light(s)</td><td><strong>+6.28 ms</strong></td><td>9.2 FPS</td></tr></tbody>
+        </table>
+      </details>
+
+      <h3 class="subtitle">9G. Scene-Aware AR Games Suite in Real ScanNet++ Digital Twins (4 Games, 0% Clipping, &lt;0.6 ms Physics)</h3>
+      <p>
+        Proving that our metric digital twins power far more than static background-wallpaper AR overlays, we built a modular 4-game physics &amp; AI suite (<code>src/photoplace/physics/ar_games.py</code>, <code>webapp/static/ar_games.js</code>) paired with hands-free <strong>Continuous Coverage-Driven Auto-Scan</strong> (<code>webapp/static/auto_scan.js</code>: 6-view fast unlock + ongoing diversity-maximizing refinements up to 16 views).
+        Every ball, bot, fighter, and drone strictly obeys real scanned walls, furniture obstacles, climbable surfaces (beds/sofas/tables), and user-pinned Amazon items &mdash; verified across all 3 ScanNet++ rooms + Outdoor Plaza with <strong>0 obstacle penetrations</strong> and rendered photorealistically in zero-flicker <code>3DGRUT</code> (see hover-to-play videos on the Overview tab!).
+      </p>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/ar_games_scene_aware_proof.png" alt="4-Game Scene-Aware AR Suite Verification on Real ScanNet++ Digital Twins"><figcaption><strong>4-Game Scene-Aware Verification on Real ScanNet++ Twins:</strong> (1) <em>Street RoboSoccer</em> auto-places 2 physical goals on the longest open corridor (5v5 in spacious <code>9071e139d9</code>, adaptive 3v3 in tight rooms with crowding advisory on 5v5 toggle), (2) <em>RoboKombat AR Duel</em> rebounds knocked-back fighters off real furniture (<strong>Wall/Furniture Slams +12</strong>), (3) <em>Room Trick-Shot Golf</em> previews &amp; executes real furniture bank shots, and (4) <em>Floor-Is-Lava Parkour</em> vaults onto elevated furniture above wall-bouncing drones!</figcaption></figure>
+      <details>
+        <summary>View 4-Game Quantitative Physics Verification Across Real ScanNet++ Rooms &amp; Outdoor Plaza</summary>
+        <table>
+          <thead><tr><th>Real Twin</th><th>Open Floor / Auto Pitch</th><th>Rec. Soccer</th><th>RoboSoccer Tick / Clipping</th><th>AR Duel Tick / Slams</th><th>Room Golf Tick / Bank Bounces</th><th>Lava Parkour Tick / Max Vault</th></tr></thead>
+          <tbody><tr><td><code>9071e139d9</code> (caf&eacute;)</td><td>24.86 m&sup2; / 7.12 m</td><td><strong>5v5</strong></td><td>0.53 ms / <strong>0</strong></td><td>0.11 ms / 4 slams</td><td>0.11 ms / 2 bounces</td><td>0.08 ms / +124 cm</td></tr><tr><td><code>07ff1c45bb</code> (classroom)</td><td>4.11 m&sup2; / 2.74 m</td><td><strong>3v3</strong> (tight)</td><td>0.38 ms / <strong>0</strong></td><td>0.10 ms / 5 slams</td><td>0.20 ms / 1 bounce</td><td>0.07 ms / +136 cm</td></tr><tr><td><code>acd69a1746</code> (office)</td><td>7.61 m&sup2; / 2.08 m</td><td><strong>3v3</strong> (tight)</td><td>0.38 ms / <strong>0</strong></td><td>0.09 ms / 4 slams</td><td>0.28 ms / 10 bounces</td><td>0.08 ms / +90 cm</td></tr><tr><td><code>outdoor_plaza</code></td><td>82.58 m&sup2; / 7.20 m</td><td><strong>5v5</strong></td><td>0.61 ms / <strong>0</strong></td><td>0.09 ms / 3 slams</td><td>0.05 ms / 4 bounces</td><td>0.09 ms / +80 cm</td></tr></tbody>
         </table>
       </details>
 
