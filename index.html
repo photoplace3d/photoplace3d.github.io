@@ -437,7 +437,7 @@
         <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
         our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
         <strong>Blackwell RTX PRO 6000</strong> scales zero-flicker 3DGRUT to <strong>41.8 FPS</strong> shadow-aware (<strong>411.7 FPS</strong> Pure OptiX, <strong>0.79 s</strong> warm 6v scan);
-        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> (&lt;0.6 ms physics, 0 clipping, verified in photorealistic 3DGRUT reels) alongside our expanded <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (69 pairs, now adding Codex <code>gpt-6.1-sol</code>, full 10-room Claude Opus 5.5 &amp; Qwen-Image-Edit 20B!)</strong></a>!
+        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> (&lt;0.6 ms physics, 0 clipping, verified in photorealistic 3DGRUT reels) alongside our expanded <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (89 pairs, now adding complete 24/24 Nano Banana 3 alongside Codex <code>gpt-6.1-sol</code>, full 10-room Claude Opus 5.5 &amp; Qwen-Image-Edit 20B!)</strong></a>!
       </p>
     </div>
 
@@ -446,7 +446,7 @@
       <div class="kpi-card"><div class="kpi-val green">41.8 FPS</div><div class="kpi-lbl">Zero-flicker shadow-aware 3DGRUT on Blackwell RTX PRO 6000 (20.9 FPS A5000 &middot; 0.0000 leak)</div></div>
       <div class="kpi-card"><div class="kpi-val green">24.38 dB</div><div class="kpi-lbl">12-room ScanNet++ clean MCMC rebuild (+5.68 dB &middot; 12/12 bit-exact L1=0.0000 revert)</div></div>
       <div class="kpi-card"><div class="kpi-val">12.3 cm</div><div class="kpi-lbl">20-room ScanNet++ SfM Chamfer via LoopMap 20v + Sim(3) (-40.6% vs MapAnything)</div></div>
-      <div class="kpi-card"><div class="kpi-val">4 Games</div><div class="kpi-lbl">Scene-aware AR Suite (&lt;0.6 ms physics, 0 clipping) + 10-Room Blind 2AFC Study (69 pairs)</div></div>
+      <div class="kpi-card"><div class="kpi-val">89 Pairs</div><div class="kpi-lbl">10-Room Blind 2AFC Study (+Nano Banana 3, Codex, Claude, Qwen) &amp; 4 Scene-Aware AR Games</div></div>
     </div>
 
     <div class="section-block">
@@ -1161,22 +1161,116 @@
       <h3 class="subtitle">8C. Dynamic Articulated Toy Shadow Close-Up Proof (Walking, Mid-Kick &amp; Mid-Air Jump)</h3>
       <figure style="margin-bottom:18px;"><img src="assets/figures/dynamic_astrotoy_shadow_proof.png" alt="Dynamic AstroToy Shadow Verification"><figcaption><strong>Live Moving Shadow Verification for Articulated AstroToy:</strong> Direct close-up comparison against SuGaR/Frosting-style unshadowed 3DGS mesh insertion across Walking Stride, Mid-Kick Launch, and Mid-Air Jump &mdash; proving AstroToy&apos;s dynamic shadows track footsteps, elongate on kicks, and detach/soften naturally when jumping in mid-air!</figcaption></figure>
 
-      <h3 class="subtitle">8D. 9-Way SOTA + Full 10-Room Isolated Agents (Claude Opus 5.5 &amp; Codex <code>gpt-6.1-sol</code>) + Qwen-Image-Edit (20B) &amp; 69-Pair 2AFC Study</h3>
+      <h3 class="subtitle">8D. 10-Way SOTA + Full 10-Room Modern Baselines (Nano Banana 3, Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5 &amp; Qwen-Image-Edit 20B), Honest Verdict &amp; 89-Pair 2AFC Study <span class="badge-new">NEW</span></h3>
       <p>
-        We expanded our real-world visual comparison to a <strong>9-way Core-4 suite</strong> AND scaled all three demanding modern baselines across <strong>ALL 10 real multi-dataset Human-Eval rooms</strong> (ScanNet v2, ScanNet++, and real iPhone ARKitScenes Val) using a single uniform, unbiased far-field background mask (45&ndash;91% clean far-BG coverage per room):
-        (1) <strong>Qwen/Qwen-Image-Edit (20B)</strong> &mdash; SOTA open-weight diffusion editor (<strong>514.6 s/frame</strong> mean across 10 rooms, <strong>0.1343</strong> far-BG L1 drift; frequently alters room illumination/color and invents new backgrounds on unseen rooms),
-        (2) <strong>Isolated Claude Opus 5.5</strong> &mdash; zero repo context, barred from Blender/3DGRUT/APIs, pure self-authored Python (<strong>240.5 s/frame</strong>, <strong>0.00038</strong> far-BG L1, 10/10 succeeded), and
-        (3) <strong>Isolated Codex <code>gpt-6.1-sol</code></strong> (effort=<code>high</code>, zero repo context, pure self-authored Python: <strong>53.6 s/frame</strong>, <strong>0.00001</strong> far-BG L1, 10/10 succeeded).
-        While both frontier coding agents impressively preserve background pixels and synthesize soft 2D floor contact blobs, their procedural Python scripts leave furniture flat/matte-grey, lack 3D directional room irradiance and glossy hardwood reflections, break 3D multi-view consistency (2D single-frame only), and run <strong>2,200&ndash;10,000&times; slower</strong> than PhotoPlace (41.8 FPS on Blackwell)!
+        We completed our full <strong>10-way Core-4 suite</strong> AND evaluated <strong>all four modern commercial/open/agentic baselines</strong> across <strong>ALL 10 real multi-dataset Human-Eval rooms</strong> (ScanNet v2, ScanNet++, and real iPhone ARKitScenes Val) using a single uniform, unbiased far-field background mask (45&ndash;91% clean far-BG coverage per room), plus a dedicated <strong>2-view 3D multi-view consistency probe</strong>:
+        (1) <strong>Nano Banana 3 (Frontier Commercial 2D Editor, 24/24 tasks)</strong> &mdash; evaluated cleanly in <em>Track 1 (Same-Pose Relight, given PhotoPlace&apos;s collision-free 3D unlit pose: <strong>39.2 s/img</strong>, <strong>0.01230</strong> far-BG L1, <strong>0.00%</strong> aspect error)</em> and <em>Track 2 (Standalone End-to-End 2D Placement from empty room + product photo: <strong>37.1 s/img</strong>, <strong>0.01230</strong> far-BG L1)</em>,
+        (2) <strong>Isolated Codex <code>gpt-6.1-sol</code></strong> (effort=<code>high</code>, zero repo context, pure self-authored Python: <strong>53.6 s/img</strong>, <strong>0.00001</strong> far-BG L1, 10/10 succeeded),
+        (3) <strong>Isolated Claude Opus 5.5</strong> (zero repo context, barred from Blender/3DGRUT/APIs: <strong>240.5 s/img</strong>, <strong>0.00038</strong> far-BG L1, 10/10 succeeded), and
+        (4) <strong>Qwen/Qwen-Image-Edit (20B)</strong> (open-weight 2D diffusion: <strong>514.6 s/img</strong>, <strong>0.13431</strong> far-BG L1 &mdash; hallucinates brand-new rooms on unseen ScanNet++ scans).
       </p>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/head2head_sota_and_claude_agent.png" alt="9-Way SOTA + Claude Opus 5.5 + Codex gpt-6.1-sol Head-to-Head"><figcaption><strong>9-Way Core-4 Real-Room Comparison (Same Valid 3D Pose):</strong> Compares PlaceIt3D Unlit, Pure 3DGRUT, Oxford PIXLRelight, SDXL 2D Inpaint, Qwen-Image-Edit (20B), Isolated Claude Opus 5.5, Isolated Codex <code>gpt-6.1-sol</code>, and PhotoPlace (Ours).</figcaption></figure>
-      <figure style="margin-bottom:18px;"><img src="assets/figures/baselines_10room_qwen_claude_codex.png" alt="Full 10-Room Multi-Dataset Comparison: Qwen-Image-Edit 20B vs Claude Opus 5.5 vs Codex gpt-6.1-sol vs PhotoPlace"><figcaption><strong>Full 10-Room Multi-Dataset Scale-Up (ScanNet v2 + ScanNet++ + ARKitScenes Val iPhone · 6 Furniture Categories):</strong> Qwen-Image-Edit 20B (515 s/img, 0.1343 far-BG L1) hallucinates altered corridors/rooms on unseen scans, whereas isolated Claude Opus 5.5 (241 s) &amp; Codex <code>gpt-6.1-sol</code> (54 s) preserve rooms cleanly yet stay flat-lit 2D composites without 3D shading or floor reflections.</figcaption></figure>
+      <details open>
+        <summary>View Unified 10-Room &amp; Multi-View All-Methods Leaderboard (Uniform Far-BG Mask &middot; ScanNet v2 + ScanNet++ + ARKitScenes Val)</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Latency / Speed &darr;</th>
+              <th>10-Room Far-BG L1 &darr;</th>
+              <th>1:1 Metric Scale &amp; Product ID</th>
+              <th>3D Multi-View Consistent</th>
+              <th>Shadows, Reflections &amp; Physics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best">
+              <td><strong>PhotoPlace (Ours &middot; 3DGRUT)</strong></td>
+              <td><strong>0.024 s (41.8 FPS Blackwell)</strong><br><small>0.048 s (20.9 FPS A5000)</small></td>
+              <td><strong>0.00075</strong><br><small>(Core-4: 0.000001)</small></td>
+              <td><strong>&#10003; Exact 1:1 ABO</strong><br><small>98.4% GT coll-free</small></td>
+              <td><strong>&#10003; 100% 3D Exact</strong><br><small>0.0000 flicker</small></td>
+              <td><strong>&#10003; 3D Shadows + Glossy Refl + Live Physics/Games</strong></td>
+            </tr>
+            <tr style="background:#faf5ff;">
+              <td><strong>Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</strong><br><small style="color:#6b21a8;">Closest Challenger &mdash; needs PhotoPlace&apos;s 3D pose</small></td>
+              <td>39.2 s/img <small>(n=9; 20&ndash;55 s)</small><br><small>MV: 83&ndash;138 s/view (0.009 FPS)</small></td>
+              <td><strong>0.01230</strong><br><small>(Core-4: 0.01683 &middot; 11&times; cleaner than Qwen)</small></td>
+              <td>&#9680; Inherited from PhotoPlace unlit input</td>
+              <td>&#10005; Drifts across views<br><small>(MV2: +1.5 m shift, 1.6&times; size)</small></td>
+              <td><strong>&#10003; Rich 2D shading &amp; soft shadows</strong>; &#10005; 0% live physics</td>
+            </tr>
+            <tr>
+              <td><strong>Nano Banana 3 (Track 2 &middot; E2E 2D Place)</strong><br><small style="color:#6b7280;">Standalone empty room + Amazon product photo</small></td>
+              <td>37.1 s/img <small>(n=10; 25&ndash;55 s)</small></td>
+              <td>0.01230<br><small>(0.00% aspect err)</small></td>
+              <td>&#10005; Hallucinates scale, color &amp; geometry<br><small>(e.g. open nightstand on ARKit)</small></td>
+              <td>&#10005; 2D Single-Frame Only</td>
+              <td>&#9680; Realistic 2D shading; &#10005; No 3D collision/physics</td>
+            </tr>
+            <tr>
+              <td><strong>Codex <code>gpt-6.1-sol</code> (Isolated 2D Agent)</strong></td>
+              <td>53.6 s/img</td>
+              <td><strong>0.00001</strong></td>
+              <td>&#9680; Inherited from unlit input</td>
+              <td>&#10005; 2D Single-Frame Only</td>
+              <td>&#10005; Flat PIL/NumPy composite + matte drop blob</td>
+            </tr>
+            <tr>
+              <td><strong>Claude Opus 5.5 (Isolated 2D Agent)</strong></td>
+              <td>240.5 s/img</td>
+              <td>0.00038</td>
+              <td>&#9680; Inherited from unlit input</td>
+              <td>&#10005; 2D Single-Frame Only</td>
+              <td>&#10005; Flat PIL/NumPy composite + matte drop blob</td>
+            </tr>
+            <tr>
+              <td><strong>Qwen-Image-Edit (20B &middot; Open 2D Diffusion)</strong></td>
+              <td>514.6 s/img</td>
+              <td>0.13431 <small>(severe drift)</small></td>
+              <td>&#10005; Re-synthesizes room &amp; furniture</td>
+              <td>&#10005; 2D Single-Frame Only</td>
+              <td>&#9680; Invented lighting; hallucinates whole rooms</td>
+            </tr>
+            <tr>
+              <td><strong>Oxford PIXLRelight / SDXL 2D Inpaint</strong> <small>(Core-4)</small></td>
+              <td>5.72 s / 5.45 s</td>
+              <td>0.0356 / 0.0064 <small>(Core-4)</small></td>
+              <td>&#10005; Hallucinates chair / smears walls</td>
+              <td>&#10005; 2D Single-Frame Only</td>
+              <td>&#9680; Soft blur / smeared 2D halos; &#10005; No physics</td>
+            </tr>
+            <tr>
+              <td><strong>PlaceIt3D Unlit (ICCV&apos;25) / Pure 3DGRUT</strong></td>
+              <td>&lt;0.01 s / 0.0024 s</td>
+              <td><strong>0.00000</strong></td>
+              <td>&#10003; Exact 1:1 ABO</td>
+              <td>&#10003; 100% 3D Exact</td>
+              <td>&#10005; Unlit sticker / missing floor shadows &amp; glossy refl.</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <figure style="margin-bottom:16px;"><img src="assets/figures/head2head_10way_with_nano_banana.png" alt="10-Way SOTA + Nano Banana 3 + Claude Opus 5.5 + Codex gpt-6.1-sol Head-to-Head"><figcaption><strong>10-Way Core-4 Real-Room Comparison (Same Valid 3D Pose):</strong> Compares Empty Room, PlaceIt3D Unlit, Pure 3DGRUT, Oxford PIXLRelight, SDXL 2D Inpaint, Qwen-Image-Edit (20B), Isolated Claude Opus 5.5, Isolated Codex <code>gpt-6.1-sol</code>, <strong>Nano Banana 3 (Track 1, purple)</strong>, and <strong>PhotoPlace (Ours, emerald)</strong>. Nano Banana 3 clearly outperforms every other 2D/agentic baseline in single-frame shading and even denoises 3DGS floaters, while PhotoPlace delivers physically grounded shadows and reflections natively in real-time 3D at <strong>1,600&times; higher speed</strong>.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/baselines_10room_all_methods.png" alt="Full 10-Room Multi-Dataset Comparison: Qwen-Image-Edit 20B, Claude Opus 5.5, Codex gpt-6.1-sol, Nano Banana 3 T1 and T2, and PhotoPlace"><figcaption><strong>Full 10-Room Multi-Dataset Scale-Up (ScanNet v2 + ScanNet++ + ARKitScenes Val iPhone &middot; 6 Furniture Categories):</strong> Compare <strong>Nano Banana 3 T1 (Relight)</strong> vs. <strong>T2 (Standalone E2E 2D Place)</strong> across all 10 real rooms. T1 (assisted by PhotoPlace&apos;s 3D pose) is vastly cleaner than Qwen-Image-Edit (0.0123 vs. 0.1343 L1) and far more realistic than flat Python scripts from Claude &amp; Codex. Without PhotoPlace&apos;s 3D pose, however, T2 alters product geometry (<code>arkit_41069021</code> turns the closed oak cabinet into an open nightstand with a drawer), oversizes items (<code>acd69a1746</code> ~1.6&times;), changes color (<code>09c1414f1b</code> charcoal bench &rarr; bright blue), and shifts placement off collision-verified poses.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/nano_banana_multiview_3d_probe.png" alt="Nano Banana 3 Two-View 3D Multi-View Consistency Probe vs PhotoPlace"><figcaption><strong>2-View 3D Multi-View Consistency Probe (<code>MV_01_scene0084_00</code> &amp; <code>MV_02_9071e139d9</code>):</strong> Asking Nano Banana 3 to re-render the exact same placed chair from a second real camera viewpoint takes <strong>83&ndash;138 s per single view (~0.009 FPS)</strong> and breaks metric 3D geometry. On <code>9071e139d9</code> (bottom), Nano Banana 3 hallucinates the chair <strong>~1.5 m too close to the foreground desk</strong>, ~1.6&times; oversized, and rotated differently vs. PhotoPlace&apos;s exact 3D projection (which maintains continuous zero-flicker 3D consistency at 41.8 FPS).</figcaption></figure>
+
+      <div style="background:linear-gradient(135deg,#f8fafc 0%,#ecfdf5 60%,#faf5ff 100%);border:1.5px solid #10b981;border-left:5px solid #059669;border-radius:12px;padding:18px 20px;margin:16px 0 18px;">
+        <h3 style="margin:0 0 10px;color:#065f46;font-size:1.05rem;">Honest Research Verdict: Closest Baseline Challenger &amp; Overall Winner</h3>
+        <ul style="margin:0;padding-left:18px;font-size:0.92rem;line-height:1.58;color:#1f2937;">
+          <li style="margin-bottom:7px;"><strong>Nano Banana 3 vs. GPT (<code>Codex gpt-6.1-sol</code>), Claude (<code>Opus 5.5</code>) &amp; Qwen-Image-Edit (20B):</strong> <strong>Nano Banana 3 decisively beats every other baseline on single-frame visual realism.</strong> Isolated GPT and Claude scripts keep far-BG pixels exact (<code>0.00001&ndash;0.00038</code> L1) yet produce flat, matte 2D cutouts and clip-art floral rugs; Qwen-Image-Edit (20B) runs <strong>13&times; slower</strong> (515 s/img), drifts <strong>11&times; more</strong> (<code>0.1343</code> L1), invents completely new rooms on unseen scans, and blacks out the Virtual Light test. Nano Banana 3 preserves room geometry cleanly (<code>0.0123</code> L1, <code>0.00%</code> aspect error) and adds rich directional shading, warm rim lighting, soft contact shadows, and even 3DGS floater denoising.</li>
+          <li style="margin-bottom:7px;"><strong>Closest Baseline Challenger to PhotoPlace &rarr; <span style="color:#6b21a8;">Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</span>:</strong> Nothing else comes close to PhotoPlace&apos;s visual quality &mdash; and on frozen single-frame stills, Track 1 rivals or slightly edges PhotoPlace on crisp 2D surface polish. <em>Crucially, however, Track 1 only works because PhotoPlace first computes the metric 3D digital twin, collision-free 1:1 pose, and unlit 3D projection.</em> Standalone Track 2 fails 1:1 metric scale &amp; product identity (wrong cabinet design on <code>arkit_41069021</code>, 1.6&times; oversized table on <code>acd69a1746</code>, recolored bench on <code>09c1414f1b</code>), and multi-view prompts drift ~1.5 m across viewpoints at <strong>83&ndash;138 s/view</strong>.</li>
+          <li style="margin-bottom:7px;"><strong>Overall System Winner &rarr; <span style="color:#047857;">PhotoPlace (Ours)</span>:</strong> For real-world indoor spatial AR, PhotoPlace is the clear overall winner &mdash; the <strong>only</strong> system delivering <strong>14&ndash;41.8 FPS</strong> interactive rendering (<strong>~1,600&times; faster</strong> than Nano Banana 3), <strong>100% 3D multi-view consistency</strong>, <strong>98.4% GT collision-free 1:1 ABO sizing</strong>, <strong>0.00075 far-BG L1</strong>, <strong>2.8 ms bit-exact reversible 3D edits (<code>L1=0.000000</code>)</strong>, and <strong>live physics / articulated toys / 4 AR games</strong>.</li>
+          <li><strong>Honest Single-Frame Caveat (Future Hybrid Opportunity):</strong> On <em>offline, single-photo</em> Sprint 6 material &amp; lighting edits (Section 9B below), <strong>Nano Banana 3 (28&ndash;38 s)</strong> clearly beats PhotoPlace&apos;s 2.8 ms 3DGS splat-color edit in raw 2D sharpness (weaving a crisp Persian floral rug neatly tucked under furniture legs and smoothing 3DGS floor blur) &mdash; at the cost of &gt;10,000&times; latency, non-reversibility, and 0% 3D consistency. Distilling Nano Banana&ndash;grade 2D appearance priors onto fast 3DGS surfaces is a compelling next-paper direction!</li>
+        </ul>
+      </div>
+
       <div class="callout-good" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
         <div>
-          <h3 style="margin:0 0 6px;">Blind 2AFC Human Evaluation Study &mdash; Live Across 10 Real Rooms (69 Pairs)!</h3>
+          <h3 style="margin:0 0 6px;">Blind 2AFC Human Evaluation Study &mdash; Live Across 10 Real Rooms (89 Pairs)!</h3>
           <p style="margin:0;font-size:0.9rem;">
             Expanded across <strong>all 3 real-world datasets (10 visually verified ScanNet v2, ScanNet++, &amp; ARKitScenes Val rooms)</strong> and <strong>7 Amazon ABO furniture categories</strong>:
-            <strong>62 static real-room pairs</strong> (now including full 10-room Qwen-Image-Edit 20B, Isolated Claude Opus 5.5, and Isolated Codex <code>gpt-6.1-sol</code> alongside PlaceIt3D, Pure 3DGRUT, PIXLRelight &amp; SDXL!),
+            <strong>82 static real-room pairs</strong> (now including <strong>all 10 rooms of Nano Banana 3 Track 1 &amp; Track 2 (+20 pairs)</strong> alongside full 10-room Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5, Qwen-Image-Edit 20B, PlaceIt3D, Pure 3DGRUT, PIXLRelight &amp; SDXL!),
             <strong>5 synchronized zero-flicker 3D orbit &amp; dynamic toy video pairs</strong>, and <strong>2 attention checks</strong>.
             Zero CAPTCHA friction, 50/50 blind A/B randomization, keyboard shortcuts (<code>1</code>/<code>2</code>/<code>Space</code>/<code>Enter</code>), 3 forced-choice criteria, Cloudflare Worker D1 + instant Local Preview mode, and Admin 95% Wilson CI leaderboard!
           </p>
@@ -1226,10 +1320,10 @@
         <summary>View Quantitative 3DGS Live Material Editing &amp; Virtual Relighting vs. 2D Baselines (<code>9071e139d9</code> Clean MCMC)</summary>
         <table>
           <thead><tr><th>Editing Method</th><th>Material Edit / Virtual Light Latency &darr;</th><th>Ongoing Render FPS (OptiX / Shadow) &uarr;</th><th>3D Multi-View Consistent</th><th>Upper-Wall Drift (Edit / VLight) &darr;</th><th>1-Tap Revert</th></tr></thead>
-          <tbody><tr class="best"><td><strong>PhotoPlace 3DGS Live Edit (Ours)</strong></td><td><strong>2.8 ms</strong> / +5.8 ms</td><td>411.7 / 41.8 FPS (Blackwell)</td><td>&#10003; 100% 3D (T2=0.169)</td><td>0.0230 / 0.1108 L1</td><td><strong>0.000000 L1</strong></td></tr><tr><td><strong>Qwen/Qwen-Image-Edit (20B, 2D Diffusion)</strong></td><td>483.0 s / 474.2 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0982 / 0.2123 L1</td><td>Non-reversible</td></tr><tr><td><strong>Claude Opus 5.5 (Isolated 2D Agent)</strong></td><td>390.5 s / 536.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0167 / 0.0390 L1</td><td>Non-reversible</td></tr><tr><td><strong>Codex <code>gpt-6.1-sol</code> (Isolated 2D Agent)</strong></td><td>62.0 s / 59.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0186 / 0.0207 L1</td><td>Non-reversible</td></tr></tbody>
+          <tbody><tr class="best"><td><strong>PhotoPlace 3DGS Live Edit (Ours)</strong></td><td><strong>2.8 ms</strong> / +5.8 ms</td><td>411.7 / 41.8 FPS (Blackwell)</td><td>&#10003; 100% 3D (T2=0.169)</td><td>0.0230 / 0.1108 L1</td><td><strong>0.000000 L1</strong></td></tr><tr style="background:#faf5ff;"><td><strong>Nano Banana 3 (Commercial 2D Editor)</strong></td><td>28.0 s / 38.0 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0473 / 0.0728 L1</td><td>Non-reversible</td></tr><tr><td><strong>Codex <code>gpt-6.1-sol</code> (Isolated 2D Agent)</strong></td><td>62.0 s / 59.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0186 / 0.0207 L1</td><td>Non-reversible</td></tr><tr><td><strong>Claude Opus 5.5 (Isolated 2D Agent)</strong></td><td>390.5 s / 536.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0167 / 0.0390 L1</td><td>Non-reversible</td></tr><tr><td><strong>Qwen/Qwen-Image-Edit (20B, 2D Diffusion)</strong></td><td>483.0 s / 474.2 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0982 / 0.2123 L1</td><td>Non-reversible</td></tr></tbody>
         </table>
       </details>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/baselines_sprint6_relight_edit_comparison.png" alt="Sprint 6 Virtual Light and Material Editing vs Qwen-Image-Edit 20B, Claude Opus 5.5, and Codex gpt-6.1-sol"><figcaption><strong>Direct Sprint 6 Editing &amp; Relighting Comparison (<code>9071e139d9</code>):</strong> On <em>Virtual Light</em>, Qwen-Image-Edit (474 s) blacks out the room and recolors the armchair while Claude (537 s) &amp; Codex (60 s) paint flat 2D radial gradients; on <em>Botanical Floral Rug</em>, Qwen generates a detailed 2D rug (483 s) at the cost of wall/furniture drift, non-reversibility, and 0% 3D consistency, Claude &amp; Codex draw 2D procedural clip-art flowers, and PhotoPlace edits 3D Gaussian splats in <strong>2.8 ms</strong> with 360&deg; consistency &amp; bit-exact revert!</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/baselines_sprint6_all_methods.png" alt="Sprint 6 Virtual Light and Material Editing vs Qwen-Image-Edit 20B, Claude Opus 5.5, Codex gpt-6.1-sol, and Nano Banana 3"><figcaption><strong>Direct Sprint 6 Editing &amp; Relighting Comparison (<code>9071e139d9</code>):</strong> Honest takeaway &mdash; on <em>frozen single-frame 2D aesthetics</em>, <strong>Nano Banana 3 (28&ndash;38 s)</strong> sets the visual ceiling, turning sparse 3DGS floor splats into crisp polished walnut with a warm 2900K light pool (top) and weaving a detailed Persian floral rug neatly tucked under all furniture legs (bottom), demolishing Qwen (blacks out VLight in 474 s) and Claude/Codex (flat 2D gradients &amp; clip-art flowers). However, Nano Banana 3 runs <strong>&gt;10,000&times; slower</strong> than PhotoPlace&apos;s <strong>2.8 ms</strong> world-space 3DGS edit, alters walls/furniture non-reversibly (<code>0.047&ndash;0.073</code> upper-wall L1), and cannot render interactively in 3D, whereas PhotoPlace gives <strong>41.8 FPS 360&deg; consistency &amp; bit-exact <code>L1=0.000000</code> 1-tap revert</strong>!</figcaption></figure>
       
       <h3 class="subtitle">9B-Scale. 12-Room ScanNet++ Clean MCMC 3DGS Rebuild, Relighting &amp; Qwen Live Material Editing (12/12 Exact Revert!)</h3>
       <p>
@@ -1536,7 +1630,7 @@
 
         <!-- Column 2: Sprint 6+ Fresh Wins (9 cards) -->
         <div class="scrum-col col-s3">
-          <div class="scrum-col-head"><span>Sprint 6+ Fresh Wins</span><span>9</span></div>
+          <div class="scrum-col-head"><span>Sprint 6+ Fresh Wins</span><span>10</span></div>
 
           <div class="sticky-card">
             <div class="sticky-title">12-Room Clean MCMC 3DGS + Relighting &amp; Qwen Edit</div>
@@ -1591,15 +1685,21 @@
             <p class="sticky-body">Street RoboSoccer (3v3/5v5), RoboKombat AR Duel (Wall/Furniture Slams), Room Trick-Shot Mini-Golf &amp; Floor-Is-Lava Parkour (&lt;0.6 ms, 0% clipping, 4 photorealistic 3DGRUT videos!)</p>
             <div class="sticky-tags"><span class="stag hot">4 AR Games</span><span class="stag">41/41 Tests</span></div>
           </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">Nano Banana 3 Frontier Baseline (24/24 Tasks!)</div>
+            <p class="sticky-body">Full Track 1 Relight (39.2 s, 0.0123 L1), Track 2 E2E Place (37.1 s), 2-View 3D Probe (83&ndash;138 s, MV drift), &amp; Sprint 6 Relight/Edit ingested + <strong>89-pair Blind 2AFC Study</strong> live!</p>
+            <div class="sticky-tags"><span class="stag hot">24/24 Done</span><span class="stag">89-Pair 2AFC</span></div>
+          </div>
         </div>
 
-        <!-- Column 3: Final Submission (3 cards) -->
+        <!-- Column 3: Final Submission (2 cards) -->
         <div class="scrum-col col-next">
-          <div class="scrum-col-head"><span>Final Submission</span><span>3</span></div>
+          <div class="scrum-col-head"><span>Final Submission</span><span>2</span></div>
 
           <div class="sticky-card">
             <div class="sticky-title">Collect 20&ndash;30 Human 2AFC Raters</div>
-            <p class="sticky-body">Deploy Cloudflare Worker D1 (5-min <code>wrangler deploy</code>) and share <a href="human-eval/"><code>photoplace3d.github.io/human-eval/</code></a> with lab &amp; Prolific raters!</p>
+            <p class="sticky-body">Deploy Cloudflare Worker D1 (5-min <code>wrangler deploy</code>) and share <a href="human-eval/"><code>photoplace3d.github.io/human-eval/</code></a> (89 pairs incl. Nano Banana 3!) with lab &amp; Prolific raters!</p>
             <div class="sticky-tags"><span class="stag todo">Ready Today</span><span class="stag">High ROI</span></div>
           </div>
 
@@ -1607,12 +1707,6 @@
             <div class="sticky-title">Live Android WebXR + Auto-Scan + Games Teaser</div>
             <p class="sticky-body">Screen-record your Android phone on <code>https://photoplace-ar.mvp18.workers.dev</code> (hands-free Auto-Scan, 1:1 furniture ricochet, Atmosphere moods &amp; RoboSoccer/AR Duel)!</p>
             <div class="sticky-tags"><span class="stag todo">Live Field Run</span><span class="stag">Zero Flicker</span></div>
-          </div>
-
-          <div class="sticky-card">
-            <div class="sticky-title">Optional Commercial API Baseline (Nano Banana)</div>
-            <p class="sticky-body">Explicitly deferred pending API credits; easily plugs into our <code>pairs_manifest.json</code> script whenever ready.</p>
-            <div class="sticky-tags"><span class="stag todo">Deferred</span><span class="stag">Optional</span></div>
           </div>
         </div>
 
@@ -1761,6 +1855,7 @@
             <tr><td>2D World Models (GameNGen ICLR&apos;25)</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003; <small>(20 FPS)</small></td></tr>
             <tr><td>Inverse-Rendering 3DGS (SVG-IR / GHPT CVPR&apos;25&ndash;26)</td><td class="c-no">&#10005; <small>(20&ndash;90m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(no phys)</small></td></tr>
             <tr><td>LayoutGPT / VLM 3D Placement</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
+            <tr><td>Frontier Commercial 2D Editor (<strong>Nano Banana 3</strong>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(T2 drift)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005; <small>(MV drift)</small></td><td class="c-part">&#9680; <small>(2D static)</small></td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-part">&#9680; <small>(0.012 L1)</small></td><td class="c-no">&#10005; <small>(37&ndash;138s)</small></td></tr>
             <tr><td>2D Diffusion Editors (SDXL / Qwen-Image-Edit 20B)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>Isolated Coding Agents (Claude Opus 5.5 / Codex <code>gpt-6.1-sol</code>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(54&ndash;241s)</small></td></tr>
             <tr><td>Oxford PIXLRelight (2D Diffusion)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
@@ -1807,8 +1902,9 @@ Remove manual photo-clicking friction via hands-free continuous roaming, prove s
    - Rendered all 4 games inside real ScanNet++ digital twins on GPU with moving shadows, hardwood Fresnel reflections, and exact foreground chair/table occlusion: `ar_game_soccer_9071e139d9_3dgrut.mp4` (`BANK-SHOT GOAL!`), `ar_game_duel_07ff1c45bb_3dgrut.mp4` (`FURNITURE SLAM! +12` + `4x COMBO!`), `ar_game_golf_acd69a1746_3dgrut.mp4` (`BANK-SHOT HOLE IN ONE!`), and `ar_game_parkour_9071e139d9_3dgrut.mp4` (depth-aware glowing floor magma around café table/chair legs).
 4. **Full Dashboard Harmonization &amp; Inline Results Videos (`site/index.html`):**
    - Embedded all 17 hover-to-play zero-flicker videos directly alongside static figures across Results Sections `2`, `6`, `7`, `9A`, `9B`, `9D`, `9F`, and `9G` (strictly hover-only, zero autoplay) and synchronized Header, Overview KPIs, Methodology, Failure Cases (aligned Card 7 with unbiased Section 9E relocalizer metrics), Scrum Board counters/cards, Literature matrix, and Progress Log!
-5. **10-Room + Sprint 6 Baseline Expansion (`Codex gpt-6.1-sol`, `Claude Opus 5.5`, `Qwen-Image-Edit 20B`) &amp; Nano Banana 3 Zero-Cost AI Studio Bundle:**
-   - Completed 12/12 isolated CLI evaluations (10 Human-Eval rooms + 2 Sprint 6 tasks, zero API credits, zero repo context) for **Codex `gpt-6.1-sol`** (`53.6 s/frame`, `0.00001` uniform far-BG L1), **Claude Opus 5.5** (`240.5 s/frame`, `0.00038` far-BG L1), and local Slurm **Qwen/Qwen-Image-Edit (20B)** (`514.6 s/frame`, `0.13431` far-BG L1); expanded Blind 2AFC `human-eval/` from **47 -&gt; 69 pairs** and built the 24-task zero-API-cost **Nano Banana 3** AI Studio bundle (`runs/nano_banana_eval_bundle.zip`) + automated ingestion pipeline!
+5. **Complete 10-Room + Multi-View + Sprint 6 Frontier Baselines (`Nano Banana 3`, `Codex gpt-6.1-sol`, `Claude Opus 5.5`, `Qwen-Image-Edit 20B`) &amp; 89-Pair Blind 2AFC Study:**
+   - Completed all **24/24 Nano Banana 3** AI Studio evaluations (**10/10 Track 1 Relight**: `39.2 s/img`, `0.01230` uniform far-BG L1, `0.00%` aspect error; **10/10 Track 2 E2E Place**: `37.1 s/img`, `0.01230` far-BG L1 — breaks 1:1 scale &amp; product geometry without PhotoPlace&apos;s 3D pose; **2/2 Multi-View 3D Probe**: `83-138 s/view`, `0.01946` L1 &amp; ~1.5 m chair shift on `9071e139d9`; **2/2 Sprint 6 Relight/Edit**: `28-38 s/img`, strongest single-frame 2D aesthetics yet `&gt;10,000x` slower, non-reversible `0.047-0.073` upper-wall drift, and 0% 3D consistency), alongside full 12/12 isolated CLI evaluations for **Codex `gpt-6.1-sol`** (`53.6 s`, `0.00001` L1), **Claude Opus 5.5** (`240.5 s`, `0.00038` L1), and **Qwen-Image-Edit (20B)** (`514.6 s`, `0.13431` L1).
+   - Expanded Blind 2AFC `human-eval/` from **69 -&gt; 89 pairs** (82 static + 5 synchronized 3D orbit/toy videos + 2 attention checks) and published unified 10-way / 10-room / multi-view / Sprint 6 figures + honest closest-challenger &amp; overall-winner commentary on the live dashboard!
 ---
 
 ## Update 6 (December 10, 2026) - Sprint 6+: 5-GPU Blackwell Scaling (41.8 FPS), 12-Room Editing Scale-Up, 20-Room Live Phone AR v9 Relocalizer, 8-Style 3D Atmosphere &amp; 5-Scene Outdoor Mip-NeRF 360
