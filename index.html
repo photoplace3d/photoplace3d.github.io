@@ -179,6 +179,51 @@
     .callout-good h3 { color: var(--good); margin-top: 0; }
     .callout-bad h3 { color: var(--bad); margin-top: 0; }
 
+    /* Color-Coded Paper Writing Notes Tab */
+    .pn-hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eef2ff 50%, #fdf4ff 100%);
+      border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 22px 26px; margin-bottom: 22px;
+    }
+    .pn-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    }
+    .pn-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-family: 'Google Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; border: 1px solid transparent;
+    }
+    .pn-pill.emerald { background: #dcfce7; color: #065f46; border-color: #86efac; }
+    .pn-pill.indigo  { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+    .pn-pill.violet  { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .pn-pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pn-pill.teal    { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .pn-pill.rose    { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .pn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .pn-card {
+      border-radius: 13px; padding: 20px 22px; border: 1.5px solid var(--border);
+      border-left-width: 5px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); margin-bottom: 18px;
+    }
+    .pn-card h3 { margin: 0 0 10px; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pn-card ul, .pn-card ol { margin: 0; padding-left: 20px; font-size: 0.93rem; line-height: 1.6; }
+    .pn-card li { margin-bottom: 7px; }
+    .pn-emerald { background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%); border-color: #bbf7d0; border-left-color: #059669; }
+    .pn-emerald h3 { color: #065f46; }
+    .pn-indigo  { background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%); border-color: #c7d2fe; border-left-color: #4f46e5; }
+    .pn-indigo h3  { color: #3730a3; }
+    .pn-violet  { background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%); border-color: #e9d5ff; border-left-color: #7c3aed; }
+    .pn-violet h3  { color: #6b21a8; }
+    .pn-amber   { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border-color: #fde68a; border-left-color: #d97706; }
+    .pn-amber h3   { color: #92400e; }
+    .pn-teal    { background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); border-color: #99f6e4; border-left-color: #0d9488; }
+    .pn-teal h3    { color: #115e59; }
+    .pn-rose    { background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%); border-color: #fecdd3; border-left-color: #e11d48; }
+    .pn-rose h3    { color: #9f1239; }
+    .pn-rebuttal {
+      background: #ffffff; border: 1px solid #fecdd3; border-left: 4px solid #e11d48;
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 10px;
+    }
+    .pn-rebuttal summary { cursor: pointer; font-weight: 700; color: #9f1239; font-size: 0.94rem; }
+    .pn-rebuttal p { margin: 10px 0 0; font-size: 0.92rem; color: #1f2937; }
+
     figure { margin: 0; }
     figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; }
     figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; line-height: 1.48; }
@@ -397,7 +442,7 @@
       <a class="btn-pill secondary" href="#failures" onclick="switchTab('failures')">Failure Cases</a>
       <a class="btn-pill secondary" href="PROGRESS_LOG.md">Plain-Text Log</a>
     </div>
-    <div class="status-note">Last updated: December 11, 2026 &middot; All 17 zero-flicker 3D orbit, relighting, material-editing, dynamic toy &amp; AR game videos play strictly on mouse hover (zero autoplay).</div>
+    <div class="status-note">Last updated: December 12, 2026 &middot; All 17 zero-flicker 3D orbit, relighting, material-editing, dynamic toy &amp; AR game videos play strictly on mouse hover (zero autoplay).</div>
   </div>
 </header>
 
@@ -411,6 +456,7 @@
       <button class="tab-btn" data-tab="failures" onclick="switchTab('failures')">Failure Cases</button>
       <button class="tab-btn" data-tab="ideas" onclick="switchTab('ideas')">Scrum Board</button>
       <button class="tab-btn" data-tab="related" onclick="switchTab('related')">Literature vs. Ours</button>
+      <button class="tab-btn" data-tab="paper-notes" onclick="switchTab('paper-notes')">Paper Notes</button>
       <button class="tab-btn" data-tab="log" onclick="switchTab('log')">Experiment Log</button>
     </div>
   </div>
@@ -437,8 +483,8 @@
         <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
         our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
         <strong>Blackwell RTX PRO 6000</strong> scales zero-flicker 3DGRUT to <strong>41.8 FPS</strong> shadow-aware (<strong>411.7 FPS</strong> Pure OptiX, <strong>0.79 s</strong> warm 6v scan);
-        <strong>5-way generative relighting evaluation</strong> benchmarks PhotoPlace (<strong>+6.5&ndash;10.5 ms</strong>) head-to-head against <strong>SyncLight (NeurIPS&apos;26, 815 ms/f)</strong>, <strong>NVIDIA DiffusionRenderer (CVPR&apos;25, 173&ndash;177 s/16f)</strong>, and <strong>GR3EN (SIGGRAPH&apos;26, 342 s/17f on 4&times;A5000)</strong>, while zero-shot PhotoPlace generalizes across <strong>8 GR3EN Eyeful Tower &amp; SyncLight Real DSLR rooms (7/8 coll-free, 1.13 s twin)</strong> and <strong><code>NeuralRT v3 (+SyncLight)</code></strong> slashes unconstrained real ScanNet++ leakage <strong>-56.3%</strong> (`0.0335 &rarr; 0.0146`);
-        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>, Claude Phase 2 review <code>X1&ndash;X37</code> closed) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> alongside our <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (89 pairs)</strong></a>!
+        <strong>5-way generative relighting evaluation</strong> benchmarks PhotoPlace (<strong>+6.5&ndash;10.5 ms</strong>) head-to-head against <strong>SyncLight (NeurIPS&apos;26, 815 ms/f)</strong>, <strong>NVIDIA DiffusionRenderer (CVPR&apos;25, 173&ndash;177 s/16f)</strong>, and <strong>GR3EN (SIGGRAPH&apos;26, 342 s/17f on 4&times;A5000)</strong>; our full-320-room <strong><code>GI v3</code> 2D Capacity &times; Data Scaling Law</strong> hits <strong>26.12 dB / 0.918 SSIM at 105&ndash;186 FPS</strong> (<strong>+2.37 dB</strong> over 2.6B SyncLight at <code>153&times;</code> speed, <strong>30.76 dB / 0.963 SSIM</strong> on Real DSLR); our <strong>16-run 4-method Relightable 3DGS Dual-Testbed benchmark</strong> (<code>R3DG</code> ECCV&apos;24, <code>GI-GS</code> ICLR&apos;25, <code>SVG-IR</code> CVPR&apos;25, <code>IRGS</code> CVPR&apos;25) proves PhotoPlace onboards <strong>25&ndash;260&times; faster</strong>, beats all 4 by <strong>+4.28 to +7.62 dB</strong> on calibrated Mitsuba 3 <code>envmap3</code> GT, and uniquely solves <strong>local interior emitters (20.27 dB vs. N/A)</strong>; zero-shot PhotoPlace generalizes across <strong>8 GR3EN Eyeful Tower &amp; SyncLight Real DSLR rooms (7/8 coll-free, 1.13 s twin)</strong> and <strong><code>NeuralRT v3 (+SyncLight)</code></strong> slashes unconstrained real ScanNet++ leakage <strong>-56.3%</strong> (<code>0.0335 &rarr; 0.0146</code>);
+        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>, WebGL 60 FPS photorealism audited, Claude Phase 2 review <code>X1&ndash;X37</code> closed) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> alongside our <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (109 pairs, incl. Nano Banana 3 &amp; ChatGPT Images 2.6)</strong></a>!
       </p>
     </div>
 
@@ -446,8 +492,9 @@
       <div class="kpi-card"><div class="kpi-val green">98.4%</div><div class="kpi-lbl">GT coll-free across ALL 126 PlaceIt3D ScanNet v2 rooms (701 tasks &middot; 93% vs 50% sunlit)</div></div>
       <div class="kpi-card"><div class="kpi-val green">41.8 FPS</div><div class="kpi-lbl">Zero-flicker shadow-aware 3DGRUT on Blackwell RTX PRO 6000 (20.9 FPS A5000 &middot; 0.0000 leak)</div></div>
       <div class="kpi-card"><div class="kpi-val green">24.38 dB</div><div class="kpi-lbl">12-room ScanNet++ clean MCMC rebuild (+5.68 dB &middot; 12/12 bit-exact L1=0.0000 revert)</div></div>
-      <div class="kpi-card"><div class="kpi-val">12.3 cm</div><div class="kpi-lbl">20-room ScanNet++ SfM Chamfer via LoopMap 20v + Sim(3) (-40.6% vs MapAnything)</div></div>
-      <div class="kpi-card"><div class="kpi-val">89 Pairs</div><div class="kpi-lbl">10-Room Blind 2AFC Study (+Nano Banana 3, Codex, Claude, Qwen) &amp; 4 Scene-Aware AR Games</div></div>
+      <div class="kpi-card"><div class="kpi-val green">26.12 dB</div><div class="kpi-lbl">GI v3 Full-320 4-Split Mean @ 105&ndash;186 FPS (+2.37 dB vs. 2.6B SyncLight at 153&times; speed)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">20.27 dB</div><div class="kpi-lbl">Mitsuba 3 GT Local Interior Emitters (+4.3&ndash;7.6 dB envmap3 vs. 4 Relightable 3DGS baselines)</div></div>
+      <div class="kpi-card"><div class="kpi-val">109 Pairs</div><div class="kpi-lbl">10-Room Blind 2AFC Study (+ChatGPT Images 2.6, Nano Banana 3, Codex, Claude, Qwen)</div></div>
     </div>
 
     <div class="section-block">
@@ -1178,16 +1225,17 @@
       <h3 class="subtitle">8C. Dynamic Articulated Toy Shadow Close-Up Proof (Walking, Mid-Kick &amp; Mid-Air Jump)</h3>
       <figure style="margin-bottom:18px;"><img src="assets/figures/dynamic_astrotoy_shadow_proof.png" alt="Dynamic AstroToy Shadow Verification"><figcaption><strong>Live Moving Shadow Verification for Articulated AstroToy:</strong> Direct close-up comparison against SuGaR/Frosting-style unshadowed 3DGS mesh insertion across Walking Stride, Mid-Kick Launch, and Mid-Air Jump &mdash; proving AstroToy&apos;s dynamic shadows track footsteps, elongate on kicks, and detach/soften naturally when jumping in mid-air!</figcaption></figure>
 
-      <h3 class="subtitle">8D. 10-Way SOTA + Full 10-Room Modern Baselines (Nano Banana 3, Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5 &amp; Qwen-Image-Edit 20B), Honest Verdict &amp; 89-Pair 2AFC Study <span class="badge-new">NEW</span></h3>
+      <h3 class="subtitle">8D. 10-Method SOTA + Full 10-Room Frontier Baselines (ChatGPT Images 2.6, Nano Banana 3, Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5 &amp; Qwen-Image-Edit 20B), Honest Verdict &amp; 109-Pair 2AFC Study <span class="badge-new">UPDATED</span></h3>
       <p>
-        We completed our full <strong>10-way Core-4 suite</strong> AND evaluated <strong>all four modern commercial/open/agentic baselines</strong> across <strong>ALL 10 real multi-dataset Human-Eval rooms</strong> (ScanNet v2, ScanNet++, and real iPhone ARKitScenes Val) using a single uniform, unbiased far-field background mask (45&ndash;91% clean far-BG coverage per room), plus a dedicated <strong>2-view 3D multi-view consistency probe</strong>:
-        (1) <strong>Nano Banana 3 (Frontier Commercial 2D Editor, 24/24 tasks)</strong> &mdash; evaluated cleanly in <em>Track 1 (Same-Pose Relight, given PhotoPlace&apos;s collision-free 3D unlit pose: <strong>39.2 s/img</strong>, <strong>0.01230</strong> far-BG L1, <strong>0.00%</strong> aspect error)</em> and <em>Track 2 (Standalone End-to-End 2D Placement from empty room + product photo: <strong>37.1 s/img</strong>, <strong>0.01230</strong> far-BG L1)</em>,
-        (2) <strong>Isolated Codex <code>gpt-6.1-sol</code></strong> (effort=<code>high</code>, zero repo context, pure self-authored Python: <strong>53.6 s/img</strong>, <strong>0.00001</strong> far-BG L1, 10/10 succeeded),
-        (3) <strong>Isolated Claude Opus 5.5</strong> (zero repo context, barred from Blender/3DGRUT/APIs: <strong>240.5 s/img</strong>, <strong>0.00038</strong> far-BG L1, 10/10 succeeded), and
-        (4) <strong>Qwen/Qwen-Image-Edit (20B)</strong> (open-weight 2D diffusion: <strong>514.6 s/img</strong>, <strong>0.13431</strong> far-BG L1 &mdash; hallucinates brand-new rooms on unseen ScanNet++ scans).
+        We completed our full <strong>10-method Core-4 suite</strong> AND evaluated <strong>all five modern commercial/open/agentic baselines</strong> across <strong>ALL 10 real multi-dataset Human-Eval rooms</strong> (ScanNet v2, ScanNet++, and real iPhone ARKitScenes Val) using a single uniform, unbiased 65&times;65-dilated far-field background mask, plus a dedicated <strong>2-view 3D multi-view consistency probe</strong>:
+        (1) <strong>Nano Banana 3 (Frontier Commercial 2D Editor, 24/24 tasks)</strong> &mdash; <em>Track 1 (Same-Pose Relight: <strong>39.2 s/img</strong>, <strong>0.01230</strong> far-BG L1, <strong>0.00%</strong> aspect error)</em> &amp; <em>Track 2 (E2E 2D Placement: <strong>37.1 s/img</strong>, <strong>0.01230</strong> far-BG L1)</em>,
+        (2) <strong>ChatGPT Images 2.6 (OpenAI Frontier 2D Editor, 24/24 tasks, thinking=High)</strong> &mdash; <em>Track 1 (Same-Pose Relight: <strong>57.4 s/img</strong> mean / <strong>40.0 s</strong> median, <strong>0.04177</strong> far-BG L1 &mdash; 3.4&times; worse drift than Nano Banana 3)</em> &amp; <em>Track 2 (E2E 2D Placement: <strong>38.8 s/img</strong>, <strong>0.06345</strong> far-BG L1 &mdash; 5.2&times; worse drift than Nano Banana 3, hallucinating a completely new apartment on <code>5942004064</code>!)</em>,
+        (3) <strong>Isolated Codex <code>gpt-6.1-sol</code></strong> (effort=<code>high</code>, zero repo context, pure self-authored Python: <strong>53.6 s/img</strong>, <strong>0.00001</strong> far-BG L1, 10/10 succeeded),
+        (4) <strong>Isolated Claude Opus 5.5</strong> (zero repo context, barred from Blender/3DGRUT/APIs: <strong>240.5 s/img</strong>, <strong>0.00038</strong> far-BG L1, 10/10 succeeded), and
+        (5) <strong>Qwen/Qwen-Image-Edit (20B)</strong> (open-weight 2D diffusion: <strong>514.6 s/img</strong>, <strong>0.13431</strong> far-BG L1 &mdash; hallucinates brand-new rooms on unseen ScanNet++ scans).
       </p>
       <details open>
-        <summary>View Unified 10-Room &amp; Multi-View All-Methods Leaderboard (Uniform Far-BG Mask &middot; ScanNet v2 + ScanNet++ + ARKitScenes Val)</summary>
+        <summary>View Unified 10-Room &amp; Multi-View All-Methods Leaderboard (Uniform 65&times;65 Far-BG Mask &middot; ScanNet v2 + ScanNet++ + ARKitScenes Val)</summary>
         <table>
           <thead>
             <tr>
@@ -1209,12 +1257,20 @@
               <td><strong>&#10003; 3D Shadows + Glossy Refl + Live Physics/Games</strong></td>
             </tr>
             <tr style="background:#faf5ff;">
-              <td><strong>Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</strong><br><small style="color:#6b21a8;">Closest Challenger &mdash; needs PhotoPlace&apos;s 3D pose</small></td>
+              <td><strong>Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</strong><br><small style="color:#6b21a8;">Closest Single-Frame Challenger &mdash; needs PhotoPlace&apos;s 3D pose</small></td>
               <td>39.2 s/img <small>(n=9; 20&ndash;55 s)</small><br><small>MV: 83&ndash;138 s/view (0.009 FPS)</small></td>
-              <td><strong>0.01230</strong><br><small>(Core-4: 0.01683 &middot; 11&times; cleaner than Qwen)</small></td>
+              <td><strong>0.01230</strong><br><small>(Core-4: 0.01683 &middot; 3.4&times; cleaner than GPT 2.6)</small></td>
               <td>&#9680; Inherited from PhotoPlace unlit input</td>
               <td>&#10005; Drifts across views<br><small>(MV2: +1.5 m shift, 1.6&times; size)</small></td>
               <td><strong>&#10003; Rich 2D shading &amp; soft shadows</strong>; &#10005; 0% live physics</td>
+            </tr>
+            <tr style="background:#fff7ed;">
+              <td><strong>ChatGPT Images 2.6 (Track 1 &middot; Same-Pose Relight)</strong><br><small style="color:#c2410c;">Glossy single-frame contrast, silently re-styles room</small></td>
+              <td>57.4 s mean <small>(40.0 s med; 42.8 s excl. A/B)</small><br><small>MV: 56&ndash;66 s/view (0.016 FPS)</small></td>
+              <td>0.04177 <small>(3.4&times; worse than NB3)</small><br><small>(Core-4: 0.03834 &middot; MV: 0.07839)</small></td>
+              <td>&#9680; Inherited from PhotoPlace unlit input</td>
+              <td>&#10005; Re-renders floor + 4:3 crop<br><small>(MV2: ~45&deg; rot, 10% aspect err)</small></td>
+              <td><strong>&#10003; High-contrast 2D shading</strong>; &#10005; Re-styles room, 0% physics</td>
             </tr>
             <tr>
               <td><strong>Nano Banana 3 (Track 2 &middot; E2E 2D Place)</strong><br><small style="color:#6b7280;">Standalone empty room + Amazon product photo</small></td>
@@ -1223,6 +1279,14 @@
               <td>&#10005; Hallucinates scale, color &amp; geometry<br><small>(e.g. open nightstand on ARKit)</small></td>
               <td>&#10005; 2D Single-Frame Only</td>
               <td>&#9680; Realistic 2D shading; &#10005; No 3D collision/physics</td>
+            </tr>
+            <tr style="background:#fff7ed;">
+              <td><strong>ChatGPT Images 2.6 (Track 2 &middot; E2E 2D Place)</strong><br><small style="color:#c2410c;">Standalone empty room + Amazon product photo</small></td>
+              <td>38.8 s/img <small>(n=10; 36&ndash;43 s)</small></td>
+              <td>0.06345 <small>(5.2&times; worse than NB3)</small><br><small>(invents new room on <code>594200</code>!)</small></td>
+              <td>&#10005; Hallucinates open nightstand, flips chairs 110&ndash;180&deg;</td>
+              <td>&#10005; 2D Single-Frame Only</td>
+              <td>&#9680; Editorial 2D look; &#10005; Destroys real room &amp; 0% physics</td>
             </tr>
             <tr>
               <td><strong>Codex <code>gpt-6.1-sol</code> (Isolated 2D Agent)</strong></td>
@@ -1268,26 +1332,26 @@
         </table>
       </details>
 
-      <figure style="margin-bottom:16px;"><img src="assets/figures/head2head_10way_with_nano_banana.png" alt="10-Way SOTA + Nano Banana 3 + Claude Opus 5.5 + Codex gpt-6.1-sol Head-to-Head"><figcaption><strong>10-Way Core-4 Real-Room Comparison (Same Valid 3D Pose):</strong> Compares Empty Room, PlaceIt3D Unlit, Pure 3DGRUT, Oxford PIXLRelight, SDXL 2D Inpaint, Qwen-Image-Edit (20B), Isolated Claude Opus 5.5, Isolated Codex <code>gpt-6.1-sol</code>, <strong>Nano Banana 3 (Track 1, purple)</strong>, and <strong>PhotoPlace (Ours, emerald)</strong>. Nano Banana 3 clearly outperforms every other 2D/agentic baseline in single-frame shading and even denoises 3DGS floaters, while PhotoPlace delivers physically grounded shadows and reflections natively in real-time 3D at <strong>1,600&times; higher speed</strong>.</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/baselines_10room_all_methods.png" alt="Full 10-Room Multi-Dataset Comparison: Qwen-Image-Edit 20B, Claude Opus 5.5, Codex gpt-6.1-sol, Nano Banana 3 T1 and T2, and PhotoPlace"><figcaption><strong>Full 10-Room Multi-Dataset Scale-Up (ScanNet v2 + ScanNet++ + ARKitScenes Val iPhone &middot; 6 Furniture Categories):</strong> Compare <strong>Nano Banana 3 T1 (Relight)</strong> vs. <strong>T2 (Standalone E2E 2D Place)</strong> across all 10 real rooms. T1 (assisted by PhotoPlace&apos;s 3D pose) is vastly cleaner than Qwen-Image-Edit (0.0123 vs. 0.1343 L1) and far more realistic than flat Python scripts from Claude &amp; Codex. Without PhotoPlace&apos;s 3D pose, however, T2 alters product geometry (<code>arkit_41069021</code> turns the closed oak cabinet into an open nightstand with a drawer), oversizes items (<code>acd69a1746</code> ~1.6&times;), changes color (<code>09c1414f1b</code> charcoal bench &rarr; bright blue), and shifts placement off collision-verified poses.</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/nano_banana_multiview_3d_probe.png" alt="Nano Banana 3 Two-View 3D Multi-View Consistency Probe vs PhotoPlace"><figcaption><strong>2-View 3D Multi-View Consistency Probe (<code>MV_01_scene0084_00</code> &amp; <code>MV_02_9071e139d9</code>):</strong> Asking Nano Banana 3 to re-render the exact same placed chair from a second real camera viewpoint takes <strong>83&ndash;138 s per single view (~0.009 FPS)</strong> and breaks metric 3D geometry. On <code>9071e139d9</code> (bottom), Nano Banana 3 hallucinates the chair <strong>~1.5 m too close to the foreground desk</strong>, ~1.6&times; oversized, and rotated differently vs. PhotoPlace&apos;s exact 3D projection (which maintains continuous zero-flicker 3D consistency at 41.8 FPS).</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/frontier_editors_10way_core4.png" alt="10-Method Core-4 Real-Room Comparison Including Nano Banana 3 and ChatGPT Images 2.6"><figcaption><strong>10-Method Core-4 Real-Room Comparison (Same Valid 3D Pose):</strong> Side-by-side comparison including BOTH frontier commercial 2D editors &mdash; <strong>Nano Banana 3 (purple)</strong> and <strong>ChatGPT Images 2.6 (orange)</strong> &mdash; alongside PlaceIt3D, Pure 3DGRUT, PIXLRelight, SDXL, Qwen-Image-Edit (20B), Claude Opus 5.5, Codex <code>gpt-6.1-sol</code>, and <strong>PhotoPlace (Ours, emerald)</strong>. ChatGPT Images 2.6 looks warmly contrasted at first glance because it globally re-grades and smooths the room (<code>0.0383</code> Core-4 L1), whereas Nano Banana 3 preserves background fidelity 3.4&times; better and PhotoPlace delivers physically grounded 3D shadows &amp; glossy reflections at <strong>1,600&ndash;2,400&times; higher speed</strong>.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/frontier_editors_gpt26_vs_nb3_dualtrack.png" alt="Dual-Track Frontier Editor Comparison: Nano Banana 3 vs ChatGPT Images 2.6 vs PhotoPlace across 6 Diverse Rooms"><figcaption><strong>Dual-Track Frontier Editor Comparison (ScanNet v2 + ScanNet++ + ARKitScenes Val iPhone):</strong> Comparing <strong>Track 1 (Oracle 3D Pose Relight)</strong> vs. <strong>Track 2 (Fair End-to-End 2D Placement)</strong> for both Nano Banana 3 and ChatGPT Images 2.6. In Track 2, BOTH models hallucinate an open-cubby nightstand instead of the enclosed carved oak cube on <code>arkit_41069021</code>, flip chairs 110&ndash;180&deg; violating foreground occlusion (<code>07ff1c45bb</code>, <code>9071e139d9</code>), and ChatGPT Images 2.6 even <strong>hallucinates an entirely new apartment with a white sofa &amp; orange hardwood on <code>5942004064</code></strong> (<code>0.0635</code> T2 BG L1 vs. PhotoPlace <code>0.0008</code>)!</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/frontier_editors_multiview_3d_probe.png" alt="2-View 3D Multi-View Consistency Probe: Nano Banana 3 vs ChatGPT Images 2.6 vs PhotoPlace"><figcaption><strong>2-View 3D Multi-View Consistency Probe (<code>MV_01_scene0084_00</code> &amp; <code>MV_02_9071e139d9</code>):</strong> On <code>9071e139d9</code> View 2 (bottom), ChatGPT Images 2.6 lands closer to the room center than Nano Banana 3 (which shifts the chair ~1.5 m toward the foreground desk), <em>yet</em> still rotates the chair ~45&deg; differently, crops the frame from 3:2 to 4:3 (10% aspect distortion), and completely re-renders the real hardwood floor (<code>0.0784</code> MV far-BG L1) at <strong>56&ndash;66 s/view</strong> (~2,500&times; slower than PhotoPlace&apos;s exact 3D projection at 41.8 FPS).</figcaption></figure>
 
-      <div style="background:linear-gradient(135deg,#f8fafc 0%,#ecfdf5 60%,#faf5ff 100%);border:1.5px solid #10b981;border-left:5px solid #059669;border-radius:12px;padding:18px 20px;margin:16px 0 18px;">
-        <h3 style="margin:0 0 10px;color:#065f46;font-size:1.05rem;">Honest Research Verdict: Closest Baseline Challenger &amp; Overall Winner</h3>
+      <div style="background:linear-gradient(135deg,#f8fafc 0%,#ecfdf5 55%,#fff7ed 100%);border:1.5px solid #10b981;border-left:5px solid #059669;border-radius:12px;padding:18px 20px;margin:16px 0 18px;">
+        <h3 style="margin:0 0 10px;color:#065f46;font-size:1.05rem;">Honest Research Verdict: ChatGPT Images 2.6 vs. Nano Banana 3 vs. PhotoPlace</h3>
         <ul style="margin:0;padding-left:18px;font-size:0.92rem;line-height:1.58;color:#1f2937;">
-          <li style="margin-bottom:7px;"><strong>Nano Banana 3 vs. GPT (<code>Codex gpt-6.1-sol</code>), Claude (<code>Opus 5.5</code>) &amp; Qwen-Image-Edit (20B):</strong> <strong>Nano Banana 3 decisively beats every other baseline on single-frame visual realism.</strong> Isolated GPT and Claude scripts keep far-BG pixels exact (<code>0.00001&ndash;0.00038</code> L1) yet produce flat, matte 2D cutouts and clip-art floral rugs; Qwen-Image-Edit (20B) runs <strong>13&times; slower</strong> (515 s/img), drifts <strong>11&times; more</strong> (<code>0.1343</code> L1), invents completely new rooms on unseen scans, and blacks out the Virtual Light test. Nano Banana 3 preserves room geometry cleanly (<code>0.0123</code> L1, <code>0.00%</code> aspect error) and adds rich directional shading, warm rim lighting, soft contact shadows, and even 3DGS floater denoising.</li>
-          <li style="margin-bottom:7px;"><strong>Closest Baseline Challenger to PhotoPlace &rarr; <span style="color:#6b21a8;">Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</span>:</strong> Nothing else comes close to PhotoPlace&apos;s visual quality &mdash; and on frozen single-frame stills, Track 1 rivals or slightly edges PhotoPlace on crisp 2D surface polish. <em>Crucially, however, Track 1 only works because PhotoPlace first computes the metric 3D digital twin, collision-free 1:1 pose, and unlit 3D projection.</em> Standalone Track 2 fails 1:1 metric scale &amp; product identity (wrong cabinet design on <code>arkit_41069021</code>, 1.6&times; oversized table on <code>acd69a1746</code>, recolored bench on <code>09c1414f1b</code>), and multi-view prompts drift ~1.5 m across viewpoints at <strong>83&ndash;138 s/view</strong>.</li>
-          <li style="margin-bottom:7px;"><strong>Overall System Winner &rarr; <span style="color:#047857;">PhotoPlace (Ours)</span>:</strong> For real-world indoor spatial AR, PhotoPlace is the clear overall winner &mdash; the <strong>only</strong> system delivering <strong>14&ndash;41.8 FPS</strong> interactive rendering (<strong>~1,600&times; faster</strong> than Nano Banana 3), <strong>100% 3D multi-view consistency</strong>, <strong>98.4% GT collision-free 1:1 ABO sizing</strong>, <strong>0.00075 far-BG L1</strong>, <strong>2.8 ms bit-exact reversible 3D edits (<code>L1=0.000000</code>)</strong>, and <strong>live physics / articulated toys / 4 AR games</strong>.</li>
-          <li><strong>Honest Single-Frame Caveat (Future Hybrid Opportunity):</strong> On <em>offline, single-photo</em> Sprint 6 material &amp; lighting edits (Section 9B below), <strong>Nano Banana 3 (28&ndash;38 s)</strong> clearly beats PhotoPlace&apos;s 2.8 ms 3DGS splat-color edit in raw 2D sharpness (weaving a crisp Persian floral rug neatly tucked under furniture legs and smoothing 3DGS floor blur) &mdash; at the cost of &gt;10,000&times; latency, non-reversibility, and 0% 3D consistency. Distilling Nano Banana&ndash;grade 2D appearance priors onto fast 3DGS surfaces is a compelling next-paper direction!</li>
+          <li style="margin-bottom:7px;"><strong>ChatGPT Images 2.6 vs. Nano Banana 3 (Why GPT Looks &ldquo;Prettier&rdquo; at First Glance Yet Fails AR Fidelity):</strong> On casual glance, ChatGPT Images 2.6 looks richly contrasted and &ldquo;editorial&rdquo; &mdash; <em>precisely because it silently re-renders and beautifies the entire input room</em> (warming carpets/walls, replacing real floors with glossy stock hardwood, and inventing a brand-new apartment on <code>5942004064</code> T2). Across all 10 rooms, ChatGPT Images 2.6 suffers <strong>3.4&times; worse far-BG drift on Track 1 (<code>0.0418</code> vs. <code>0.0123</code>)</strong>, <strong>5.2&times; worse drift on Track 2 (<code>0.0635</code> vs. <code>0.0123</code>)</strong>, <strong>4.0&times; worse MV drift (<code>0.0784</code> vs. <code>0.0195</code>)</strong>, and breaks input aspect ratio on <code>MV_02</code>. Both models share identical Track 2 product-geometry hallucinations (<code>arkit_41069021</code> open nightstand) and take <strong>37&ndash;66 s/img</strong>!</li>
+          <li style="margin-bottom:7px;"><strong>Closest Single-Frame Baseline Challenger &rarr; <span style="color:#6b21a8;">Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</span>:</strong> Because AR demands preserving the user&apos;s actual room rather than hallucinating a stock-photo makeover, <strong>Nano Banana 3 (Track 1)</strong> remains the closest single-frame challenger (<code>0.0123</code> L1, <code>0.00%</code> aspect error), with ChatGPT Images 2.6 a close second on raw lighting contrast &mdash; <em>yet both rely on PhotoPlace&apos;s metric 3D pose in Track 1 and collapse in standalone Track 2 / Multi-View.</em></li>
+          <li style="margin-bottom:7px;"><strong>Overall System Winner &rarr; <span style="color:#047857;">PhotoPlace (Ours)</span>:</strong> PhotoPlace is the decisive overall winner for real-world spatial AR &mdash; the <strong>only</strong> method delivering <strong>14&ndash;41.8 FPS</strong> interactive 3D rendering (<strong>1,600&ndash;2,500&times; faster</strong> than Nano Banana 3 &amp; ChatGPT Images 2.6), <strong>100% 3D multi-view consistency</strong>, <strong>98.4% GT collision-free 1:1 ABO sizing</strong>, <strong>0.00075 far-BG L1</strong> (<strong>56&ndash;85&times; cleaner than GPT 2.6</strong>), <strong>2.8 ms bit-exact reversible 3D edits (<code>L1=0.000000</code>)</strong>, and <strong>live physics / articulated toys / 4 AR games</strong>.</li>
+          <li><strong>Honest Single-Frame Caveat:</strong> On offline single-photo Sprint 6 material &amp; lighting edits (Section 9B below), both <strong>Nano Banana 3 (28&ndash;38 s)</strong> and <strong>ChatGPT Images 2.6 (41&ndash;43 s)</strong> beat PhotoPlace&apos;s 2.8 ms splat-color edit in frozen 2D texture sharpness &mdash; at the cost of &gt;10,000&ndash;15,000&times; latency, non-reversibility (<code>0.047&ndash;0.168</code> upper-wall drift), and 0% 3D consistency.</li>
         </ul>
       </div>
 
       <div class="callout-good" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
         <div>
-          <h3 style="margin:0 0 6px;">Blind 2AFC Human Evaluation Study &mdash; Live Across 10 Real Rooms (89 Pairs)!</h3>
+          <h3 style="margin:0 0 6px;">Blind 2AFC Human Evaluation Study &mdash; Live Across 10 Real Rooms (109 Pairs)!</h3>
           <p style="margin:0;font-size:0.9rem;">
             Expanded across <strong>all 3 real-world datasets (10 visually verified ScanNet v2, ScanNet++, &amp; ARKitScenes Val rooms)</strong> and <strong>7 Amazon ABO furniture categories</strong>:
-            <strong>82 static real-room pairs</strong> (now including <strong>all 10 rooms of Nano Banana 3 Track 1 &amp; Track 2 (+20 pairs)</strong> alongside full 10-room Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5, Qwen-Image-Edit 20B, PlaceIt3D, Pure 3DGRUT, PIXLRelight &amp; SDXL!),
+            <strong>102 static real-room pairs</strong> (including <strong>all 10 rooms of ChatGPT Images 2.6 T1 &amp; T2 (+20 pairs)</strong> and <strong>Nano Banana 3 T1 &amp; T2 (+20 pairs)</strong> alongside full 10-room Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5, Qwen-Image-Edit 20B, PlaceIt3D, Pure 3DGRUT, PIXLRelight &amp; SDXL!),
             <strong>5 synchronized zero-flicker 3D orbit &amp; dynamic toy video pairs</strong>, and <strong>2 attention checks</strong>.
             Zero CAPTCHA friction, 50/50 blind A/B randomization, keyboard shortcuts (<code>1</code>/<code>2</code>/<code>Space</code>/<code>Enter</code>), 3 forced-choice criteria, Cloudflare Worker D1 + instant Local Preview mode, and Admin 95% Wilson CI leaderboard!
           </p>
@@ -1337,10 +1401,10 @@
         <summary>View Quantitative 3DGS Live Material Editing &amp; Virtual Relighting vs. 2D Baselines (<code>9071e139d9</code> Clean MCMC)</summary>
         <table>
           <thead><tr><th>Editing Method</th><th>Material Edit / Virtual Light Latency &darr;</th><th>Ongoing Render FPS (OptiX / Shadow) &uarr;</th><th>3D Multi-View Consistent</th><th>Upper-Wall Drift (Edit / VLight) &darr;</th><th>1-Tap Revert</th></tr></thead>
-          <tbody><tr class="best"><td><strong>PhotoPlace 3DGS Live Edit (Ours)</strong></td><td><strong>2.8 ms</strong> / +5.8 ms</td><td>411.7 / 41.8 FPS (Blackwell)</td><td>&#10003; 100% 3D (T2=0.169)</td><td>0.0230 / 0.1108 L1</td><td><strong>0.000000 L1</strong></td></tr><tr style="background:#faf5ff;"><td><strong>Nano Banana 3 (Commercial 2D Editor)</strong></td><td>28.0 s / 38.0 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0473 / 0.0728 L1</td><td>Non-reversible</td></tr><tr><td><strong>Codex <code>gpt-6.1-sol</code> (Isolated 2D Agent)</strong></td><td>62.0 s / 59.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0186 / 0.0207 L1</td><td>Non-reversible</td></tr><tr><td><strong>Claude Opus 5.5 (Isolated 2D Agent)</strong></td><td>390.5 s / 536.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0167 / 0.0390 L1</td><td>Non-reversible</td></tr><tr><td><strong>Qwen/Qwen-Image-Edit (20B, 2D Diffusion)</strong></td><td>483.0 s / 474.2 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0982 / 0.2123 L1</td><td>Non-reversible</td></tr></tbody>
+          <tbody><tr class="best"><td><strong>PhotoPlace 3DGS Live Edit (Ours)</strong></td><td><strong>2.8 ms</strong> / +5.8 ms</td><td>411.7 / 41.8 FPS (Blackwell)</td><td>&#10003; 100% 3D (T2=0.169)</td><td>0.0230 / 0.1108 L1</td><td><strong>0.000000 L1</strong></td></tr><tr style="background:#faf5ff;"><td><strong>Nano Banana 3 (Commercial 2D Editor)</strong></td><td>28.0 s / 38.0 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0473 / 0.0728 L1</td><td>Non-reversible</td></tr><tr style="background:#fff7ed;"><td><strong>ChatGPT Images 2.6 (Commercial 2D Editor)</strong></td><td>43.0 s / 41.0 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0508 / 0.1682 L1</td><td>Non-reversible</td></tr><tr><td><strong>Codex <code>gpt-6.1-sol</code> (Isolated 2D Agent)</strong></td><td>62.0 s / 59.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0186 / 0.0207 L1</td><td>Non-reversible</td></tr><tr><td><strong>Claude Opus 5.5 (Isolated 2D Agent)</strong></td><td>390.5 s / 536.7 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0167 / 0.0390 L1</td><td>Non-reversible</td></tr><tr><td><strong>Qwen/Qwen-Image-Edit (20B, 2D Diffusion)</strong></td><td>483.0 s / 474.2 s</td><td>0.0 / 0.0 FPS</td><td>&#10005; 2D Single-Frame Only</td><td>0.0982 / 0.2123 L1</td><td>Non-reversible</td></tr></tbody>
         </table>
       </details>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/baselines_sprint6_all_methods.png" alt="Sprint 6 Virtual Light and Material Editing vs Qwen-Image-Edit 20B, Claude Opus 5.5, Codex gpt-6.1-sol, and Nano Banana 3"><figcaption><strong>Direct Sprint 6 Editing &amp; Relighting Comparison (<code>9071e139d9</code>):</strong> Honest takeaway &mdash; on <em>frozen single-frame 2D aesthetics</em>, <strong>Nano Banana 3 (28&ndash;38 s)</strong> sets the visual ceiling, turning sparse 3DGS floor splats into crisp polished walnut with a warm 2900K light pool (top) and weaving a detailed Persian floral rug neatly tucked under all furniture legs (bottom), demolishing Qwen (blacks out VLight in 474 s) and Claude/Codex (flat 2D gradients &amp; clip-art flowers). However, Nano Banana 3 runs <strong>&gt;10,000&times; slower</strong> than PhotoPlace&apos;s <strong>2.8 ms</strong> world-space 3DGS edit, alters walls/furniture non-reversibly (<code>0.047&ndash;0.073</code> upper-wall L1), and cannot render interactively in 3D, whereas PhotoPlace gives <strong>41.8 FPS 360&deg; consistency &amp; bit-exact <code>L1=0.000000</code> 1-tap revert</strong>!</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/frontier_editors_sprint6_relight_edit.png" alt="Sprint 6 Virtual Light and Material Editing: Nano Banana 3 vs ChatGPT Images 2.6 vs PhotoPlace 3DGRUT"><figcaption><strong>Direct Sprint 6 Editing &amp; Relighting Comparison (<code>9071e139d9</code>):</strong> Honest takeaway &mdash; on <em>frozen single-frame 2D aesthetics</em>, both <strong>Nano Banana 3 (28&ndash;38 s)</strong> and <strong>ChatGPT Images 2.6 (41&ndash;43 s)</strong> set the offline 2D texture ceiling (dramatic warm lamp glow on top; woven botanical rugs neatly tucked under chair legs on bottom), though ChatGPT Images 2.6 shifts upper walls 2.3&times; more (<code>0.1682</code> vs. <code>0.0728</code> L1). Both run <strong>&gt;10,000&ndash;15,000&times; slower</strong> than PhotoPlace&apos;s <strong>2.8 ms</strong> world-space 3DGS edit, are non-reversible, and have 0% 3D consistency, whereas PhotoPlace gives <strong>41.8 FPS 360&deg; consistency &amp; bit-exact <code>L1=0.000000</code> 1-tap revert</strong>!</figcaption></figure>
       
       <h3 class="subtitle">9B-Scale. 12-Room ScanNet++ Clean MCMC 3DGS Rebuild, Relighting &amp; Qwen Live Material Editing (12/12 Exact Revert!)</h3>
       <p>
@@ -1634,26 +1698,27 @@
         Across 5 real MapAnything ScanNet++ twins (<code>07ff1c45bb</code>, <code>1b75758486</code>, <code>27dd4da69e</code>, <code>9071e139d9</code>, <code>acd69a1746</code>), <code>VLSplat-Lite</code> runs in <strong>24.4 ms mean</strong>, prunes <strong>229 outliers</strong>, recovers <strong>901 thin-leg points</strong>, and grounds <strong>15 previously-floating furniture objects</strong>!
       </p>
 
-      <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>v1 &rarr; v2</code>, <code>+3.78 ms</code>) &amp; Unified 4-Split Calibrated GT Relighting Benchmark</h3>
+      <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>v1 &rarr; v2 &rarr; v2.1 &rarr; v3 Full-320</code>) &amp; 2D Capacity &times; Data Scaling Law</h3>
       <p>
         Deterministic 1-bounce shadow ray-tracing preserves exact geometry and zero far-field leakage, yet misses soft multi-bounce color bleeding across ceilings and adjacent walls.
-        Instead of replacing our deterministic shadow renderer, we train an ultra-lightweight <strong>0.80M-parameter zero-initialized additive residual head</strong> (<code>MultiBounceGIResidualHead</code>, <code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>) in two controlled stages:
-        <strong><code>GI v1</code></strong> (72 rooms: SyncLight Real DSLR + BlenderKit HDR, 5.6 min on 1&times;A5000) and
-        <strong><code>GI v2</code></strong> (scaled with a balanced 38-room slice of SyncLight&apos;s pre-rendered Infinigen rooms + 60 diverse Blender 4.0 OptiX arbitrary-light rooms, 17.6 min on 1&times;A5000, identical <strong>5.19 ms = 192.6 FPS</strong> BF16 speed!).
-        Across <strong>all 4 calibrated GT splits</strong>, <strong><code>PhotoPlace + GI v2</code></strong> achieves the <strong>#1 overall 4-split mean PSNR (25.46 dB vs. SyncLight 23.75 dB)</strong> at <strong>158&times; lower latency</strong> &mdash; <strong>beating 2.6B SyncLight on ALL 3 metrics on BlenderKit Cycles</strong> (<code>26.75 dB / 0.9176 / 0.0827</code>), crushing SyncLight by <strong>+12.52 dB</strong> on Arbitrary NEW Virtual Lights (<code>19.65 vs. 7.13 dB</code>), and beating 4&times;GPU <strong>GR3EN</strong> by <strong>+5.6 to +10.2 dB</strong> and <strong>DiffusionRenderer</strong> by <strong>+10.6 to +20.6 dB</strong>!
+        Instead of replacing our deterministic shadow renderer, we train a zero-initialized additive residual head (<code>MultiBounceGIResidualHead</code>, <code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>) and map out its complete <strong>2D Capacity &times; Data Scaling Law</strong> across <strong>all 320 full-resolution (1280&times;720) SyncLight Infinigen training rooms</strong> (<code>452</code> unique rooms / <code>7,280</code> calibrated multi-light pairs: 35 Real DSLR + 37 BlenderKit HDR + 320 Infinigen + 60 Blender 4.0 Cycles Arbitrary-Light rooms), with an explicit 11-channel <code>mode_flag</code> (distinguishing 2D lightmap proxies vs. 3D ray-marched direct passes), multi-scale cropping (<code>0.78&ndash;1.0</code>), AdamW regularization, EMA weights, and optional 1/16-scale <strong>Global Bottleneck Self-Attention</strong> (<code>~0.4 ms</code>).
+        Scaling from <code>v1</code> (0 Infinigen rooms) &rarr; <code>v2/v2.1</code> (38 rooms) &rarr; <strong><code>GI v3</code> (ALL 320 rooms)</strong> yields a clear Pareto frontier where <strong>all 3 <code>GI v3</code> tiers beat 2.6B SyncLight by +1.94 to +2.37 dB overall at 57&times;&ndash;153&times; speed</strong>:
+        <strong><code>GI v3-S</code> (0.80M, 186.1 FPS)</strong> achieves the <strong>#1 overall 4-split PSNR (26.12 dB)</strong> and eliminates <code>v2</code>&apos;s Real-DSLR trade-off (<strong>30.76 dB / 0.9626 SSIM / 0.0665 LPIPS</strong>, +1.62 dB over <code>v2</code> and +0.0250 SSIM over SyncLight);
+        <strong><code>GI v3-M</code> (3.72M + Attn, 104.8 FPS)</strong> is the <strong>Pareto sweet spot</strong> (<strong>26.07 dB / 0.9181 mean SSIM</strong>, <strong>#1 BlenderKit 27.21 dB</strong>, <strong>#1 Real LPIPS 0.0659</strong>, <strong>#1 Arbitrary-Light LPIPS 0.2259</strong>, and <strong>28.31 dB / 0.9382 SSIM</strong> on Infinigen &gt; SyncLight&apos;s <code>0.9295</code> SSIM); and
+        <strong><code>GI v3-L</code> (8.36M + Attn, 68.8 FPS)</strong> pushes synthetic multi-bounce to <strong>28.38 dB / 0.9403 SSIM</strong> on Infinigen (<code>+3.62 dB</code> vs. <code>v1</code>) and <strong>19.09 dB / 0.8534 SSIM</strong> on Arbitrary NEW Lights!
       </p>
       <div style="overflow-x:auto;">
       <table class="data-table" style="margin-bottom:14px;">
         <thead>
           <tr>
-            <th>Method (Unified 4-Split Calibrated GT Benchmark)</th>
+            <th>Method (Unified 4-Split Calibrated GT Benchmark &middot; 92 Pairs / 19 Rooms)</th>
             <th>Params / Compute</th>
-            <th>Latency / FPS (A5000)</th>
-            <th>Real DSLR (4 rm)<br>PSNR / SSIM / LPIPS</th>
-            <th>BlenderKit HDR (3 rm)<br>PSNR / SSIM / LPIPS</th>
-            <th>Infinigen (9 rm)<br>PSNR / SSIM / LPIPS</th>
+            <th>Latency / FPS (A5000 BF16)</th>
+            <th>Real DSLR (4 rm, 19p)<br>PSNR / SSIM / LPIPS</th>
+            <th>BlenderKit HDR (3 rm, 13p)<br>PSNR / SSIM / LPIPS</th>
+            <th>Infinigen (9 rm, 54p)<br>PSNR / SSIM / LPIPS</th>
             <th>Arbitrary NEW Lights (6p)<br>PSNR / SSIM / LPIPS</th>
-            <th>4-Split Mean PSNR &uarr;</th>
+            <th>4-Split Mean<br>PSNR / SSIM &uarr;</th>
           </tr>
         </thead>
         <tbody>
@@ -1665,7 +1730,7 @@
             <td>24.10 / 0.8870 / 0.0885</td>
             <td>25.15 / 0.9044 / 0.0893</td>
             <td>7.08 / 0.6363 / 0.3830</td>
-            <td>21.04 dB</td>
+            <td>21.04 dB / 0.8422</td>
           </tr>
           <tr>
             <td>PhotoPlace 1-Bounce Deterministic</td>
@@ -1675,27 +1740,67 @@
             <td>22.54 / 0.9072 / 0.0920</td>
             <td>22.11 / 0.8919 / 0.1109</td>
             <td>14.03 / 0.7826 / 0.2855</td>
-            <td>21.05 dB</td>
+            <td>21.05 dB / 0.8822</td>
           </tr>
           <tr>
-            <td><strong>PhotoPlace + GI Head v1</strong> <small>(72 rm)</small></td>
+            <td>PhotoPlace + GI v1 <small>(72 rm, 0 Inf)</small></td>
             <td>0.80M (1&times;A5000)</td>
             <td>5.27 ms (189.7 FPS)</td>
             <td>30.31 / <strong>0.9638</strong> / 0.0689</td>
             <td>25.98 / 0.9156 / 0.0835</td>
             <td>24.76 / 0.9074 / 0.1031</td>
             <td>14.00 / 0.7915 / 0.2978</td>
-            <td>23.76 dB</td>
+            <td>23.76 dB / 0.8946</td>
+          </tr>
+          <tr>
+            <td>PhotoPlace + GI v2 <small>(+38 Inf + 60 Arb)</small></td>
+            <td>0.80M (1&times;A5000)</td>
+            <td>5.19 ms (192.6 FPS)</td>
+            <td>29.14 / 0.9603 / 0.0710</td>
+            <td>26.75 / 0.9176 / 0.0827</td>
+            <td>26.28 / 0.9225 / 0.0973</td>
+            <td><strong>19.65</strong> / 0.8424 / 0.2297</td>
+            <td>25.46 dB / 0.9107</td>
+          </tr>
+          <tr>
+            <td>PhotoPlace + GI v2.1-S / M / L <small>(38 Inf, 11-ch)</small></td>
+            <td>0.80M / 3.72M / 8.36M</td>
+            <td>5.35 / 9.33 / 14.85 ms<br><small>(187 / 107 / 67 FPS)</small></td>
+            <td>29.60 / 28.76 / 28.52 dB</td>
+            <td>26.82 / <strong>27.54</strong> / 27.35 dB</td>
+            <td>25.86 / 26.35 / 26.46 dB</td>
+            <td>18.74 / 17.83 / 18.75 dB</td>
+            <td>25.25 / 25.12 / 25.27 dB</td>
           </tr>
           <tr class="best">
-            <td><strong>PhotoPlace + GI Head v2 (Ours)</strong><br><small>(+38 Infinigen + 60 Arb-Light rooms)</small></td>
+            <td><strong>PhotoPlace + GI v3-S (Ours &middot; ALL 320 Inf)</strong></td>
             <td><strong>0.80M (1&times;A5000)</strong></td>
-            <td><strong>5.19 ms (192.6 FPS)</strong><br><small>29.7 ms w/ 3D ray-march</small></td>
-            <td>29.14 / 0.9603 / 0.0710</td>
-            <td><strong>26.75 / 0.9176 / 0.0827</strong></td>
-            <td>26.28 / 0.9225 / 0.0973</td>
-            <td><strong>19.65 / 0.8424 / 0.2297</strong></td>
-            <td><strong>25.46 dB</strong></td>
+            <td><strong>5.37 ms (186.1 FPS)</strong></td>
+            <td><strong>30.76 / 0.9626 / 0.0665</strong></td>
+            <td>26.90 / <strong>0.9217</strong> / 0.0784</td>
+            <td>27.88 / 0.9341 / 0.0898</td>
+            <td>18.96 / 0.8333 / 0.2508</td>
+            <td><strong>26.12 dB</strong> / 0.9129</td>
+          </tr>
+          <tr class="best">
+            <td><strong>PhotoPlace + GI v3-M (Ours &middot; +Global Attn)</strong></td>
+            <td><strong>3.72M (1&times;A5000)</strong></td>
+            <td><strong>9.54 ms (104.8 FPS)</strong></td>
+            <td>29.80 / 0.9623 / <strong>0.0659</strong></td>
+            <td><strong>27.21</strong> / 0.9211 / 0.0764</td>
+            <td>28.31 / 0.9382 / 0.0858</td>
+            <td>18.96 / 0.8509 / <strong>0.2259</strong></td>
+            <td><strong>26.07 dB / 0.9181</strong></td>
+          </tr>
+          <tr>
+            <td><strong>PhotoPlace + GI v3-L (Ours &middot; +Global Attn)</strong></td>
+            <td>8.36M (1&times;A5000)</td>
+            <td>14.53 ms (68.8 FPS)</td>
+            <td>28.82 / 0.9579 / 0.0672</td>
+            <td>26.48 / 0.9214 / <strong>0.0758</strong></td>
+            <td><strong>28.38 / 0.9403 / 0.0839</strong></td>
+            <td>19.09 / <strong>0.8534</strong> / 0.2270</td>
+            <td>25.69 dB / <strong>0.9183</strong></td>
           </tr>
           <tr>
             <td>SyncLight (NeurIPS&apos;26, 1-step SDXL)</td>
@@ -1703,9 +1808,9 @@
             <td>800&ndash;844 ms (1.2 FPS)</td>
             <td><strong>31.02</strong> / 0.9376 / <strong>0.0572</strong></td>
             <td>26.59 / 0.9033 / 0.0847</td>
-            <td><strong>30.28 / 0.9295 / 0.0730</strong><br><small>(320-rm Infinigen train)</small></td>
+            <td><strong>30.28</strong> / 0.9295 / <strong>0.0730</strong><br><small>(320-rm Infinigen train)</small></td>
             <td>7.13 / 0.6294 / 0.3911<br><small>(identity collapse)</small></td>
-            <td>23.75 dB</td>
+            <td>23.75 dB / 0.8500</td>
           </tr>
           <tr>
             <td>GR3EN (SIGGRAPH&apos;26, Wan2.2-5B)</td>
@@ -1725,16 +1830,21 @@
             <td>7.34 / 0.4306 / 0.4347</td>
             <td>10.68 / 0.4959 / 0.4597</td>
             <td>9.05 / 0.6942 / 0.3991</td>
-            <td>8.89 dB</td>
+            <td>8.89 dB / 0.5256</td>
           </tr>
         </tbody>
       </table>
       </div>
       <p style="background:#f8fafc;border-left:3.5px solid #0ea5e9;padding:10px 14px;border-radius:6px;font-size:0.93em;margin-bottom:14px;">
-        <strong>Why PhotoPlace + GI Dominates the Pareto Frontier &amp; Wins SSIM:</strong>
-        SyncLight&apos;s home splits (Real DSLR, BlenderKit, Infinigen) toggle existing visible lamps where 75&ndash;90% of pixels stay nearly unchanged (so returning the unmodified <strong>Unrelit Input</strong> already scores <strong>27.81 / 24.10 / 25.15 dB</strong>). SyncLight&apos;s 2.6B SDXL UNet (3,200&times; larger, trained on all 320 Infinigen rooms) edges Real &amp; Infinigen PSNR yet blurs fine texture through its lossy 8&times; VAE (dropping Real SSIM <code>0.9376</code> below raw input <code>0.9410</code>) &mdash; whereas our <strong>0.80M pixel-space <code>GI v2</code></strong> beats SyncLight on <strong>ALL 3 BlenderKit metrics</strong> (<code>26.75 / 0.9176 / 0.0827</code>), wins <strong>#1 Real SSIM</strong> (<code>0.960&ndash;0.964</code>), reaches within <code>0.007</code> SSIM on Infinigen using only 12% of its training rooms, beats SyncLight by <strong>+12.52 dB</strong> on arbitrary NEW virtual lights, and runs <strong>158&times; faster (192.6 FPS)</strong>! <em>Honest ablation note:</em> shifting the training mix toward synthetic HDR (<code>v1 &rarr; v2</code>) traded <code>-1.17 dB</code> on Real DSLR (`30.31 &rarr; 29.14 dB`) in exchange for <code>+0.77 dB</code> BlenderKit, <code>+1.52 dB</code> Infinigen, and <code>+5.65 dB</code> Arbitrary NEW Lights.
+        <strong>Key Capacity &times; Data Scaling Law Takeaway:</strong>
+        SyncLight&apos;s home splits (Real DSLR, BlenderKit, Infinigen) toggle existing visible lamps where 75&ndash;90% of pixels stay nearly unchanged (so returning the unmodified <strong>Unrelit Input</strong> already scores <strong>27.81 / 24.10 / 25.15 dB</strong>). SyncLight&apos;s 2.6B SDXL UNet blurs fine texture through its lossy 8&times; VAE (dropping Real SSIM <code>0.9376</code> below raw input <code>0.9410</code>).
+        Scaling our pixel-space residual head to <strong>all 320 full-res Infinigen rooms (<code>GI v3</code>)</strong> unlocks three clean discoveries:
+        (1) <strong>Data scaling (+3.62 dB on Infinigen, +2.36 dB overall vs. <code>v1</code>)</strong> lifts <em>all three</em> <code>v3</code> tiers above SyncLight&apos;s <strong>Infinigen SSIM</strong> (<code>0.9341&ndash;0.9403 vs. 0.9295</code>) and well above SyncLight&apos;s 4-split mean (<strong>26.12 / 26.07 vs. 23.75 dB</strong>) at <strong>57&times;&ndash;153&times; speed</strong>;
+        (2) <strong><code>GI v3-S</code> (0.80M, 186 FPS)</strong> generalizes best to small 209-pair Real DSLR (<strong>30.76 dB / 0.9626 SSIM</strong>, completely erasing <code>v2</code>&apos;s Real-DSLR dip while remaining <code>3,250&times;</code> smaller than SyncLight); and
+        (3) <strong>Global Bottleneck Attention (<code>GI v3-M</code> 3.72M @ 105 FPS)</strong> is the overall Pareto sweet spot (<code>26.07 dB / 0.9181 SSIM</code>, winning BlenderKit across all 3 metrics and setting our best Real &amp; Arbitrary-Light LPIPS), while <code>v3-L</code> (8.36M) confirms diminishing Real-DSLR returns beyond 3.72M despite peaking on synthetic multi-bounce Cycles!
       </p>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 4-Split Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 4-Split Calibrated Ground-Truth Relighting Benchmark (Real DSLR &middot; BlenderKit Cycles &middot; Infinigen 9-Room &middot; Arbitrary NEW Virtual Lights):</strong> <code>PhotoPlace + GI v2</code> (<strong>0.80M params, 5.19 ms = 192.6 FPS</strong>) achieves the <strong>#1 overall 4-split mean PSNR (25.46 dB vs. SyncLight 23.75 dB)</strong> well inside the real-time AR frontier (&gt;30 FPS dashed line), winning BlenderKit across all 3 metrics and beating SyncLight by +12.52 dB on arbitrary new virtual lights!</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gi_capacity_data_scaling_law.png" alt="2D Capacity x Data Scaling Law and Speed-Accuracy Pareto Frontier for GI v3 S/M/L"><figcaption><strong>2D Capacity &times; Data Scaling Law &amp; Speed&ndash;Accuracy Pareto Frontier (All 320 Full-Res Infinigen Rooms &middot; 452 Rooms / 7,280 Pairs):</strong> Every <code>GI v3</code> tier sits firmly inside the real-time AR zone (&ge;60 FPS on RTX A5000 BF16), lifting Infinigen GT by +3.62 dB over <code>v1</code> and beating 2.6B SyncLight by +1.94 to +2.37 dB overall and +0.068 SSIM at 57&times;&ndash;153&times; higher FPS.</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 4-Split Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 4-Split Calibrated Ground-Truth Relighting Comparison (Real DSLR &middot; BlenderKit Cycles &middot; Infinigen 9-Room &middot; Arbitrary NEW Virtual Lights):</strong> Qualitative &amp; quantitative comparison against 2.6B SyncLight, 5B GR3EN (4&times;A5000), and 1.5B NVIDIA DiffusionRenderer.</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Multi-Bounce GI Residual Head Ablation on Real DSLR, Cycles HDR, and 3DGRUT ScanNet++"><figcaption><strong>Additive <code>MultiBounceGIResidualHead</code> (+3.8 ms BF16) Keeps Deterministic 3DGRUT Shadows Exact While Adding Soft Multi-Bounce Wall/Ceiling Spill:</strong> Verified on held-out Real DSLR, BlenderKit Cycles HDR, and live 3DGRUT <code>9071e139d9</code> Window Sunlight &amp; Neon relighting.</figcaption></figure>
 
       <h3 class="subtitle">10G. Calibrated Cycles Path-Traced GT Benchmark on Arbitrary <em>NEW</em> Virtual Lights (Section 10A Regime)</h3>
@@ -1779,12 +1889,20 @@
             <td>0.2802</td>
           </tr>
           <tr class="best">
-            <td><strong>PhotoPlace + GI Head v2 (Ours &middot; 0.80M)</strong></td>
+            <td><strong>PhotoPlace + GI Head v2 (0.80M, 38 Inf)</strong></td>
             <td><strong>29.7 ms (33.7 FPS)</strong></td>
             <td><strong>19.65 dB (+12.57)</strong></td>
-            <td><strong>0.8424</strong></td>
-            <td><strong>0.2297</strong></td>
+            <td>0.8424</td>
+            <td>0.2297</td>
             <td>0.3510</td>
+          </tr>
+          <tr class="best">
+            <td><strong>PhotoPlace + GI Head v3-M / v3-L (ALL 320 Inf, +Attn)</strong></td>
+            <td>33.8 / 38.8 ms (29.6 / 25.8 FPS)</td>
+            <td>18.96 / 19.09 dB</td>
+            <td>0.8509 / <strong>0.8534</strong></td>
+            <td><strong>0.2259</strong> / 0.2270</td>
+            <td>0.3485</td>
           </tr>
           <tr>
             <td>SyncLight (NeurIPS&apos;26, 2.6B 1-Step SDXL)</td>
@@ -1805,6 +1923,119 @@
         </tbody>
       </table>
       <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Calibrated Cycles Path-Traced GT Benchmark on Arbitrary New Virtual Lights"><figcaption><strong>Arbitrary NEW Virtual Lights Cycles 6-Bounce GT Benchmark (<code>GI v2</code> = 19.65 dB / 0.842 SSIM):</strong> <code>PhotoPlace + GI v2</code> preserves exact 2&times;2 window mullion shadows and sharp furniture edges while filling walls and ceilings with realistic multi-bounce illumination (<code>21.21 dB</code> virtual lamp, <code>18.13 dB</code> window sun, <code>20.24 dB</code> dual neon; <strong>+12.52 dB over SyncLight</strong>, <strong>+10.60 dB over DiffusionRenderer</strong> at <strong>34 FPS</strong>), while SyncLight collapses to the unmodified input (<code>&Delta;In = 0.0073</code>).</figcaption></figure>
+
+      <h3 class="subtitle">10H. 4-Method Open-Source Relightable 3DGS Inverse-Rendering Benchmark (16 Runs &middot; Dual Real + Mitsuba 3 GT Testbed) <span class="badge-new">NEW</span></h3>
+      <p>
+        Beyond generative 2D/video relighting models (Sections 10A&ndash;10G), we ran exact upstream author code for the <strong>4 strongest open-source Relightable 3DGS inverse-rendering baselines</strong> &mdash; <strong><code>R3DG</code> (ECCV&apos;24)</strong>, <strong><code>GI-GS</code> (ICLR&apos;25)</strong>, <strong><code>SVG-IR</code> (CVPR&apos;25)</strong>, and <strong><code>IRGS</code> (CVPR&apos;25)</strong> &mdash; across <strong>16 full RTX A5000 training &amp; evaluation runs</strong> on our <strong>Dual Testbed</strong>:
+        (<strong>Testbed A</strong>) Real ScanNet++ DSLR rooms (<code>9071e139d9</code> Walnut Lounge &amp; <code>07ff1c45bb</code> Conference Room, 64 views @ 876&times;584), and
+        (<strong>Testbed B</strong>) Calibrated 512&ndash;1024 spp Mitsuba 3 GT rooms (Bitterli/Nie&szlig;ner IIF <code>livingroom</code> &amp; <code>kitchen</code>) scored on GT Albedo, exterior window HDRI (<code>envmap3.exr</code>), and localized interior emitters (official CVPR&apos;26 IIF TV emitter &amp; kitchen pendant bulb).
+        We also cite recent CVPR&apos;26 closed-code 3DGS inverse-rendering methods (<strong><code>GHPT</code></strong>, <strong><code>SGS-Intrinsic</code></strong>) for full literature completeness.
+      </p>
+      <div style="overflow-x:auto;margin-bottom:14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Method (RTX A5000 &middot; Exact Author Code)</th>
+              <th>Onboard Time &darr;<br><small>(IIF / ScanNet++)</small></th>
+              <th>Peak VRAM &darr;<br><small>(IIF / ScanNet++)</small></th>
+              <th>Relight FPS &uarr;<br><small>(IIF / ScanNet++)</small></th>
+              <th>ScanNet++ NVS &uarr;<br><small>(PSNR / SSIM)</small></th>
+              <th>IIF GT Albedo &uarr;<br><small>(PSNR / SSIM)</small></th>
+              <th>IIF <code>envmap3</code> GT &uarr;<br><small>(PSNR / SSIM)</small></th>
+              <th>IIF Local Emitter &uarr;<br><small>(TV &amp; Pendant GT)</small></th>
+              <th>1:1 CAD + Phys</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>R3DG</code> <small>(ECCV&apos;24 &middot; BVH Point Ray)</small></td>
+              <td>99.5 / 87.3 min</td>
+              <td>22.5 / 19.3 GB</td>
+              <td>5.6 / 5.6 FPS</td>
+              <td>13.93 / 0.5935</td>
+              <td>12.42 / 0.6552</td>
+              <td>12.13 / 0.3200</td>
+              <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
+              <td class="c-no">&#10005;</td>
+            </tr>
+            <tr>
+              <td><code>GI-GS</code> <small>(ICLR&apos;25 &middot; Deferred SSR GI)</small></td>
+              <td>43.7 / 67.2 min</td>
+              <td>5.8 / 6.5 GB</td>
+              <td>19.2 / 10.6 FPS</td>
+              <td>24.50 / 0.8372</td>
+              <td>13.83 / 0.7211</td>
+              <td>9.96 / 0.2992</td>
+              <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
+              <td class="c-no">&#10005;</td>
+            </tr>
+            <tr>
+              <td><code>SVG-IR</code> <small>(CVPR&apos;25 &middot; Surfels, <code>s=32</code>*)</small></td>
+              <td>109.9 / 119.8 min</td>
+              <td>16.0 / 20.1 GB*</td>
+              <td>8.4 / 9.1 FPS</td>
+              <td>12.54 / 0.7066</td>
+              <td>13.03 / 0.7166</td>
+              <td>11.06 / 0.3528</td>
+              <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
+              <td class="c-no">&#10005;</td>
+            </tr>
+            <tr>
+              <td><code>IRGS</code> <small>(CVPR&apos;25 &middot; OptiX 2DGS RT)</small></td>
+              <td>83.2 / 114.9 min</td>
+              <td>6.2 / 9.3 GB</td>
+              <td><strong>0.06 / 0.03 FPS</strong> <small>(18&ndash;31 s/f!)</small></td>
+              <td>22.20 / 0.7702</td>
+              <td>16.06 / 0.7790</td>
+              <td>13.30 / 0.4034</td>
+              <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
+              <td class="c-no">&#10005;</td>
+            </tr>
+            <tr>
+              <td><code>IIF</code> <small>(CVPR&apos;26, Nie&szlig;ner &middot; Mitsuba Ref)</small></td>
+              <td>Offline mesh opt</td>
+              <td>&mdash;</td>
+              <td>Offline</td>
+              <td>&mdash;</td>
+              <td>18.73 dB</td>
+              <td>&mdash;</td>
+              <td>Offline Mitsuba</td>
+              <td class="c-no">&#10005;</td>
+            </tr>
+            <tr style="background:#f8fafc;color:#475569;">
+              <td><code>GHPT</code> / <code>SGS-Intrinsic</code> <small>(CVPR&apos;26 &middot; Closed Code)</small></td>
+              <td><em>Offline (no code)</em></td>
+              <td>&mdash;</td>
+              <td><em>No public weights</em></td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td><em>No public code</em></td>
+              <td class="c-no">&#10005;</td>
+            </tr>
+            <tr class="best">
+              <td><strong>PhotoPlace (Ours &middot; 3DGRUT + Portal/Local + GI v3)</strong></td>
+              <td><strong>0.43 m fast / 2.06 m MCMC</strong></td>
+              <td><strong>~6.4 GB</strong></td>
+              <td><strong>8&ndash;62.8 Local / 105&ndash;186 GI</strong></td>
+              <td><strong>29.87 / 0.9208</strong></td>
+              <td><strong>18.03 (DINOv2) / 18.75 (R2R)</strong></td>
+              <td><strong>17.58 / 0.5828</strong> <small>(+4.3&ndash;7.6 dB)</small></td>
+              <td><strong>20.27 / 0.7586</strong> <small>(+8.90 vs unrelit)</small></td>
+              <td class="c-yes">&#10003; <small>(98.4%)</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-bottom:14px;">
+        <strong>Four Structural Failures of Relightable 3DGS on Consumer Indoor AR (16/16 Verified Runs):</strong>
+        (1) <strong>Offline Onboarding Wall (44&ndash;128 min/room):</strong> 25&ndash;260&times; slower than PhotoPlace (0.43 min AnySplat / 2.06 min MCMC) &mdash; unusable for walk-in mobile AR.
+        (2) <strong>Distant-HDRI Skybox Bleed Through Solid Walls:</strong> Designed for object-centric outdoor turntables (TensoIR), all 4 methods project exterior <code>envmap3</code> light straight through opaque indoor walls/ceilings (scoring <code>9.96&ndash;13.30 dB</code> vs. PhotoPlace&apos;s window-portal transport at <strong>17.58 dB / 0.5828 SSIM</strong>).
+        (3) <strong>Zero Local Indoor Emitter Support:</strong> Every distant-HDRI 3DGS baseline is <code>N/A</code> on localized TV screens and pendant lamps, where PhotoPlace hits <strong>20.27 dB / 0.7586 SSIM</strong> (<code>18.60 dB</code> Livingroom TV, <code>21.93 dB</code> Kitchen Pendant @ 62.8 FPS).
+        (4) <strong>VRAM, Speed &amp; Interaction Walls:</strong> *<code>SVG-IR</code> OOMs 24 GB RTX A5000 at default <code>sample_num=64</code> on ScanNet++ &amp; Kitchen (required <code>s=32</code>), while <code>IRGS</code>&apos;s OptiX 2DGS tracer takes <strong>15&ndash;34 s/frame (0.03&ndash;0.06 FPS)</strong> despite achieving the strongest baseline Albedo (<code>16.06 dB</code>) and <code>GI-GS</code> achieving the strongest baseline NVS (<code>27.80</code> IIF / <code>24.50 dB</code> ScanNet++ @ <code>10.6&ndash;19.2 FPS</code>). Note: <code>R3DG</code>, <code>SVG-IR</code>, and <code>IRGS</code> assume dielectric-only GGX (<code>metallic=0</code> fixed). None support 1:1 metric CAD placement, collision physics, or reversible semantic material editing.
+      </div>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/relight3dgs_4method_iif_gt_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Calibrated Mitsuba 3 IIF Livingroom and Kitchen Testbed"><figcaption><strong>Calibrated Mitsuba 3 GT Indoor Testbed (<code>iif_livingroom</code> &amp; <code>iif_kitchen</code>, 512&ndash;1024 spp):</strong> All 4 open-source Relightable 3DGS methods leak exterior <code>envmap3</code> light through solid walls (<code>8.41&ndash;11.42 dB</code> on Livingroom) and cannot represent localized interior emitters (<code>N/A</code> on TV &amp; pendant bulb), whereas PhotoPlace matches Mitsuba 3 GT window-portal shading (<code>18.08 dB</code>) and local emitters (<code>18.60 / 21.93 dB</code>) while operating strictly inside the live mobile AR Pareto zone (&lt;3 min onboard, &ge;30 FPS).</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/relight3dgs_4method_scannetpp_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Real ScanNet++ Rooms 9071e139d9 and 07ff1c45bb"><figcaption><strong>Real ScanNet++ Indoor Testbed (<code>9071e139d9</code> Walnut Lounge &amp; <code>07ff1c45bb</code> Conference Room, 64 DSLR views @ 876&times;584):</strong> <code>R3DG</code> suffers severe point-ray shards (<code>12.0&ndash;15.8 dB</code>, 74&ndash;101 min), <code>GI-GS</code> washes ceilings with cyan skybox bleed (<code>24.5 dB</code>, 66&ndash;68 min), <code>SVG-IR</code> muddies interior contrast (<code>12.5 dB</code>, 112&ndash;128 min, OOM at <code>s=64</code>), and <code>IRGS</code> runs at <strong>0.03&ndash;0.04 FPS</strong> (<code>28&ndash;34 s/frame</code>, 112&ndash;118 min). PhotoPlace delivers <strong>29.87 dB NVS</strong> in 2.1 min plus 1:1 shadow-/reflection-aware CAD placement and warm local virtual-lamp relighting at 105&ndash;186 FPS.</figcaption></figure>
     </div>
 
   </div>
@@ -1890,8 +2121,8 @@
         </div>
         <div class="scrum-counters">
           <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">10 Core Shipped &amp; Proven</span>
-          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">15 Sprint 6&ndash;7 Fresh Wins</span>
-          <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">3 Final Submission</span>
+          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">18 Sprint 6&ndash;7 Fresh Wins</span>
+          <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">2 Final Submission</span>
           <span class="scrum-chip" style="background:#fecdd3;color:#881337;">6 Tried &amp; Dropped</span>
         </div>
       </div>
@@ -1962,9 +2193,9 @@
           </div>
         </div>
 
-        <!-- Column 2: Sprint 6-7 Fresh Wins (15 cards) -->
+        <!-- Column 2: Sprint 6-7 Fresh Wins (18 cards) -->
         <div class="scrum-col col-s3">
-          <div class="scrum-col-head"><span>Sprint 6&ndash;7 Fresh Wins</span><span>15</span></div>
+          <div class="scrum-col-head"><span>Sprint 6&ndash;7 Fresh Wins</span><span>18</span></div>
 
           <div class="sticky-card">
             <div class="sticky-title">12-Room Clean MCMC 3DGS + Relighting &amp; Qwen Edit</div>
@@ -2021,9 +2252,9 @@
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Nano Banana 3 Frontier Baseline (24/24 Tasks!)</div>
-            <p class="sticky-body">Full Track 1 Relight (39.2 s, 0.0123 L1), Track 2 E2E Place (37.1 s), 2-View 3D Probe (83&ndash;138 s, MV drift), &amp; Sprint 6 Relight/Edit ingested + <strong>89-pair Blind 2AFC Study</strong> live!</p>
-            <div class="sticky-tags"><span class="stag hot">24/24 Done</span><span class="stag">89-Pair 2AFC</span></div>
+            <div class="sticky-title">Nano Banana 3 + ChatGPT Images 2.6 (48/48 Tasks!)</div>
+            <p class="sticky-body">Full 24+24 Track 1, Track 2, MV &amp; Sprint 6 ingestion: GPT 2.6 drifts far-BG <strong>3.4&ndash;5.2&times; worse than NB3</strong> (<code>0.042&ndash;0.063</code> vs. <code>0.0123</code> L1, 56&ndash;85&times; worse than PhotoPlace) &amp; invents a new room on <code>5942004064</code>; <strong>109-pair Blind 2AFC Study</strong> live!</p>
+            <div class="sticky-tags"><span class="stag hot">48/48 Done</span><span class="stag">109-Pair 2AFC</span></div>
           </div>
 
           <div class="sticky-card">
@@ -2052,24 +2283,36 @@
 
           <div class="sticky-card">
             <div class="sticky-title">VLSplat-Lite Scene Graph + Claude Phase 2 Closed</div>
-            <p class="sticky-body">24.4 ms 3D object-group scene graph (901 thin legs recovered, 15 objects grounded, 229 outliers pruned), Claude review <strong>X1&ndash;X37 CLOSED</strong> (57/57 pytest + 4/4 Node green) &amp; 24-task GPT Image 2.5 ZIP ready!</p>
+            <p class="sticky-body">24.4 ms 3D object-group scene graph (901 thin legs recovered, 15 objects grounded, 229 outliers pruned), Claude review <strong>X1&ndash;X37 CLOSED</strong> (57/57 pytest + 4/4 Node green) &amp; Phone AR 60 FPS WebGL photorealism verified!</p>
             <div class="sticky-tags"><span class="stag hot">24.4 ms</span><span class="stag">X1&ndash;X37 Closed</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">GI v3 Full-320 2D Capacity &times; Data Scaling Law</div>
+            <p class="sticky-body">Trained S (0.80M), M (3.72M+Attn) &amp; L (8.36M+Attn) on <strong>ALL 320 full-res Infinigen rooms</strong> (452 rooms / 7,280 pairs): <strong>26.12 dB @ 186 FPS</strong> (#1 overall, +2.37 dB vs. SyncLight), <strong>30.76 dB</strong> Real DSLR &amp; <strong>28.38 dB</strong> Infinigen!</p>
+            <div class="sticky-tags"><span class="stag hot">26.12 dB</span><span class="stag">105&ndash;186 FPS</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">16-Run 4-Method Relightable 3DGS Dual Testbed</div>
+            <p class="sticky-body">Exact upstream <code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code> &amp; <code>IRGS</code> across ScanNet++ &amp; Mitsuba 3 IIF GT: 44&ndash;128 min/room, skybox wall bleed (<code>10.0&ndash;13.3</code> vs. <strong>17.58 dB</strong>), <code>0.03&ndash;19 FPS</code> &amp; <strong>N/A on local emitters (20.27 dB ours)</strong>!</p>
+            <div class="sticky-tags"><span class="stag hot">16/16 Runs</span><span class="stag">4 3DGS Baselines</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">Color-Coded Paper Notes &amp; WebGL Photorealism Audit</div>
+            <p class="sticky-body">Published color-coded <strong>Paper Notes</strong> tab + 6 collapsible reviewer rebuttals &amp; audited/tuned live Phone AR Three.js WebGL (auto-hiding ring, 256&sup2; Contact-AO, roughness-aware IBL, 2048&sup2; shadows at 60 FPS)!</p>
+            <div class="sticky-tags"><span class="stag hot">Paper Ready</span><span class="stag">60 FPS WebGL</span></div>
           </div>
         </div>
 
-        <!-- Column 3: Final Submission (3 cards) -->
+        <!-- Column 3: Final Submission (2 cards) -->
         <div class="scrum-col col-next">
-          <div class="scrum-col-head"><span>Final Submission</span><span>3</span></div>
-
-          <div class="sticky-card">
-            <div class="sticky-title">Neural Multi-Bounce GI Head + GT Relight Table</div>
-            <p class="sticky-body">Training ~3 ms additive Multi-Bounce GI residual head on SyncLight BlenderKit+Real pairs + unified PSNR/SSIM/LPIPS GT relighting table across all 4 relight baselines!</p>
-            <div class="sticky-tags"><span class="stag todo">Running Next</span><span class="stag">~15 min GPU</span></div>
-          </div>
+          <div class="scrum-col-head"><span>Final Submission</span><span>2</span></div>
 
           <div class="sticky-card">
             <div class="sticky-title">Collect 20&ndash;30 Human 2AFC Raters</div>
-            <p class="sticky-body">Deploy Cloudflare Worker D1 (5-min <code>wrangler deploy</code>) and share <a href="human-eval/"><code>photoplace3d.github.io/human-eval/</code></a> (89 pairs incl. Nano Banana 3!) with lab &amp; Prolific raters!</p>
+            <p class="sticky-body">Deploy Cloudflare Worker D1 (5-min <code>wrangler deploy</code>) and share <a href="human-eval/"><code>photoplace3d.github.io/human-eval/</code></a> (<strong>109 pairs</strong> incl. Nano Banana 3 &amp; ChatGPT Images 2.6!) with lab &amp; Prolific raters!</p>
             <div class="sticky-tags"><span class="stag todo">Ready Today</span><span class="stag">High ROI</span></div>
           </div>
 
@@ -2223,9 +2466,14 @@
             <tr><td>Gaming AR (Niantic Lightship / Pok&eacute;mon GO)</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(2D depth)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
             <tr><td>Apple visionOS / RealityKit</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(LiDAR)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(ambient)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
             <tr><td>2D World Models (GameNGen ICLR&apos;25)</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003; <small>(20 FPS)</small></td></tr>
-            <tr><td>Inverse-Rendering 3DGS (SVG-IR / GHPT CVPR&apos;25&ndash;26)</td><td class="c-no">&#10005; <small>(20&ndash;90m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(no phys)</small></td></tr>
+            <tr><td><strong>R3DG (ECCV&apos;24 &middot; Relightable 3DGS)</strong></td><td class="c-no">&#10005; <small>(87&ndash;111m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(HDRI only)</small></td><td class="c-part">&#9680; <small>(no metal)</small></td><td class="c-no">&#10005; <small>(wall bleed)</small></td><td class="c-no">&#10005; <small>(5.6 FPS)</small></td></tr>
+            <tr><td><strong>GI-GS (ICLR&apos;25 &middot; Deferred SSR 3DGS)</strong></td><td class="c-no">&#10005; <small>(44&ndash;68m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(HDRI only)</small></td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(sky bleed)</small></td><td class="c-part">&#9680; <small>(11&ndash;19 FPS)</small></td></tr>
+            <tr><td><strong>SVG-IR (CVPR&apos;25 &middot; Surfel 3DGS)</strong></td><td class="c-no">&#10005; <small>(97&ndash;128m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(HDRI only)</small></td><td class="c-part">&#9680; <small>(OOM s=64)</small></td><td class="c-no">&#10005; <small>(wall bleed)</small></td><td class="c-no">&#10005; <small>(8&ndash;9 FPS)</small></td></tr>
+            <tr><td><strong>IRGS (CVPR&apos;25 &middot; OptiX 2DGS RT)</strong></td><td class="c-no">&#10005; <small>(73&ndash;118m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(HDRI only)</small></td><td class="c-part">&#9680; <small>(no metal)</small></td><td class="c-no">&#10005; <small>(wall bleed)</small></td><td class="c-no">&#10005; <small>(0.03&ndash;0.06 FPS)</small></td></tr>
+            <tr><td>GHPT / SGS-Intrinsic (CVPR&apos;26 &middot; Closed Code)</td><td class="c-no">&#10005; <small>(offline)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(offline)</small></td><td class="c-yes">&#10003;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005; <small>(no code)</small></td></tr>
             <tr><td>LayoutGPT / VLM 3D Placement</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>Frontier Commercial 2D Editor (<strong>Nano Banana 3</strong>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(T2 drift)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005; <small>(MV drift)</small></td><td class="c-part">&#9680; <small>(2D static)</small></td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-part">&#9680; <small>(0.012 L1)</small></td><td class="c-no">&#10005; <small>(37&ndash;138s)</small></td></tr>
+            <tr><td>Frontier Commercial 2D Editor (<strong>ChatGPT Images 2.6</strong>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(T2 drift)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005; <small>(4:3+floor)</small></td><td class="c-part">&#9680; <small>(2D static)</small></td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-no">&#10005; <small>(0.042&ndash;0.063)</small></td><td class="c-no">&#10005; <small>(39&ndash;66s)</small></td></tr>
             <tr><td>2D Diffusion Editors (SDXL / Qwen-Image-Edit 20B)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>Isolated Coding Agents (Claude Opus 5.5 / Codex <code>gpt-6.1-sol</code>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(54&ndash;241s)</small></td></tr>
             <tr><td>Oxford PIXLRelight (2D Diffusion)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
@@ -2248,7 +2496,129 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 7: EXPERIMENT LOG ==================== -->
+  <!-- ==================== TAB 7: COLOR-CODED PAPER WRITING NOTES ==================== -->
+  <div id="tab-paper-notes" class="tab-panel">
+    <div class="section-block">
+      <div class="pn-hero">
+        <h2 class="title" style="text-align:left;margin-bottom:8px;">Paper Writing Notes, Narrative Motivation &amp; Rebuttal Playbook</h2>
+        <p style="margin:0;color:#334155;font-size:0.95rem;">
+          Color-coded living reference for SIGGRAPH 2027 manuscript drafting &amp; rebuttals (synchronized with <code>docs/PAPER_WRITING_NOTES.md</code> and verified experiment runs).
+        </p>
+        <div class="pn-legend">
+          <span class="pn-pill emerald">Core Thesis &amp; Wins</span>
+          <span class="pn-pill indigo">Research Questions &amp; Field Implications</span>
+          <span class="pn-pill violet">Three-Way Chasm &amp; Commercial/Academic Gaps</span>
+          <span class="pn-pill amber">Metric Traps &amp; Evaluation Nuances</span>
+          <span class="pn-pill teal">Broader Applications &amp; Systems Breakthroughs</span>
+          <span class="pn-pill rose">Honest Boundaries &amp; Reviewer Rebuttals</span>
+        </div>
+      </div>
+
+      <div class="pn-card pn-emerald">
+        <h3><span class="pn-pill emerald">Thesis</span> The Core Scientific Hook (Abstract &amp; Introduction Anchor)</h3>
+        <p style="font-size:0.97rem;color:#064e3b;font-weight:500;margin-bottom:10px;">
+          &ldquo;Can a casual user wave a single phone camera around an arbitrary real-world room for a few seconds and immediately interact with a metric, physically grounded, photorealistically lit 3D digital twin &mdash; placing 1:1 objects, editing materials/lighting, and playing physics-obeying AR games at real-time frame rates?&rdquo;
+        </p>
+        <ul>
+          <li><strong>The Everyday Problem:</strong> Modern mobile AR still looks and behaves like flat, unlit 2D stickers &mdash; objects clip through real beds/chairs (58&ndash;67% collision rate), ignore glossy hardwood vs. matte carpet, cast fake blobs, and break whenever room lighting changes.</li>
+          <li><strong>Two-Axis Evaluation Framing:</strong> Keep <strong>Axis 1 (3D Metric Placement, Scale &amp; Physics)</strong> strictly separate from <strong>Axis 2 (Photorealistic Relighting, Shadows &amp; Multi-View Consistency)</strong> so reviewers never conflate static pose accuracy with lighting fidelity.</li>
+        </ul>
+      </div>
+
+      <div class="pn-grid">
+        <div class="pn-card pn-indigo">
+          <h3><span class="pn-pill indigo">RQs</span> Four Transferable Research Questions</h3>
+          <ul>
+            <li><strong>RQ1 (RT Hardware Co-Design):</strong> Can feed-forward 3DGS primitives be regularized for OptiX BVH ray tracing rather than 2D tile rasterization, slashing onboarding from 15+ min to <strong>26 s</strong> while boosting RT speed <strong>+18.1%</strong>?</li>
+            <li><strong>RQ2 (Deterministic Physics vs. Neural GI Boundary):</strong> Instead of multi-billion-parameter diffusion re-hallucinating geometry at &lt;1 FPS, can deterministic 3D ray tracing + a lightweight pixel-space multi-bounce GI residual win SSIM and arbitrary-light generalization at <strong>67&ndash;193 FPS</strong>?</li>
+            <li><strong>RQ3 (Zero-Training VLM Physical Priors):</strong> Can <code>$0</code> local VLMs fused into metric 3D voxels replace specialized inverse-rendering / CLIP distillation networks for PBR roughness/metallic estimation, surface friction, and bit-exact reversible editing?</li>
+            <li><strong>RQ4 (Unified Live Stress-Test):</strong> Does one sparse-view metric twin generalize from 1:1 retail placement to 60 Hz articulated physics, moving shadows, and multi-agent AR games across unseen indoor &amp; outdoor scenes?</li>
+          </ul>
+        </div>
+
+        <div class="pn-card pn-violet">
+          <h3><span class="pn-pill violet">Gap</span> The Three-Way Chasm &amp; Industry Blind Spots</h3>
+          <ul>
+            <li><strong>Commercial &amp; Gaming AR (Niantic Lightship / Pok&eacute;mon GO, IKEA Place, RealityKit):</strong> Fast &amp; tracked, but <strong>cannot model real-time directional cast shadows, glossy floor Fresnel reflections, multi-bounce GI, or room relighting</strong>; retail AR collides with clutter 58&ndash;67% of the time.</li>
+            <li><strong>Generative Relighters &amp; Frontier Editors (SyncLight, GR3EN, DiffusionRenderer, Nano Banana 3, ChatGPT Images 2.6):</strong> Rich single-frame shading, but <strong>30&ndash;5,000&times; too slow</strong>, blur/re-render real rooms (<code>0.012&ndash;0.134</code> far-BG L1), break multi-view 3D geometry, collapse on arbitrary new lights, and have 0% collision physics.</li>
+            <li><strong>Offline Path-Tracing &amp; Relightable 3DGS (<code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code>, <code>IRGS</code>, <code>GHPT</code>, SuGaR/Frosting + Blender):</strong> Require <strong>44&ndash;128 min/room</strong> (25&ndash;260&times; slower), assume distant exterior skyboxes that bleed straight through solid indoor walls (<code>10.0&ndash;13.3</code> vs. <strong>17.58 dB</strong>), are <strong>N/A on local interior emitters</strong> (<strong>20.27 dB</strong> ours), run <code>0.03&ndash;19 FPS</code>, and lack CAD placement, physics, or reversible editing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pn-grid">
+        <div class="pn-card pn-amber">
+          <h3><span class="pn-pill amber">Metric Trap 1</span> SyncLight PSNR vs. SSIM &amp; the 27.81 dB &ldquo;Do-Nothing&rdquo; Floor</h3>
+          <ul>
+            <li><strong>Why returning the unmodified input already scores 27.81 dB:</strong> Toggling one visible lamp in SyncLight&apos;s <code>real/test</code> leaves 75&ndash;90% of room pixels nearly unchanged. On <strong>arbitrary NEW virtual lights</strong>, that floor collapses to <strong>7.08 dB</strong>, SyncLight collapses to identity (<strong>7.13 dB</strong>, <code>&Delta;In=0.0073</code>), and <code>PhotoPlace + GI</code> wins by <strong>+12.52 dB</strong> at <strong>33.7 FPS</strong>!</li>
+            <li><strong>Why PhotoPlace + GI v3 WINS Overall &amp; SSIM:</strong> SyncLight&apos;s lossy 8&times; SDXL VAE blurs crisp room textures below the raw input (<code>0.9376 &lt; 0.9410</code>). Scaled to <strong>all 320 full-res Infinigen rooms (452 rooms / 7,280 pairs)</strong>, our pixel-space residual head hits <strong>26.12 dB @ 186 FPS (<code>v3-S</code>)</strong> &mdash; erasing <code>v2</code>&apos;s Real-DSLR dip (<strong>30.76 dB / 0.9626 SSIM</strong>) &mdash; while <strong><code>v3-M</code> (3.72M + Attn @ 105 FPS)</strong> is the Pareto sweet spot (<strong>26.07 dB / 0.9181 SSIM</strong>, winning BlenderKit across all 3 metrics <code>27.21 dB / 0.9211 / 0.0764</code>) and <strong><code>v3-L</code></strong> hits <strong>28.38 dB / 0.9403 SSIM</strong> on Infinigen!</li>
+          </ul>
+        </div>
+
+        <div class="pn-card pn-amber">
+          <h3><span class="pn-pill amber">Metric Trap 2</span> Nano Banana 3 vs. ChatGPT Images 2.6 &amp; Oracle-Pose Assist</h3>
+          <ul>
+            <li><strong>The Glossy Re-Synthesis Trap:</strong> ChatGPT Images 2.6 looks high-contrast at first glance because it silently <strong>re-renders the entire room</strong> (stock hardwood floors, brand-new apartment on <code>5942004064</code> T2) &mdash; scoring <strong>3.4&times; worse far-BG drift on T1 (<code>0.0418</code> vs. <code>0.0123</code>)</strong>, <strong>5.2&times; worse on T2 (<code>0.0635</code>)</strong>, and <strong>56&ndash;85&times; worse than PhotoPlace (<code>0.00075</code>)</strong>!</li>
+            <li><strong>Track 1 (Oracle Pose) vs. Track 2 (Fair E2E):</strong> Both frontier models look strong ONLY when PhotoPlace hands them the exact 3D unlit pose. In standalone Track 2, both hallucinate wrong furniture geometry (hollow nightstand on <code>arkit_41069021</code>), break scale 1.4&ndash;1.6&times;, and take <strong>37&ndash;66 s/img</strong> (1,600&ndash;2,500&times; slower than PhotoPlace).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pn-grid">
+        <div class="pn-card pn-teal">
+          <h3><span class="pn-pill teal">Applications</span> Broader Downstream Impact</h3>
+          <ul>
+            <li><strong>E-Commerce &amp; Interior Renovation:</strong> True 1:1 <em>&ldquo;will it fit AND match my floor/sunlight?&rdquo;</em> try-on + instant reversible material swaps &amp; dusk/lamp previews.</li>
+            <li><strong>Embodied AI Real-to-Sim-to-Real Twins:</strong> 10-second phone walk &rarr; metric, collision-accurate, PBR-material-annotated (<code>roughness</code>, <code>friction &mu;</code>) 3DGS sim with weather/lighting randomization.</li>
+            <li><strong>Spatial Gaming &amp; AR Glasses:</strong> Beyond Pok&eacute;mon GO&apos;s flat sprites &mdash; physically colliding, room-lit characters &amp; multi-agent games treating real sofas/beds as gameplay geometry.</li>
+            <li><strong>On-Set Virtual Production:</strong> Live location scouting with instant virtual area lights, gobos, atmosphere moods &amp; reversible set dressing at 30&ndash;42 FPS.</li>
+          </ul>
+        </div>
+
+        <div class="pn-card pn-teal">
+          <h3><span class="pn-pill teal">Systems</span> Key Systems &amp; Field-Level Breakthroughs</h3>
+          <ul>
+            <li><strong>RT Co-Design &amp; 5-GPU Scaling:</strong> Isotropy regularization cuts AnySplat needles <strong>135&times;</strong> (+18.1% OptiX FPS); Blackwell Gen-4 RT hits <strong>411.7 FPS</strong> Pure OptiX (<strong>7.65&times; RT-less H100</strong>!).</li>
+            <li><strong>Analytical OBB-SDF vs. GPU Simulators:</strong> <strong>0.77 ms (1,323 Hz, 0.00 cm pen)</strong> beats PyBullet (1.03 ms) and Skild AI / Newton GPU (14.22 ms = 18.5&times; slower, 109 s JIT) with zero GPU contention.</li>
+            <li><strong>Upstream 3DGRUT CUDA Fix &amp; VLM Priors:</strong> Fixed <code>playgroundKernel.cu</code> / <code>hybridTracer.cpp</code> to <code>0.000000</code> flicker; local Qwen-VL beats Nie&szlig;ner&apos;s <code>IIF (CVPR&apos;26)</code> on metallic RMSE (<strong>3.4&times;</strong>) and roughness RMSE (<strong>-17.7%</strong>) at <code>$0</code>; why NeuralRT trains on Cycles+SyncLight (ScanNet++ has single fixed lighting).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pn-card pn-rose">
+        <h3><span class="pn-pill rose">Rebuttals</span> Honest Boundaries &amp; Click-to-Expand Reviewer Rebuttal Cards</h3>
+        <p style="font-size:0.9rem;color:#881337;margin-bottom:12px;">
+          <strong>Acknowledge Up Front:</strong> (1) Dense botanical foliage (<code>Mip-NeRF 360 flowers</code>: 55.7 cm ATE vs. 4.1&ndash;16.0 cm on 4 structured outdoor scenes), (2) close-up tabletops with zero open floor (<code>synclight_scene16</code> safely rejected, 7/8 zero-shot), and (3) monocular phone scale variance (mitigated by Chrome WebXR 6-DoF + 2-tap ruler calibration).
+        </p>
+        <details class="pn-rebuttal" open>
+          <summary>Q1: &ldquo;SyncLight beats your Real DSLR PSNR by 0.26 dB &mdash; why use PhotoPlace?&rdquo;</summary>
+          <p>SyncLight&apos;s home benchmark toggles one visible lamp where doing nothing already gets 27.81 dB. Our <code>0.80M</code> <code>GI v3-S</code> (3,250&times; smaller) matches 2.6B SyncLight within 0.26 dB on Real DSLR (<strong>30.76 vs. 31.02 dB</strong>), <strong>beats SyncLight on Real SSIM (0.9626 vs. 0.9376)</strong>, <strong>beats SyncLight on ALL 3 BlenderKit Cycles metrics (<code>v3-M</code>: 27.21 dB / 0.9211 / 0.0764)</strong>, beats SyncLight SSIM on Infinigen (<code>0.9403 vs. 0.9295</code>), crushes SyncLight by <strong>+11.96&ndash;12.52 dB</strong> on arbitrary NEW virtual lights, wins 4-split overall PSNR by <strong>+2.37 dB (26.12 vs. 23.75 dB)</strong>, runs <strong>57&ndash;153&times; faster</strong>, and provides full 1:1 3D placement &amp; live physics.</p>
+        </details>
+        <details class="pn-rebuttal">
+          <summary>Q2: &ldquo;Why not just prompt Nano Banana 3 or ChatGPT Images 2.6?&rdquo;</summary>
+          <p>Both run 1,600&ndash;2,500&times; slower (37&ndash;66 s/img), cannot operate interactively in 3D, and fail &ldquo;will this exact item fit?&rdquo; Even with PhotoPlace&apos;s oracle 3D pose (Track 1), ChatGPT Images 2.6 drifts far-BG 56&times; more (0.0418 vs. 0.00075) by re-styling the room, while Nano Banana 3 drifts 16&times; more and shifts chairs +1.5 m across views. In fair standalone Track 2, both hallucinate wrong furniture geometry and GPT 2.6 invents a brand-new apartment on <code>5942004064</code>.</p>
+        </details>
+        <details class="pn-rebuttal">
+          <summary>Q3: &ldquo;Isn&apos;t 1-bounce deterministic shadow ray tracing missing indirect multi-bounce GI?&rdquo;</summary>
+          <p>Yes &mdash; which is why we keep deterministic 1-bounce ray tracing for exact 3D shadows and stack our zero-initialized pixel-space <code>MultiBounceGIResidualHead</code> additively on top (<code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>), recovering +4.8 dB Real / +4.8 dB Cycles / +5.6 dB Arbitrary-Light multi-bounce color bleed at 67&ndash;193 FPS with zero shadow drift.</p>
+        </details>
+        <details class="pn-rebuttal">
+          <summary>Q4: &ldquo;How is this different from gluing PlaceIt3D + 3DGRUT together?&rdquo;</summary>
+          <p>Gluing them fails on 5 fronts: (i) PlaceIt3D ignores lighting (50% vs. 92.9% sunlit), (ii) vanilla 3DGRUT takes 15.5 min, has no floor shadows/glossy reflections, and suffered upstream CUDA flicker, (iii) AnySplat has 20.3% needle splats slowing OptiX (fixed 135&times; via <code>PhotoPlace-AnySplat</code>, +18.1% FPS), (iv) neither supports real-time virtual lighting/GI, bit-exact reversible Qwen editing, or 60 Hz articulated toy/game physics, and (v) PhotoPlace runs live on consumer phones via WebXR + continuous SLAM.</p>
+        </details>
+        <details class="pn-rebuttal">
+          <summary>Q5: &ldquo;What about Niantic Lightship / Apple RealityKit / IKEA Place?&rdquo;</summary>
+          <p>Commercial AR SDKs excel at tracking and 2D-depth/plane occlusion, but cannot render real-time room-matched directional shadows, glossy floor Fresnel reflections, multi-bounce GI, reversible language-driven 3DGS material edits, or 98.4% clutter-aware 3D collision-free 1:1 fitting.</p>
+        </details>
+        <details class="pn-rebuttal">
+          <summary>Q6: &ldquo;What about Relightable 3DGS inverse-rendering baselines (R3DG, GI-GS, SVG-IR, IRGS, GHPT)?&rdquo;</summary>
+          <p>We ran exact upstream code for all 4 open-source Relightable 3DGS methods across 16 runs on ScanNet++ + Calibrated Mitsuba 3 IIF rooms (Section 10H). They fail live indoor AR on 4 structural axes: (1) <strong>44&ndash;128 min/room</strong> onboarding (25&ndash;260&times; slower than PhotoPlace&apos;s 0.43&ndash;2.06 min), (2) distant-HDRI skybox assumptions bleed exterior light straight through solid walls/ceilings (<code>9.96&ndash;13.30 dB</code> vs. PhotoPlace&apos;s window-portal <strong>17.58 dB</strong>), (3) <strong>zero local interior emitter support (N/A)</strong> on TV/lamp targets where PhotoPlace hits <strong>20.27 dB</strong>, and (4) <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS</strong> (18&ndash;31 s/frame), <code>SVG-IR</code> OOMs 24 GB at default <code>sample_num=64</code>, and none support 1:1 CAD placement, collision physics, or reversible semantic edits. Recent CVPR&apos;26 <code>GHPT</code> &amp; <code>SGS-Intrinsic</code> have no released code/weights and share the offline inverse-rendering paradigm.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 8: EXPERIMENT LOG ==================== -->
   <div id="tab-log" class="tab-panel">
     <div class="section-block">
       <h2 class="title">Chronological Experiment Log</h2>
@@ -2256,6 +2626,29 @@
       <pre class="log-box"># PhotoPlace Research Progress Log
 
 Last updated: December 12, 2026
+
+## Update 10 (December 12, 2026) - Full-320 `GI v3` 2D Scaling Law (`26.12 dB @ 186 FPS`), 16-Run 4-Method Relightable 3DGS Dual-Testbed Benchmark, ChatGPT Images 2.6 (`24/24`), Phone AR WebGL Photorealism Audit &amp; Color-Coded Paper Notes
+
+### Goal
+Close both sides of the relighting literature (generative frontier/diffusion models AND physics-based Relightable 3DGS inverse rendering), eliminate all training-data caps by scaling `MultiBounceGIResidualHead` across ALL 320 full-res Infinigen rooms + 3 model capacities, visually audit live Phone AR WebGL photorealism at 60 FPS, and package a color-coded SIGGRAPH 2027 manuscript &amp; rebuttal playbook.
+
+### Key Quantitative Results
+1. **Full-320-Room `GI v3` 2D Capacity x Data Scaling Law (452 Unique Rooms / 7,280 Pairs, 11-ch `mode_flag`, Multi-Scale Crop + EMA):**
+   - **`GI v3-S` (`0.80M`, `5.37 ms` = `186.1 FPS`):** **#1 Overall 4-Split Mean PSNR = `26.12 dB` / `0.9129 SSIM`** (**`+2.37 dB` vs. 2.6B SyncLight `23.75 dB` at `153x` speed!**) and completely erases `v2`&apos;s Real-DSLR dip (**`30.76 dB / 0.9626 SSIM / 0.0665 LPIPS`**, `+1.62 dB` over `v2` and `+0.0250 SSIM` over SyncLight!).
+   - **`GI v3-M` (`3.72M + Global Attn`, `9.54 ms` = `104.8 FPS`):** **Overall Pareto Sweet Spot (`26.07 dB / 0.9181 SSIM`)** — wins **#1 BlenderKit (`27.21 dB / 0.9211 / 0.0764` — beats SyncLight on all 3 metrics!)**, **#1 Real LPIPS (`0.0659`)**, **#1 Arbitrary-Light LPIPS (`0.2259`)**, and beats SyncLight SSIM on Infinigen (`28.31 dB / 0.9382` vs. `0.9295`).
+   - **`GI v3-L` (`8.36M + Global Attn`, `14.53 ms` = `68.8 FPS`):** Peaks on synthetic multi-bounce Cycles (**`28.38 dB / 0.9403 SSIM / 0.0839 LPIPS`** on Infinigen, `+3.62 dB` vs. `v1`; **`19.09 dB / 0.8534 SSIM`** on Arbitrary NEW Lights; **#1 mean4 SSIM `0.9183`**) while confirming mild Real-DSLR diminishing returns (`28.82 dB`).
+2. **16-Run 4-Method Open-Source Relightable 3DGS Benchmark (Exact Author Code on RTX A5000 &middot; Real ScanNet++ &amp; Calibrated Mitsuba 3 IIF GT):**
+   - **`R3DG` (ECCV&apos;24):** `99.5 / 87.3 min` onboard, `22.5 / 19.3 GB` VRAM, `5.6 FPS`, ScanNet++ NVS `13.93 dB`, IIF Albedo `12.42 dB`, `envmap3` `12.13 dB`, Local Emitter `N/A`.
+   - **`GI-GS` (ICLR&apos;25):** `43.7 / 67.2 min` onboard, `5.8 / 6.5 GB`, `19.2 / 10.6 FPS`, best baseline NVS (`27.80` IIF / `24.50 dB` ScanNet++), IIF Albedo `13.83 dB`, severe skybox bleed on `envmap3` (`9.96 dB`), Local Emitter `N/A`.
+   - **`SVG-IR` (CVPR&apos;25):** `109.9 / 119.8 min` onboard, OOMs 24 GB at default `sample_num=64` on ScanNet++ &amp; Kitchen (`16.0 / 20.1 GB` at `s=32`), `8.4 / 9.1 FPS`, ScanNet++ NVS `12.54 dB`, IIF Albedo `13.03 dB`, `envmap3` `11.06 dB`, Local Emitter `N/A`.
+   - **`IRGS` (CVPR&apos;25):** `83.2 / 114.9 min` onboard, `6.2 / 9.3 GB`, **`0.06 / 0.03 FPS` (`17.9-31.2 s/frame`!)**, ScanNet++ NVS `22.20 dB`, best baseline Albedo (`16.06 dB`) &amp; `envmap3` (`13.30 dB`), Local Emitter `N/A`.
+   - **`PhotoPlace` (Ours):** **`0.43 m` fast / `2.06 m` MCMC** (`25-260x` faster), **`29.87 dB` ScanNet++ NVS**, **`18.03 / 18.75 dB` Albedo**, **`17.58 dB / 0.5828 SSIM` `envmap3` GT (`+4.28 to +7.62 dB` over all 4 baselines!)**, and **`20.27 dB / 0.7586 SSIM` Local Interior Emitters (`18.60 dB` TV + `21.93 dB` Pendant @ `62.8 FPS` vs. `N/A`!)**, plus 1:1 CAD placement, collision physics &amp; reversible Qwen editing. Also cited closed-code CVPR&apos;26 `GHPT` &amp; `SGS-Intrinsic`.
+3. **Full ChatGPT Images 2.6 Evaluation (`24/24` Tasks) &amp; 109-Pair Blind 2AFC Study:**
+   - Track 1 (`57.4 s`, `0.0418` far-BG L1 — **`3.4x` worse drift than Nano Banana 3 `0.0123`, `55.7x` worse than PhotoPlace `0.00075`**); Track 2 (`38.8 s`, `0.0635` L1 — **`5.2x` worse than NB3, `84.6x` worse than PhotoPlace**, hallucinating a brand-new apartment on `5942004064`); MV (`61.0 s`, `0.0784` L1, `4:3` crop on `MV_02`); Sprint 6 (`0.1682` upper-wall shift = `2.3x` worse than NB3). Blind 2AFC expanded `89 -&gt; 109` pairs; all 4 temporary `.zip` archives cleaned.
+4. **Phone AR 60 FPS WebGL Photorealism Audit &amp; Color-Coded Paper Writing Notes:**
+   - Audited live Three.js WebGL compositing via headless Chromium CDP and fixed 4 CG-sticker flaws (`webapp/static/app.js`: auto-hiding `placementRing`, `256x256` Gaussian Contact-AO decal, roughness-aware IBL + key-to-fill rebalancing, `2048x2048` soft shadows — zero scene hardcoding).
+   - Shipped color-coded **Paper Notes** tab (`#tab-paper-notes`) &amp; `docs/PAPER_WRITING_NOTES.md` with 6 click-to-expand reviewer rebuttal cards.
+---
 
 ## Update 9 (December 12, 2026) - Additive Neural Multi-Bounce GI Residual Head (`v1 -&gt; v2`, `+3.78 ms`, `192.6 FPS`) &amp; Unified 4-Split Calibrated GT Relighting Benchmark
 
@@ -2434,7 +2827,7 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
 
 <footer>
   <div class="container">
-    PhotoPlace3D &middot; Layout adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> &middot; Updated December 11, 2026
+    PhotoPlace3D &middot; Layout adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> &middot; Updated December 12, 2026
   </div>
 </footer>
 

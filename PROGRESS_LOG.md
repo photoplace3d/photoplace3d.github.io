@@ -2,6 +2,29 @@
 
 Last updated: December 12, 2026
 
+## Update 10 (December 12, 2026) - Full-320 `GI v3` 2D Scaling Law (`26.12 dB @ 186 FPS`), 16-Run 4-Method Relightable 3DGS Dual-Testbed Benchmark, ChatGPT Images 2.6 (`24/24`), Phone AR WebGL Photorealism Audit & Color-Coded Paper Notes
+
+### Goal
+Close both sides of the relighting literature (generative frontier/diffusion models AND physics-based Relightable 3DGS inverse rendering), eliminate all training-data caps by scaling `MultiBounceGIResidualHead` across ALL 320 full-res Infinigen rooms + 3 model capacities, visually audit live Phone AR WebGL photorealism at 60 FPS, and package a color-coded SIGGRAPH 2027 manuscript & rebuttal playbook.
+
+### Key Quantitative Results
+1. **Full-320-Room `GI v3` 2D Capacity x Data Scaling Law (452 Unique Rooms / 7,280 Pairs, 11-ch `mode_flag`, Multi-Scale Crop + EMA):**
+   - **`GI v3-S` (`0.80M`, `5.37 ms` = `186.1 FPS`):** **#1 Overall 4-Split Mean PSNR = `26.12 dB` / `0.9129 SSIM`** (**`+2.37 dB` vs. 2.6B SyncLight `23.75 dB` at `153x` speed!**) and completely erases `v2`'s Real-DSLR dip (**`30.76 dB / 0.9626 SSIM / 0.0665 LPIPS`**, `+1.62 dB` over `v2` and `+0.0250 SSIM` over SyncLight!).
+   - **`GI v3-M` (`3.72M + Global Attn`, `9.54 ms` = `104.8 FPS`):** **Overall Pareto Sweet Spot (`26.07 dB / 0.9181 SSIM`)** — wins **#1 BlenderKit (`27.21 dB / 0.9211 / 0.0764` — beats SyncLight on all 3 metrics!)**, **#1 Real LPIPS (`0.0659`)**, **#1 Arbitrary-Light LPIPS (`0.2259`)**, and beats SyncLight SSIM on Infinigen (`28.31 dB / 0.9382` vs. `0.9295`).
+   - **`GI v3-L` (`8.36M + Global Attn`, `14.53 ms` = `68.8 FPS`):** Peaks on synthetic multi-bounce Cycles (**`28.38 dB / 0.9403 SSIM / 0.0839 LPIPS`** on Infinigen, `+3.62 dB` vs. `v1`; **`19.09 dB / 0.8534 SSIM`** on Arbitrary NEW Lights; **#1 mean4 SSIM `0.9183`**) while confirming mild Real-DSLR diminishing returns (`28.82 dB`).
+2. **16-Run 4-Method Open-Source Relightable 3DGS Benchmark (Exact Author Code on RTX A5000 · Real ScanNet++ & Calibrated Mitsuba 3 IIF GT):**
+   - **`R3DG` (ECCV'24):** `99.5 / 87.3 min` onboard, `22.5 / 19.3 GB` VRAM, `5.6 FPS`, ScanNet++ NVS `13.93 dB`, IIF Albedo `12.42 dB`, `envmap3` `12.13 dB`, Local Emitter `N/A`.
+   - **`GI-GS` (ICLR'25):** `43.7 / 67.2 min` onboard, `5.8 / 6.5 GB`, `19.2 / 10.6 FPS`, best baseline NVS (`27.80` IIF / `24.50 dB` ScanNet++), IIF Albedo `13.83 dB`, severe skybox bleed on `envmap3` (`9.96 dB`), Local Emitter `N/A`.
+   - **`SVG-IR` (CVPR'25):** `109.9 / 119.8 min` onboard, OOMs 24 GB at default `sample_num=64` on ScanNet++ & Kitchen (`16.0 / 20.1 GB` at `s=32`), `8.4 / 9.1 FPS`, ScanNet++ NVS `12.54 dB`, IIF Albedo `13.03 dB`, `envmap3` `11.06 dB`, Local Emitter `N/A`.
+   - **`IRGS` (CVPR'25):** `83.2 / 114.9 min` onboard, `6.2 / 9.3 GB`, **`0.06 / 0.03 FPS` (`17.9-31.2 s/frame`!)**, ScanNet++ NVS `22.20 dB`, best baseline Albedo (`16.06 dB`) & `envmap3` (`13.30 dB`), Local Emitter `N/A`.
+   - **`PhotoPlace` (Ours):** **`0.43 m` fast / `2.06 m` MCMC** (`25-260x` faster), **`29.87 dB` ScanNet++ NVS**, **`18.03 / 18.75 dB` Albedo**, **`17.58 dB / 0.5828 SSIM` `envmap3` GT (`+4.28 to +7.62 dB` over all 4 baselines!)**, and **`20.27 dB / 0.7586 SSIM` Local Interior Emitters (`18.60 dB` TV + `21.93 dB` Pendant @ `62.8 FPS` vs. `N/A`!)**, plus 1:1 CAD placement, collision physics & reversible Qwen editing. Also cited closed-code CVPR'26 `GHPT` & `SGS-Intrinsic`.
+3. **Full ChatGPT Images 2.6 Evaluation (`24/24` Tasks) & 109-Pair Blind 2AFC Study:**
+   - Track 1 (`57.4 s`, `0.0418` far-BG L1 — **`3.4x` worse drift than Nano Banana 3 `0.0123`, `55.7x` worse than PhotoPlace `0.00075`**); Track 2 (`38.8 s`, `0.0635` L1 — **`5.2x` worse than NB3, `84.6x` worse than PhotoPlace**, hallucinating a brand-new apartment on `5942004064`); MV (`61.0 s`, `0.0784` L1, `4:3` crop on `MV_02`); Sprint 6 (`0.1682` upper-wall shift = `2.3x` worse than NB3). Blind 2AFC expanded `89 -> 109` pairs; all 4 temporary `.zip` archives cleaned.
+4. **Phone AR 60 FPS WebGL Photorealism Audit & Color-Coded Paper Writing Notes:**
+   - Audited live Three.js WebGL compositing via headless Chromium CDP and fixed 4 CG-sticker flaws (`webapp/static/app.js`: auto-hiding `placementRing`, `256x256` Gaussian Contact-AO decal, roughness-aware IBL + key-to-fill rebalancing, `2048x2048` soft shadows — zero scene hardcoding).
+   - Shipped color-coded **Paper Notes** tab (`#tab-paper-notes`) & `docs/PAPER_WRITING_NOTES.md` with 6 click-to-expand reviewer rebuttal cards.
+---
+
 ## Update 9 (December 12, 2026) - Additive Neural Multi-Bounce GI Residual Head (`v1 -> v2`, `+3.78 ms`, `192.6 FPS`) & Unified 4-Split Calibrated GT Relighting Benchmark
 
 ### Goal
