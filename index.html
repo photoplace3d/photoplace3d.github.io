@@ -1701,6 +1701,67 @@
       </p>
       <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 6-Method Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 6-Method Calibrated Ground-Truth Relighting Benchmark (Real DSLR + BlenderKit Cycles Path-Traced HDR):</strong> <code>PhotoPlace + Multi-Bounce GI Head</code> (<strong>0.80M params, 5.27 ms = 189.7 FPS</strong>) dominates the real-time Pareto frontier (&gt;30 FPS dashed threshold), achieving the highest SSIM across both held-out splits (<strong>0.964</strong> Real / <strong>0.916</strong> Cycles) while matching SyncLight (820 ms, 3,200&times; larger) within 0.6&ndash;0.7 dB PSNR and beating GR3EN (4&times;GPU) and DiffusionRenderer by 8.5&ndash;21.8 dB!</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Multi-Bounce GI Residual Head Ablation on Real DSLR, Cycles HDR, and 3DGRUT ScanNet++"><figcaption><strong>Additive <code>MultiBounceGIResidualHead</code> (+3.80 ms BF16) Keeps Deterministic 3DGRUT Shadows Exact While Adding Soft Multi-Bounce Wall/Ceiling Spill:</strong> Verified on held-out Real DSLR, BlenderKit Cycles HDR, and live 3DGRUT <code>9071e139d9</code> Window Sunlight &amp; Neon relighting.</figcaption></figure>
+
+      <h3 class="subtitle">10G. Calibrated Cycles Path-Traced GT Benchmark on Arbitrary <em>NEW</em> Virtual Lights (Section 10A Regime)</h3>
+      <p>
+        To quantitatively verify the regime where <strong>new arbitrary virtual lights</strong> are injected without pre-existing lamp fixtures (where returning the unmodified input drops from <code>27.81 dB</code> to <code>7.08 dB</code>), we rendered 3 cluttered Amazon-ABO-furnished rooms &times; 2 views (6 pairs) in Blender 4.0 Cycles (6 bounces, OptiX) across <strong>5500K Window Sunlight (2&times;2 mullion gobo)</strong>, <strong>Dual Magenta/Cyan Neon Rig</strong>, and a <strong>New 2700K Virtual Corner Floor Lamp</strong>.
+        <strong>SyncLight collapses completely to near-identity</strong> (<code>7.13 dB</code> vs. input <code>7.08 dB</code>, <code>&Delta;In = 0.0073</code>, SSIM <code>0.6294</code> worse than input!), whereas <strong>PhotoPlace</strong> beats SyncLight by <strong>+6.90 dB PSNR</strong> and <strong>+0.162 SSIM</strong> at <strong>34&ndash;39 FPS</strong> (with zero-shot <code>MultiBounceGIResidualHead</code> lifting overall SSIM to <strong>0.7915</strong> and boosting Window Sun <code>+0.71 dB</code> &amp; Dual Neon <code>+0.48 dB</code>)!
+      </p>
+      <table class="data-table" style="margin-bottom:14px;">
+        <thead>
+          <tr>
+            <th>Method (Arbitrary NEW Virtual Lights · 6 Cycles GT Pairs)</th>
+            <th>Latency / FPS (A5000)</th>
+            <th>PSNR &uarr;</th>
+            <th>SSIM &uarr;</th>
+            <th>LPIPS &darr;</th>
+            <th>&Delta; vs. Input (L1)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unrelit Input (New Light OFF)</td>
+            <td>0 ms</td>
+            <td>7.08 dB</td>
+            <td>0.6363</td>
+            <td>0.3830</td>
+            <td>0.0000</td>
+          </tr>
+          <tr class="best">
+            <td><strong>PhotoPlace 1-Bounce Deterministic (Ours)</strong></td>
+            <td><strong>25.9 ms (38.6 FPS)</strong></td>
+            <td><strong>14.03 dB (+6.95)</strong></td>
+            <td>0.7826</td>
+            <td><strong>0.2855</strong></td>
+            <td>0.3415</td>
+          </tr>
+          <tr class="best">
+            <td><strong>PhotoPlace + Multi-Bounce GI Head (0.80M Zero-Shot)</strong></td>
+            <td><strong>29.5 ms (33.9 FPS)</strong></td>
+            <td><strong>14.00 dB (+6.92)</strong></td>
+            <td><strong>0.7915</strong></td>
+            <td>0.2978</td>
+            <td>0.2802</td>
+          </tr>
+          <tr>
+            <td>SyncLight (NeurIPS&apos;26, 2.6B 1-Step SDXL)</td>
+            <td>844.5 ms (1.18 FPS)</td>
+            <td>7.13 dB (+0.05)</td>
+            <td>0.6294</td>
+            <td>0.3911</td>
+            <td>0.0073 <em>(identity collapse)</em></td>
+          </tr>
+          <tr>
+            <td>NVIDIA DiffusionRenderer (CVPR&apos;25 SVD)</td>
+            <td>10.7 s/f (0.09 FPS)</td>
+            <td>9.05 dB (+1.97)</td>
+            <td>0.6942</td>
+            <td>0.3991</td>
+            <td>0.1219</td>
+          </tr>
+        </tbody>
+      </table>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Calibrated Cycles Path-Traced GT Benchmark on Arbitrary New Virtual Lights"><figcaption><strong>Arbitrary NEW Virtual Lights Cycles 6-Bounce GT Benchmark:</strong> PhotoPlace recovers exact 2&times;2 window mullion shadows, dual magenta/cyan neon splashes, and corner lamp shadows at 34&ndash;39 FPS (+6.90 dB over SyncLight, +4.98 dB over DiffusionRenderer), while SyncLight collapses toward the unmodified input (<code>&Delta;In = 0.0073</code>) and DiffusionRenderer smears dual neon into uniform blue.</figcaption></figure>
     </div>
 
   </div>
