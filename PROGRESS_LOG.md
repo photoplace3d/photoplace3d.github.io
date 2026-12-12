@@ -1,6 +1,29 @@
 # PhotoPlace Research Progress Log
 
-Last updated: December 11, 2026
+Last updated: December 11, 2026 (Late Evening)
+
+## Update 8 (December 11, 2026) - 5-Way Generative Relighting Baselines (`SyncLight`, `DiffusionRenderer`, `GR3EN`), `NeuralRT v3 (+SyncLight)`, 8-Room Cross-Benchmark, Weather/Night 3DGRUT, `VLSplat-Lite` & Claude Phase 2 Closed
+
+### Goal
+Benchmark PhotoPlace's lighting axis head-to-head against SOTA generative relighting models (`SyncLight` NeurIPS'26, `DiffusionRenderer` CVPR'25, `GR3EN` SIGGRAPH'26; documenting `LightLab` closed weights), test SyncLight multi-light calibration on `PhotoPlace-NeuralRT`, evaluate zero-shot PhotoPlace on GR3EN & SyncLight real indoor rooms, ship deterministic Indoor Window Sunlight + Outdoor Rain/Night modes across 3DGRUT and Phone AR PWA, extract a lightweight `<30 ms` VLSplat-inspired 3D scene-graph heuristic, prepare the 24-task GPT Image 2.5 browser bundle, and close Claude Phase 2 code review (`X1-X37`).
+
+### Key Quantitative Results
+1. **5-Way Generative Relighting Benchmark (RTX A5000):**
+   - **PhotoPlace 3DGRUT (Ours):** `+6.5-10.5 ms` deterministic relighting (`9-41.8 FPS`), 100% 3D-exact across 360-deg orbits, zero diffusion flicker, arbitrary virtual lights + weather + live 1:1 placement/physics.
+   - **SyncLight (NeurIPS'26, 1-step SDXL LBM, 7.2 GB VRAM):** `810-822 ms/f` (`1.22 FPS`, `25.6 s/24f`). Strong on official calibrated lamp toggles (`real/test`: **31.08 dB / SSIM 0.9383**; `blenderkit/test`: **27.05 dB / SSIM 0.9166**), yet produces minimal relighting on arbitrary unseen windows/neon/outdoor scenes without pre-existing lamp fixtures.
+   - **NVIDIA DiffusionRenderer (CVPR'25 SVD, 22 GB VRAM):** `118.3 s` inverse (5 G-buffers) + `54.6-59.2 s` forward = **`173-177 s / 16f` (`0.09 FPS` E2E)**; introduces painterly floor/grass texture smear.
+   - **GR3EN (SIGGRAPH'26, Wan2.2-TI2V-5B via 4x A5000 FSDP):** **`341-343 s / 17f` (`0.05 FPS` on 4 GPUs!)** across all 4 clips (`indoor_9071_window_sun`, `indoor_9071_neon`, `outdoor_garden_night`, and official `eyeful_office1a`). Produces rich multi-bounce relighting on smooth handheld pans (`eyeful_office1a` & `outdoor_garden_night`), but collapses spatially on rapid 357-deg wide-baseline 3D orbits (`9071e139d9`).
+2. **`PhotoPlace-NeuralRT v3 (+SyncLight)` Sim-to-Real Calibration (18 epochs, 22.9 min):**
+   - Beats `v2` on every `Cycles v1 Clean` metric (`35.75 dB`, `Shd RMSE 0.0248`), achieves BEST `Cycles v2 Cluttered` Shadow RMSE (`0.0292`), slashes **unconstrained Real ScanNet++ Far-BG leakage -56.3%** (`0.03351 -> 0.01464`, p95 `0.1927 -> 0.1140`), and cuts held-out SyncLight real-camera leak **426x** (`0.00004`, `79.99 dB`), with minor trade-off of slightly softer real floor shadow strength (`0.0302 -> 0.0157`).
+3. **8-Room Cross-Benchmark Generalization on GR3EN (Eyeful Tower 4) & SyncLight (Real DSLR 4):**
+   - Zero-shot **7/8 collision-free** (`4/4` Eyeful Tower + `3/4` SyncLight DSLR; honestly rejecting close-up tabletop `synclight_scene16`), **`1.13 s`** mean MapAnything twin, **`21.9 ms`** `VLSplat-Lite` scene graph (`+3,758` thin-leg pts, `367` outliers pruned).
+4. **Indoor Window Sunlight (`window_sun`), Outdoor Cloudy & Rain (`rain`) & Night (`night`, Sun Off):**
+   - Live in both 3DGRUT (`+6.52-10.54 ms`, 2 new hover-to-play 72-frame MP4 reels) and Phone AR PWA (zero-GC preallocated 3D rain streaks/puddle ripples/sun shafts/patio lamps; 11 total atmosphere presets).
+5. **`VLSplat-Lite` 3D Scene Graph (`24.4 ms`), GPT Image 2.5 Bundle & Claude Phase 2 Closed:**
+   - 5-room MapAnything ScanNet++ ablation: **24.4 ms** mean CPU runtime, **229** outliers pruned, **901** thin-leg pts recovered, **15** floating furniture objects grounded; wired into `QwenMaterialEditor3DGS`.
+   - Built identical 24-task **GPT Image 2.5** browser bundle (`runs/gpt_image_25_eval_bundle.zip`, `17.12 MB`).
+   - Claude Phase 2 code review (`X1-X37`) officially closed; **57/57 Pytest + 4/4 Node + 5/5 strict JS checks PASS**.
+---
 
 ## Update 7 (December 11, 2026) - Continuous Coverage-Driven Auto-Scan, 4-Game Scene-Aware AR Suite, Photorealistic 3DGRUT Gameplay Videos & Full Dashboard Synchronization
 

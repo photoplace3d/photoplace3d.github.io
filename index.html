@@ -427,17 +427,18 @@
         coordinates but paste unlit CAD meshes with zero shadows or reflections, whereas 2D generative editors (<strong>SDXL</strong>, <strong>PIXLRelight</strong>, <strong>Qwen-Image-Edit 20B</strong>)
         take 3&ndash;500 seconds per frame, drift the real room background, alter product textures, and break 3D multi-view consistency.
         <strong>PhotoPlace</strong> unifies hands-free <strong>Continuous Auto-Scan</strong> / 26-second onboarding, collision- &amp; sunlit-aware language placement, local VLM material estimation,
-        zero-flicker <strong>Material- &amp; Shadow-Aware 3DGRUT</strong> ray tracing, reversible virtual lighting / Qwen material editing / 8 deterministic 3D Atmosphere moods,
-        and an Android WebXR + iOS <strong>Phone AR PWA</strong> featuring exact 3D OBB collision physics, dynamic walking toys, and <strong>4 scene-aware AR games</strong> (plus 135 FPS single-photo <code>NeuralRT v2</code>).
+        zero-flicker <strong>Material- &amp; Shadow-Aware 3DGRUT</strong> ray tracing, reversible virtual lighting / Qwen material editing / <strong>11 deterministic 3D Atmosphere + Weather/Night moods</strong> (adding Indoor Window Sunlight, Outdoor Cloudy &amp; Rain, and Outdoor Night &mdash; Sun Off), <strong>24 ms <code>VLSplat-Lite</code></strong> 3D scene-graph thin-part recovery,
+        and an Android WebXR + iOS <strong>Phone AR PWA</strong> featuring exact 3D OBB collision physics, dynamic walking toys, and <strong>4 scene-aware AR games</strong> (plus 135 FPS single-photo <code>NeuralRT v3 (+SyncLight)</code>).
       </p>
       <p>
-        <strong>Key Highlights (Sprints 3&ndash;6+):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (701 tasks)</strong>,
+        <strong>Key Highlights (Sprints 3&ndash;7):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (701 tasks)</strong>,
         PhotoPlace hits <strong>98.4% GT collision-free</strong> in 0.22 ms with <strong>92.9% vs. 50.0% sunlit satisfaction</strong> and <strong>90.4% vs. 84.7% full success</strong> (non-overlapping 95% CIs);
         local <strong>Reason2Relight-Lite</strong> cuts metallic RMSE <strong>3.4&times;</strong> vs. Nie&szlig;ner&apos;s <code>IIF (CVPR&apos;26)</code>;
         <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
         our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
         <strong>Blackwell RTX PRO 6000</strong> scales zero-flicker 3DGRUT to <strong>41.8 FPS</strong> shadow-aware (<strong>411.7 FPS</strong> Pure OptiX, <strong>0.79 s</strong> warm 6v scan);
-        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> (&lt;0.6 ms physics, 0 clipping, verified in photorealistic 3DGRUT reels) alongside our expanded <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (89 pairs, now adding complete 24/24 Nano Banana 3 alongside Codex <code>gpt-6.1-sol</code>, full 10-room Claude Opus 5.5 &amp; Qwen-Image-Edit 20B!)</strong></a>!
+        <strong>5-way generative relighting evaluation</strong> benchmarks PhotoPlace (<strong>+6.5&ndash;10.5 ms</strong>) head-to-head against <strong>SyncLight (NeurIPS&apos;26, 815 ms/f)</strong>, <strong>NVIDIA DiffusionRenderer (CVPR&apos;25, 173&ndash;177 s/16f)</strong>, and <strong>GR3EN (SIGGRAPH&apos;26, 342 s/17f on 4&times;A5000)</strong>, while zero-shot PhotoPlace generalizes across <strong>8 GR3EN Eyeful Tower &amp; SyncLight Real DSLR rooms (7/8 coll-free, 1.13 s twin)</strong> and <strong><code>NeuralRT v3 (+SyncLight)</code></strong> slashes unconstrained real ScanNet++ leakage <strong>-56.3%</strong> (`0.0335 &rarr; 0.0146`);
+        and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>, Claude Phase 2 review <code>X1&ndash;X37</code> closed) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> alongside our <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (89 pairs)</strong></a>!
       </p>
     </div>
 
@@ -606,6 +607,22 @@
             <span class="hover-badge">Hover to play</span>
           </div>
           <figcaption><strong>Sprint 6 Deterministic 3D Atmosphere Moods (<code>9071e139d9</code>, +6.8 ms, Zero Diffusion):</strong> Smooth 64-frame zero-flicker orbit cycling all 8 deterministic 3D lighting themes (Natural &rarr; Neon Cyberpunk &rarr; Mexico Cinema &rarr; Golden Summer &rarr; Cozy Autumn &rarr; Nordic Winter &rarr; 70s Vintage &rarr; Midnight Noir) with real 3D shadows &amp; wood reflections!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/indoor_window_sun_neon_9071.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Indoor Window Sunlight &amp; Neon Relighting (<code>9071e139d9</code>, +7.5&ndash;10.5 ms, Zero Diffusion):</strong> Smooth 72-frame zero-flicker 3DGRUT orbit transitioning Natural &rarr; 5500K diagonal Window Sunlight (2&times;2 architectural mullion gobo + dust shafts) &rarr; Neon Cyberpunk!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/outdoor_weather_garden_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Outdoor Cloudy &amp; Rain + Night (Sun Off) in 3DGRUT (<code>garden</code>, +6.5&ndash;9.2 ms):</strong> Smooth 72-frame patio orbit transitioning Daylight &rarr; Overcast Rain (wet Fresnel puddle sheen + depth-occluded 3D rain streaks) &rarr; Night Mode (sun OFF, ambient 8%, warm 2700K patio lamp)!</figcaption>
         </div>
 
         <div class="card">
@@ -1435,6 +1452,22 @@
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="card">
           <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/indoor_window_sun_neon_9071.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Indoor Window Sunlight &amp; Neon Relighting (<code>9071e139d9</code>, +7.5&ndash;10.5 ms, Zero Diffusion):</strong> Smooth 72-frame zero-flicker 3DGRUT orbit transitioning Natural &rarr; 5500K diagonal Window Sunlight (2&times;2 architectural mullion gobo + dust shafts) &rarr; Neon Cyberpunk!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/outdoor_weather_garden_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Outdoor Cloudy &amp; Rain + Night (Sun Off) in 3DGRUT (<code>garden</code>, +6.5&ndash;9.2 ms):</strong> Smooth 72-frame patio orbit transitioning Daylight &rarr; Overcast Rain (wet Fresnel puddle sheen + depth-occluded 3D rain streaks) &rarr; Night Mode (sun OFF, ambient 8%, warm 2700K patio lamp)!</figcaption>
+        </div>
+
+        <div class="card">
+          <div class="video-wrap">
             <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/ar_game_soccer_9071e139d9_3dgrut.mp4"></video>
             <span class="hover-badge">Hover to play</span>
           </div>
@@ -1471,6 +1504,135 @@
         </table>
       </details>
 
+    </div>
+
+    <!-- Results 10: Generative Relighting Baselines (SyncLight, DiffusionRenderer, GR3EN), NeuralRT v3, 8-Room Cross-Benchmark, Weather/Night & VLSplat-Lite -->
+    <div class="section-block">
+      <h2 class="title">10. Generative Relighting Baselines (<code>SyncLight</code>, <code>DiffusionRenderer</code>, <code>GR3EN</code>), <code>NeuralRT v3 (+SyncLight)</code>, 8-Room Cross-Benchmark, Weather/Night 3DGRUT &amp; <code>VLSplat-Lite</code> <span class="badge-new">NEW</span></h2>
+      <p>
+        To stress-test our lighting axis directly against SOTA generative relighting literature, we benchmarked <strong>PhotoPlace 3DGRUT</strong> head-to-head against
+        <strong>SyncLight (NeurIPS&apos;26, 1-step SDXL LBM)</strong>, <strong>NVIDIA DiffusionRenderer (CVPR&apos;25, Inverse+Forward SVD)</strong>, and <strong>GR3EN (SIGGRAPH&apos;26, Wan2.2-TI2V-5B via 4&times;A5000 FSDP)</strong>
+        (noting <strong>LightLab (SIGGRAPH&apos;25)</strong> has unreleased closed weights), fine-tuned <strong><code>NeuralRT v3</code></strong> on SyncLight&apos;s real DSLR + BlenderKit HDR rooms,
+        evaluated PhotoPlace zero-shot across <strong>8 GR3EN Eyeful Tower &amp; SyncLight Real DSLR rooms</strong>, added deterministic <strong>Window Sunlight</strong>, <strong>Cloudy &amp; Rain</strong>, and <strong>Night (Sun Off)</strong> modes,
+        and implemented a lightweight <strong><code>VLSplat-Lite</code> (24.4 ms)</strong> 3D object-group scene graph with thin-leg recovery.
+      </p>
+
+      <h3 class="subtitle">10A. 5-Way Relighting Benchmark: PhotoPlace 3DGRUT vs. SyncLight (NeurIPS&apos;26), DiffusionRenderer (CVPR&apos;25) &amp; GR3EN (SIGGRAPH&apos;26)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Relighting Method</th>
+            <th>Hardware</th>
+            <th>Latency / Speed</th>
+            <th>Arbitrary 3D Virtual Lights / Weather</th>
+            <th>Wide-Baseline 360&deg; Orbit Geometry</th>
+            <th>3D Object Placement &amp; Physics</th>
+            <th>Honest Strengths &amp; Limitations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="best">
+            <td><strong>PhotoPlace 3DGRUT (Ours)</strong></td>
+            <td>1&times; A5000 / Blackwell</td>
+            <td><strong>+6.5&ndash;10.5 ms</strong><br><small>(9&ndash;41.8 FPS)</small></td>
+            <td><strong>&#10003; Full</strong> (Window Gobo, Neon, Rain, Night)</td>
+            <td><strong>&#10003; 100% 3D-Exact</strong></td>
+            <td><strong>&#10003; 98.4% 1:1 + 0.77 ms</strong></td>
+            <td>Zero diffusion, zero flicker, bit-exact reversible; 1-bounce analytical shadows lack 2nd-bounce diffuse color bleed (addressed by GI residual head next).</td>
+          </tr>
+          <tr>
+            <td><strong>SyncLight (NeurIPS&apos;26)</strong></td>
+            <td>1&times; A5000 (7.2 GB)</td>
+            <td>810&ndash;822 ms/f<br><small>(1.22 FPS &middot; 25.6 s/24f)</small></td>
+            <td>&#9680; Existing visible lamps only</td>
+            <td>&#9680; 2D multi-view chunks</td>
+            <td>&#10005; None</td>
+            <td>Strong on real desk-lamp toggles (official <code>real/test</code> <strong>31.08 dB / SSIM 0.938</strong>, <code>blenderkit/test</code> <strong>27.05 dB / 0.917</strong>); barely changes lighting on arbitrary new windows/neon/outdoor scenes.</td>
+          </tr>
+          <tr>
+            <td><strong>DiffusionRenderer (CVPR&apos;25 SVD)</strong></td>
+            <td>1&times; A5000 (22 GB)</td>
+            <td><strong>173&ndash;177 s / 16f</strong><br><small>(0.09 FPS E2E; 0.28 FPS Fwd)</small></td>
+            <td>&#9680; Global HDRI envmaps</td>
+            <td>&#9680; Painterly texture blur</td>
+            <td>&#10005; None</td>
+            <td>Relights both indoor &amp; outdoor scenes globally via inverse G-buffers + forward HDRI, but 118 s inverse + 55 s forward smears hardwood/grass textures and is &gt;100&times; too slow for live AR.</td>
+          </tr>
+          <tr>
+            <td><strong>GR3EN (SIGGRAPH&apos;26 Wan2.2-5B)</strong></td>
+            <td><strong>4&times; A5000 FSDP</strong> (96 GB)</td>
+            <td><strong>341&ndash;343 s / 17f</strong><br><small>(0.05 FPS on 4 GPUs!)</small></td>
+            <td>&#10003; Palette masks + ambient</td>
+            <td>&#10005; Breaks on fast 360&deg; orbits</td>
+            <td>&#10005; None</td>
+            <td><strong>Gorgeous multi-bounce lighting on smooth handheld pans</strong> (<code>eyeful_office1a</code> &amp; <code>outdoor_garden_night</code>!), yet needs SAM2 per-frame masks, 4 GPUs, 342 s/clip, and breaks spatially on fast wide-baseline 3D orbits.</td>
+          </tr>
+          <tr>
+            <td>LightLab (SIGGRAPH&apos;25)</td>
+            <td>Closed weights</td>
+            <td>Offline 2D diff.</td>
+            <td>&#9680; Single-image only</td>
+            <td>&#10005; 2D single-frame</td>
+            <td>&#10005; None</td>
+            <td>Official source code, dataset, and pre-trained checkpoints were never publicly released (<code>NadMag/LightLab</code> project page only); superseded in 3D by SyncLight &amp; GR3EN.</td>
+          </tr>
+        </tbody>
+      </table>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/relighting_baselines_head_to_head.png" alt="5-Way Relighting Head-to-Head: PhotoPlace vs SyncLight, DiffusionRenderer, and GR3EN"><figcaption><strong>5-Way Relighting Head-to-Head on Identical Multi-View 3D Orbits (RTX A5000):</strong> PhotoPlace (<strong>+6.5&ndash;10.5 ms</strong>) delivers crisp Window Sunlight, Neon Cyberpunk, and Outdoor Night (Sun Off) with exact 3D shadows and zero texture smear. SyncLight (815 ms/f) barely shifts unseen window/neon/outdoor setups without existing lamp fixtures; DiffusionRenderer (173&ndash;177 s/16f) introduces painterly inverse-rendering artifacts; GR3EN (342 s/17f on 4&times;A5000) produces striking outdoor night relighting on our smooth <code>garden</code> pan (bottom-right) yet collapses spatially on rapid 357&deg; wide-baseline <code>9071e139d9</code> orbits.</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <figure><img src="assets/figures/synclight_official_test_eval.png" alt="SyncLight Official Real/Test and BlenderKit/Test Verification"><figcaption><strong>SyncLight Official Held-Out Verification:</strong> Reproduced SyncLight&apos;s strength on calibrated DSLR lamp toggles (<strong>31.08 dB / SSIM 0.9383</strong> on <code>real/test</code>, <strong>27.05 dB / 0.9166</strong> on <code>blenderkit/test</code>, 7.2 GB VRAM).</figcaption></figure>
+        <figure><img src="assets/figures/gr3en_official_eyeful_verification.png" alt="GR3EN Official Eyeful Tower office1a Verification"><figcaption><strong>GR3EN Official Eyeful Tower <code>office1a</code> Verification:</strong> On GR3EN&apos;s own smooth handheld video + SAM2-tracked ceiling palette masks, Wan2.2-TI2V-5B generates rich warm multi-bounce illumination (341 s across 4&times;A5000 FSDP, 0.05 FPS).</figcaption></figure>
+      </div>
+
+      <h3 class="subtitle">10B. <code>PhotoPlace-NeuralRT v3 (+SyncLight)</code>: Real DSLR + BlenderKit Sim-to-Real Calibration</h3>
+      <p>
+        Warm-starting from <code>NeuralRT v2</code> and co-training on SyncLight&apos;s 35 real DSLR + 37 BlenderKit HDR multi-light rooms (18 epochs, 22.9 min on 1&times;A5000) directly attacks synthetic-to-real camera domain gap.
+        <em>Honest evaluation:</em> <code>v3</code> beats <code>v2</code> on <strong>every Cycles v1 Clean metric</strong>, achieves the <strong>best Cycles v2 Cluttered Shadow RMSE (0.0292)</strong>, slashes <strong>unconstrained Real ScanNet++ Far-BG leakage -56.3%</strong> (<code>0.03351 &rarr; 0.01464</code>), and crushes held-out SyncLight real-camera leakage <strong>426&times;</strong> (<code>0.00004</code>, 79.99 dB) &mdash; with the minor honest trade-off of slightly softer unconstrained real floor shadow contrast (<code>0.0302 &rarr; 0.0157</code>) and -0.21 dB overall Cycles v2 PSNR.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Cycles v1 Clean PSNR / Shd RMSE</th><th>Cycles v2 Cluttered PSNR / Shd RMSE</th><th>Unconstrained Real ScanNet++ Far-BG Leak (p95)</th><th>Held-Out SyncLight Real+HDR Leak / PSNR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>NeuralRT v1</code> (240 Cycles)</td><td>37.07 dB / 0.0257</td><td>26.14 dB / 0.0480</td><td>0.02154 (0.1250)</td><td>0.10159 / 33.99 dB</td></tr>
+          <tr><td><code>NeuralRT v2</code> (1,240 Cycles)</td><td>35.28 dB / 0.0254</td><td><strong>35.79 dB</strong> / 0.0304</td><td>0.03351 (0.1927)</td><td>0.01704 / 39.68 dB</td></tr>
+          <tr class="best"><td><strong><code>NeuralRT v3 (+SyncLight)</code></strong></td><td><strong>35.75 dB / 0.0248</strong></td><td>35.58 dB / <strong>0.0292</strong></td><td><strong>0.01464 (-56.3%)</strong> (<strong>0.1140</strong>)</td><td><strong>0.00004 (426&times;&darr;) / 79.99 dB</strong></td></tr>
+        </tbody>
+      </table>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/neural_rt_v3_synclight_ablation.png" alt="PhotoPlace-NeuralRT v1 vs v2 vs v3 SyncLight Sim-to-Real Ablation"><figcaption><strong>Sim-to-Real Calibration of <code>PhotoPlace-NeuralRT</code> (135 FPS Instant Mode):</strong> Co-training with SyncLight&apos;s real DSLR + BlenderKit HDR rooms eliminates far-field table/ceiling smudges on unseen real ScanNet++ captures (bottom-right) while improving cluttered shadow RMSE to 0.0292.</figcaption></figure>
+
+      <h3 class="subtitle">10C. Zero-Shot Cross-Benchmark Generalization: PhotoPlace on GR3EN (Eyeful Tower) &amp; SyncLight (Real DSLR) Rooms</h3>
+      <p>
+        We added all <strong>8 real indoor rooms</strong> from GR3EN&apos;s Eyeful Tower (4 rooms, 6 unposed frames each) and SyncLight&apos;s <code>real/test</code> DSLR benchmark (4 rooms, 3&ndash;4 unposed cameras) directly into PhotoPlace&apos;s evaluation suite.
+        Zero-shot (no fine-tuning, no posed cameras), PhotoPlace reconstructed metric twins in <strong>1.13 s mean</strong>, built <code>VLSplat-Lite</code> scene graphs in <strong>21.9 ms mean</strong> (+3,758 thin-leg points recovered, 367 outliers pruned), and achieved <strong>7/8 collision-free 1:1 ABO placement</strong> &mdash; honestly rejecting only <code>synclight_scene16</code>, a tight close-up tabletop with boxing gloves &amp; a plush toy where no open floor exists for an armchair!
+      </p>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/photoplace_on_gr3en_and_synclight_scenes.png" alt="Zero-Shot PhotoPlace Cross-Benchmark Generalization on GR3EN Eyeful Tower and SyncLight Real DSLR Rooms"><figcaption><strong>Zero-Shot PhotoPlace on GR3EN &amp; SyncLight Benchmark Rooms (7/8 Coll-Free):</strong> Unposed sparse views &rarr; 1.13 s MapAnything metric twin + 21.9 ms <code>VLSplat-Lite</code> 3D scene graph &rarr; collision-free 1:1 ABO armchair insertion + grounded floor shadow &amp; window sunlight across <code>eyeful_office1a</code>, <code>eyeful_kitchen</code>, <code>synclight_scene15</code>, and <code>synclight_scene40</code>!</figcaption></figure>
+
+      <h3 class="subtitle">10D. Indoor Window Sunlight, Outdoor Cloudy &amp; Rain, and Outdoor Night (Sun Off) in 3DGRUT &amp; Phone AR PWA</h3>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/weather_and_window_relighting_3dgrut.png" alt="Deterministic Indoor Window Sunlight, Neon, and Outdoor Cloudy/Rain + Night Sun-Off in 3DGRUT"><figcaption><strong>Deterministic Zero-Diffusion Indoor Architectural &amp; Outdoor Weather/Night Modes (+6.5&ndash;10.5 ms on A5000):</strong> Top: Indoor <code>9071e139d9</code> Natural &rarr; <strong>Window Sunlight</strong> (5500K diagonal sunbeam, 2&times;2 window-mullion gobo + dust shafts, +7.52 ms) &rarr; <strong>Neon</strong> (+10.54 ms). Bottom: Outdoor <code>garden</code> Daylight &rarr; <strong>Cloudy &amp; Rain</strong> (6800K overcast, wet Fresnel roughness=0.12 + depth-occluded 3D rain streaks, +9.18 ms) &rarr; <strong>Night Mode &mdash; Sun Off</strong> (ambient 8%, moonlit indigo sky + warm 2700K patio lamp, +6.52 ms). Also live with preallocated zero-GC 3D FX in the Phone AR PWA (11 total styles)!</figcaption></figure>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/indoor_window_sun_neon_9071.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Indoor Window Sunlight &amp; Neon Orbit (<code>9071e139d9</code>):</strong> Smooth 72-frame zero-flicker orbit across Natural &rarr; Window Sunlight &rarr; Neon.</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" loop muted playsinline preload="metadata" src="assets/media/outdoor_weather_garden_3dgrut.mp4"></video>
+            <span class="hover-badge">Hover to play</span>
+          </div>
+          <figcaption><strong>Outdoor Rain &amp; Night (Sun Off) Orbit (<code>garden</code>):</strong> Smooth 72-frame orbit across Daylight &rarr; Animated 3D Rain &rarr; Night Mode (Sun Off).</figcaption>
+        </div>
+      </div>
+
+      <h3 class="subtitle">10E. Lightweight <code>VLSplat-Lite</code> 3D Object-Group Scene Graph Ablation (24.4 ms vs. Offline Per-Scene CLIP)</h3>
+      <p>
+        Inspired by <strong>VLSplat (NeurIPS, <code>yuntaeJ/VLSplat</code>)</strong>, we preserve our &lt;30 s / live-phone budget by extracting VLSplat&apos;s two structural ideas into a zero-CLIP-training CPU pass (<code>src/photoplace/digital_twin/scene_graph.py</code>):
+        (1) <strong>Intra-Group Outlier Denoising</strong> (pruning isolated sparse boundary floaters) and (2) <strong>Inter-Group Thin-Part / Leg Acquisition</strong> (recovering thin table/chair legs beneath elevated tabletops so collision boxes ground properly and Qwen live material edits target whole objects without wall bleed).
+        Across 5 real MapAnything ScanNet++ twins (<code>07ff1c45bb</code>, <code>1b75758486</code>, <code>27dd4da69e</code>, <code>9071e139d9</code>, <code>acd69a1746</code>), <code>VLSplat-Lite</code> runs in <strong>24.4 ms mean</strong>, prunes <strong>229 outliers</strong>, recovers <strong>901 thin-leg points</strong>, and grounds <strong>15 previously-floating furniture objects</strong>!
+      </p>
     </div>
 
   </div>
@@ -1556,7 +1718,7 @@
         </div>
         <div class="scrum-counters">
           <span class="scrum-chip" style="background:#bbf7d0;color:#14532d;">10 Core Shipped &amp; Proven</span>
-          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">9 Sprint 6+ Fresh Wins</span>
+          <span class="scrum-chip" style="background:#fef08a;color:#713f12;">15 Sprint 6&ndash;7 Fresh Wins</span>
           <span class="scrum-chip" style="background:#ddd6fe;color:#4c1d95;">3 Final Submission</span>
           <span class="scrum-chip" style="background:#fecdd3;color:#881337;">6 Tried &amp; Dropped</span>
         </div>
@@ -1628,9 +1790,9 @@
           </div>
         </div>
 
-        <!-- Column 2: Sprint 6+ Fresh Wins (9 cards) -->
+        <!-- Column 2: Sprint 6-7 Fresh Wins (15 cards) -->
         <div class="scrum-col col-s3">
-          <div class="scrum-col-head"><span>Sprint 6+ Fresh Wins</span><span>10</span></div>
+          <div class="scrum-col-head"><span>Sprint 6&ndash;7 Fresh Wins</span><span>15</span></div>
 
           <div class="sticky-card">
             <div class="sticky-title">12-Room Clean MCMC 3DGS + Relighting &amp; Qwen Edit</div>
@@ -1691,11 +1853,47 @@
             <p class="sticky-body">Full Track 1 Relight (39.2 s, 0.0123 L1), Track 2 E2E Place (37.1 s), 2-View 3D Probe (83&ndash;138 s, MV drift), &amp; Sprint 6 Relight/Edit ingested + <strong>89-pair Blind 2AFC Study</strong> live!</p>
             <div class="sticky-tags"><span class="stag hot">24/24 Done</span><span class="stag">89-Pair 2AFC</span></div>
           </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">5-Way Generative Relighting Baselines</div>
+            <p class="sticky-body">Head-to-head vs. <strong>SyncLight (NeurIPS&apos;26, 815 ms)</strong>, <strong>DiffusionRenderer (CVPR&apos;25, 175 s/16f)</strong> &amp; <strong>GR3EN (SIGGRAPH&apos;26, 342 s on 4&times;A5000)</strong> + official SyncLight &amp; Eyeful Tower verifications!</p>
+            <div class="sticky-tags"><span class="stag hot">3 SOTA Models</span><span class="stag">100&ndash;800&times; Faster</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">NeuralRT v3 (+SyncLight Real+HDR)</div>
+            <p class="sticky-body">Co-training with SyncLight DSLR+HDR rooms slashes real ScanNet++ far-BG leak <strong>-56.3%</strong> (0.0146), SyncLight test leak <strong>426&times;&darr;</strong> (0.00004), and hits best Cycles v2 Shd RMSE (0.0292)!</p>
+            <div class="sticky-tags"><span class="stag hot">-56% Real Leak</span><span class="stag">135 FPS</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">8-Room GR3EN + SyncLight Cross-Benchmark</div>
+            <p class="sticky-body">Zero-shot PhotoPlace across 4 GR3EN Eyeful Tower + 4 SyncLight Real DSLR rooms: <strong>7/8 coll-free</strong>, <strong>1.13 s</strong> metric twin, <strong>21.9 ms</strong> scene graph (+3,758 thin-leg pts)!</p>
+            <div class="sticky-tags"><span class="stag hot">7/8 Zero-Shot</span><span class="stag">2 New Benchmarks</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">Window Sun + Outdoor Rain &amp; Night (Sun Off)</div>
+            <p class="sticky-body">11 zero-diffusion 3D styles across 3DGRUT (+6.5&ndash;10.5 ms) &amp; Phone AR PWA: 2&times;2 window-mullion gobo, wet Fresnel rain streaks, &amp; moonlit Night + patio lamps!</p>
+            <div class="sticky-tags"><span class="stag hot">Indoor+Outdoor</span><span class="stag">Zero-GC PWA</span></div>
+          </div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">VLSplat-Lite Scene Graph + Claude Phase 2 Closed</div>
+            <p class="sticky-body">24.4 ms 3D object-group scene graph (901 thin legs recovered, 15 objects grounded, 229 outliers pruned), Claude review <strong>X1&ndash;X37 CLOSED</strong> (57/57 pytest + 4/4 Node green) &amp; 24-task GPT Image 2.5 ZIP ready!</p>
+            <div class="sticky-tags"><span class="stag hot">24.4 ms</span><span class="stag">X1&ndash;X37 Closed</span></div>
+          </div>
         </div>
 
-        <!-- Column 3: Final Submission (2 cards) -->
+        <!-- Column 3: Final Submission (3 cards) -->
         <div class="scrum-col col-next">
-          <div class="scrum-col-head"><span>Final Submission</span><span>2</span></div>
+          <div class="scrum-col-head"><span>Final Submission</span><span>3</span></div>
+
+          <div class="sticky-card">
+            <div class="sticky-title">Neural Multi-Bounce GI Head + GT Relight Table</div>
+            <p class="sticky-body">Training ~3 ms additive Multi-Bounce GI residual head on SyncLight BlenderKit+Real pairs + unified PSNR/SSIM/LPIPS GT relighting table across all 4 relight baselines!</p>
+            <div class="sticky-tags"><span class="stag todo">Running Next</span><span class="stag">~15 min GPU</span></div>
+          </div>
 
           <div class="sticky-card">
             <div class="sticky-title">Collect 20&ndash;30 Human 2AFC Raters</div>
@@ -1859,6 +2057,11 @@
             <tr><td>2D Diffusion Editors (SDXL / Qwen-Image-Edit 20B)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>Isolated Coding Agents (Claude Opus 5.5 / Codex <code>gpt-6.1-sol</code>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(54&ndash;241s)</small></td></tr>
             <tr><td>Oxford PIXLRelight (2D Diffusion)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
+            <tr><td><strong>SyncLight (NeurIPS&apos;26, 1-step SDXL)</strong></td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(chunks)</small></td><td class="c-part">&#9680; <small>(lamps only)</small></td><td class="c-part">&#9680;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005; <small>(1.2 FPS)</small></td></tr>
+            <tr><td><strong>NVIDIA DiffusionRenderer (CVPR&apos;25)</strong></td><td class="c-no">&#10005; <small>(118s inv)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(video SVD)</small></td><td class="c-part">&#9680;</td><td class="c-part">&#9680; <small>(HDRI)</small></td><td class="c-no">&#10005; <small>(blur)</small></td><td class="c-no">&#10005; <small>(0.09 FPS)</small></td></tr>
+            <tr><td><strong>GR3EN (SIGGRAPH&apos;26, Wan2.2-5B)</strong></td><td class="c-no">&#10005; <small>(SAM2)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(smooth pan)</small></td><td class="c-yes">&#10003; <small>(multi-bounce)</small></td><td class="c-part">&#9680;</td><td class="c-no">&#10005; <small>(orbit warp)</small></td><td class="c-no">&#10005; <small>(0.05 FPS / 4GPU)</small></td></tr>
+            <tr><td>LightLab (SIGGRAPH&apos;25, closed weights)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-part">&#9680;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td></tr>
+            <tr><td>VLSplat (NeurIPS, 3DGS Scene Graph)</td><td class="c-no">&#10005; <small>(offline)</small></td><td class="c-part">&#9680;</td><td class="c-part">&#9680; <small>(lang seg)</small></td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
             <tr><td><strong>PlaceIt3D (ICCV&apos;25)</strong></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(no light)</small></td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
             <tr><td>SuGaR / Gaussian Frosting (Mesh in 3DGS)</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(Blender)</small></td></tr>
             <tr><td>Meta LoopMap (SfM Only, 2026)</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(+ARKit)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
@@ -1880,7 +2083,30 @@
       <p>Plain-English log of every sprint's goals, experiments, and quantitative takeaways (also mirrored at <a href="PROGRESS_LOG.md">PROGRESS_LOG.md</a>).</p>
       <pre class="log-box"># PhotoPlace Research Progress Log
 
-Last updated: December 11, 2026
+Last updated: December 11, 2026 (Late Evening)
+
+## Update 8 (December 11, 2026) - 5-Way Generative Relighting Baselines (`SyncLight`, `DiffusionRenderer`, `GR3EN`), `NeuralRT v3 (+SyncLight)`, 8-Room Cross-Benchmark, Weather/Night 3DGRUT, `VLSplat-Lite` &amp; Claude Phase 2 Closed
+
+### Goal
+Benchmark PhotoPlace&apos;s lighting axis head-to-head against SOTA generative relighting models (`SyncLight` NeurIPS&apos;26, `DiffusionRenderer` CVPR&apos;25, `GR3EN` SIGGRAPH&apos;26; documenting `LightLab` closed weights), test SyncLight multi-light calibration on `PhotoPlace-NeuralRT`, evaluate zero-shot PhotoPlace on GR3EN &amp; SyncLight real indoor rooms, ship deterministic Indoor Window Sunlight + Outdoor Rain/Night modes across 3DGRUT and Phone AR PWA, extract a lightweight `<30 ms` VLSplat-inspired 3D scene-graph heuristic, prepare the 24-task GPT Image 2.5 browser bundle, and close Claude Phase 2 code review (`X1-X37`).
+
+### Key Quantitative Results
+1. **5-Way Generative Relighting Benchmark (RTX A5000):**
+   - **PhotoPlace 3DGRUT (Ours):** `+6.5-10.5 ms` deterministic relighting (`9-41.8 FPS`), 100% 3D-exact across 360-deg orbits, zero diffusion flicker, arbitrary virtual lights + weather + live 1:1 placement/physics.
+   - **SyncLight (NeurIPS&apos;26, 1-step SDXL LBM, 7.2 GB VRAM):** `810-822 ms/f` (`1.22 FPS`, `25.6 s/24f`). Strong on official calibrated lamp toggles (`real/test`: **31.08 dB / SSIM 0.9383**; `blenderkit/test`: **27.05 dB / SSIM 0.9166**), yet produces minimal relighting on arbitrary unseen windows/neon/outdoor scenes without pre-existing lamp fixtures.
+   - **NVIDIA DiffusionRenderer (CVPR&apos;25 SVD, 22 GB VRAM):** `118.3 s` inverse (5 G-buffers) + `54.6-59.2 s` forward = **`173-177 s / 16f` (`0.09 FPS` E2E)**; introduces painterly floor/grass texture smear.
+   - **GR3EN (SIGGRAPH&apos;26, Wan2.2-TI2V-5B via 4x A5000 FSDP):** **`341-343 s / 17f` (`0.05 FPS` on 4 GPUs!)** across all 4 clips (`indoor_9071_window_sun`, `indoor_9071_neon`, `outdoor_garden_night`, and official `eyeful_office1a`). Produces rich multi-bounce relighting on smooth handheld pans (`eyeful_office1a` &amp; `outdoor_garden_night`), but collapses spatially on rapid 357-deg wide-baseline 3D orbits (`9071e139d9`).
+2. **`PhotoPlace-NeuralRT v3 (+SyncLight)` Sim-to-Real Calibration (18 epochs, 22.9 min):**
+   - Beats `v2` on every `Cycles v1 Clean` metric (`35.75 dB`, `Shd RMSE 0.0248`), achieves BEST `Cycles v2 Cluttered` Shadow RMSE (`0.0292`), slashes **unconstrained Real ScanNet++ Far-BG leakage -56.3%** (`0.03351 -&gt; 0.01464`, p95 `0.1927 -&gt; 0.1140`), and cuts held-out SyncLight real-camera leak **426x** (`0.00004`, `79.99 dB`), with minor trade-off of slightly softer real floor shadow strength (`0.0302 -&gt; 0.0157`).
+3. **8-Room Cross-Benchmark Generalization on GR3EN (Eyeful Tower 4) &amp; SyncLight (Real DSLR 4):**
+   - Zero-shot **7/8 collision-free** (`4/4` Eyeful Tower + `3/4` SyncLight DSLR; honestly rejecting close-up tabletop `synclight_scene16`), **`1.13 s`** mean MapAnything twin, **`21.9 ms`** `VLSplat-Lite` scene graph (`+3,758` thin-leg pts, `367` outliers pruned).
+4. **Indoor Window Sunlight (`window_sun`), Outdoor Cloudy &amp; Rain (`rain`) &amp; Night (`night`, Sun Off):**
+   - Live in both 3DGRUT (`+6.52-10.54 ms`, 2 new hover-to-play 72-frame MP4 reels) and Phone AR PWA (zero-GC preallocated 3D rain streaks/puddle ripples/sun shafts/patio lamps; 11 total atmosphere presets).
+5. **`VLSplat-Lite` 3D Scene Graph (`24.4 ms`), GPT Image 2.5 Bundle &amp; Claude Phase 2 Closed:**
+   - 5-room MapAnything ScanNet++ ablation: **24.4 ms** mean CPU runtime, **229** outliers pruned, **901** thin-leg pts recovered, **15** floating furniture objects grounded; wired into `QwenMaterialEditor3DGS`.
+   - Built identical 24-task **GPT Image 2.5** browser bundle (`runs/gpt_image_25_eval_bundle.zip`, `17.12 MB`).
+   - Claude Phase 2 code review (`X1-X37`) officially closed; **57/57 Pytest + 4/4 Node + 5/5 strict JS checks PASS**.
+---
 
 ## Update 7 (December 11, 2026) - Continuous Coverage-Driven Auto-Scan, 4-Game Scene-Aware AR Suite, Photorealistic 3DGRUT Gameplay Videos &amp; Full Dashboard Synchronization
 
