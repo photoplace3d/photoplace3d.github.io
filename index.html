@@ -1634,20 +1634,26 @@
         Across 5 real MapAnything ScanNet++ twins (<code>07ff1c45bb</code>, <code>1b75758486</code>, <code>27dd4da69e</code>, <code>9071e139d9</code>, <code>acd69a1746</code>), <code>VLSplat-Lite</code> runs in <strong>24.4 ms mean</strong>, prunes <strong>229 outliers</strong>, recovers <strong>901 thin-leg points</strong>, and grounds <strong>15 previously-floating furniture objects</strong>!
       </p>
 
-      <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>+3.80 ms</code>) &amp; Unified 6-Method Calibrated Ground-Truth Relighting Benchmark</h3>
+      <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>v1 &rarr; v2</code>, <code>+3.78 ms</code>) &amp; Unified 4-Split Calibrated GT Relighting Benchmark</h3>
       <p>
         Deterministic 1-bounce shadow ray-tracing preserves exact geometry and zero far-field leakage, yet misses soft multi-bounce color bleeding across ceilings and adjacent walls.
-        Instead of replacing our deterministic shadow renderer, we train an ultra-lightweight <strong>0.80M-parameter zero-initialized additive residual head</strong> (<code>MultiBounceGIResidualHead</code>, <code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>) on SyncLight&apos;s 441 calibrated real DSLR &amp; BlenderKit Cycles multi-light pairs (<code>335.4 s</code> on 1&times;A5000).
-        At <code>768&times;512</code> BF16 it adds only <strong>+3.80 ms</strong> (<strong>5.27 ms total = 189.7 FPS</strong> standalone!) while boosting held-out ground-truth fidelity by <strong>+4.80 dB</strong> on Real DSLR and <strong>+3.44 dB</strong> on BlenderKit Cycles HDR &mdash; outperforming 2.6B-parameter <strong>SyncLight</strong> in SSIM on <em>both</em> held-out splits (<strong>0.9638 vs. 0.9376</strong> Real; <strong>0.9156 vs. 0.9033</strong> Cycles) at <strong>155&times; lower latency</strong>, and beating 4&times;GPU <strong>GR3EN</strong> by <strong>+8.47 dB / +9.42 dB</strong> and <strong>DiffusionRenderer</strong> by <strong>+21.8 dB / +18.6 dB</strong>!
+        Instead of replacing our deterministic shadow renderer, we train an ultra-lightweight <strong>0.80M-parameter zero-initialized additive residual head</strong> (<code>MultiBounceGIResidualHead</code>, <code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>) in two controlled stages:
+        <strong><code>GI v1</code></strong> (72 rooms: SyncLight Real DSLR + BlenderKit HDR, 5.6 min on 1&times;A5000) and
+        <strong><code>GI v2</code></strong> (scaled with a balanced 38-room slice of SyncLight&apos;s pre-rendered Infinigen rooms + 60 diverse Blender 4.0 OptiX arbitrary-light rooms, 17.6 min on 1&times;A5000, identical <strong>5.19 ms = 192.6 FPS</strong> BF16 speed!).
+        Across <strong>all 4 calibrated GT splits</strong>, <strong><code>PhotoPlace + GI v2</code></strong> achieves the <strong>#1 overall 4-split mean PSNR (25.46 dB vs. SyncLight 23.75 dB)</strong> at <strong>158&times; lower latency</strong> &mdash; <strong>beating 2.6B SyncLight on ALL 3 metrics on BlenderKit Cycles</strong> (<code>26.75 dB / 0.9176 / 0.0827</code>), crushing SyncLight by <strong>+12.52 dB</strong> on Arbitrary NEW Virtual Lights (<code>19.65 vs. 7.13 dB</code>), and beating 4&times;GPU <strong>GR3EN</strong> by <strong>+5.6 to +10.2 dB</strong> and <strong>DiffusionRenderer</strong> by <strong>+10.6 to +20.6 dB</strong>!
       </p>
+      <div style="overflow-x:auto;">
       <table class="data-table" style="margin-bottom:14px;">
         <thead>
           <tr>
-            <th>Method (Unified Calibrated GT Benchmark)</th>
+            <th>Method (Unified 4-Split Calibrated GT Benchmark)</th>
             <th>Params / Compute</th>
             <th>Latency / FPS (A5000)</th>
-            <th>Real DSLR GT (4 Unseen Rooms)<br>PSNR &uarr; / SSIM &uarr; / LPIPS &darr;</th>
-            <th>BlenderKit Cycles HDR GT (3 Rooms)<br>PSNR &uarr; / SSIM &uarr; / LPIPS &darr;</th>
+            <th>Real DSLR (4 rm)<br>PSNR / SSIM / LPIPS</th>
+            <th>BlenderKit HDR (3 rm)<br>PSNR / SSIM / LPIPS</th>
+            <th>Infinigen (9 rm)<br>PSNR / SSIM / LPIPS</th>
+            <th>Arbitrary NEW Lights (6p)<br>PSNR / SSIM / LPIPS</th>
+            <th>4-Split Mean PSNR &uarr;</th>
           </tr>
         </thead>
         <tbody>
@@ -1655,62 +1661,91 @@
             <td>Unrelit Input (Baseline)</td>
             <td>&mdash;</td>
             <td>0 ms</td>
-            <td>27.81 dB / 0.9410 / 0.0800</td>
-            <td>24.10 dB / 0.8870 / 0.0885</td>
+            <td>27.81 / 0.9410 / 0.0800</td>
+            <td>24.10 / 0.8870 / 0.0885</td>
+            <td>25.15 / 0.9044 / 0.0893</td>
+            <td>7.08 / 0.6363 / 0.3830</td>
+            <td>21.04 dB</td>
           </tr>
           <tr>
             <td>PhotoPlace 1-Bounce Deterministic</td>
             <td>0M (analytic)</td>
-            <td>1.48 ms (675.7 FPS)</td>
-            <td>25.51 dB / 0.9469 / 0.0829</td>
-            <td>22.54 dB / 0.9072 / 0.0920</td>
+            <td>1.41 ms (676 FPS)<br><small>25.9 ms 3D ray-march</small></td>
+            <td>25.51 / 0.9469 / 0.0829</td>
+            <td>22.54 / 0.9072 / 0.0920</td>
+            <td>22.11 / 0.8919 / 0.1109</td>
+            <td>14.03 / 0.7826 / 0.2855</td>
+            <td>21.05 dB</td>
+          </tr>
+          <tr>
+            <td><strong>PhotoPlace + GI Head v1</strong> <small>(72 rm)</small></td>
+            <td>0.80M (1&times;A5000)</td>
+            <td>5.27 ms (189.7 FPS)</td>
+            <td>30.31 / <strong>0.9638</strong> / 0.0689</td>
+            <td>25.98 / 0.9156 / 0.0835</td>
+            <td>24.76 / 0.9074 / 0.1031</td>
+            <td>14.00 / 0.7915 / 0.2978</td>
+            <td>23.76 dB</td>
           </tr>
           <tr class="best">
-            <td><strong>PhotoPlace + Multi-Bounce GI Head (Ours)</strong></td>
+            <td><strong>PhotoPlace + GI Head v2 (Ours)</strong><br><small>(+38 Infinigen + 60 Arb-Light rooms)</small></td>
             <td><strong>0.80M (1&times;A5000)</strong></td>
-            <td><strong>5.27 ms (189.7 FPS)</strong></td>
-            <td><strong>30.31 dB (+4.80) / 0.9638 / 0.0689</strong></td>
-            <td><strong>25.98 dB (+3.44) / 0.9156 / 0.0835</strong></td>
+            <td><strong>5.19 ms (192.6 FPS)</strong><br><small>29.7 ms w/ 3D ray-march</small></td>
+            <td>29.14 / 0.9603 / 0.0710</td>
+            <td><strong>26.75 / 0.9176 / 0.0827</strong></td>
+            <td>26.28 / 0.9225 / 0.0973</td>
+            <td><strong>19.65 / 0.8424 / 0.2297</strong></td>
+            <td><strong>25.46 dB</strong></td>
           </tr>
           <tr>
-            <td>SyncLight (NeurIPS&apos;26, 1-step SDXL LBM)</td>
+            <td>SyncLight (NeurIPS&apos;26, 1-step SDXL)</td>
             <td>2,600M (1&times;A5000)</td>
-            <td>820 ms (1.22 FPS)</td>
-            <td><strong>31.02 dB</strong> / 0.9376 / <strong>0.0572</strong></td>
-            <td><strong>26.59 dB</strong> / 0.9033 / 0.0847</td>
+            <td>800&ndash;844 ms (1.2 FPS)</td>
+            <td><strong>31.02</strong> / 0.9376 / <strong>0.0572</strong></td>
+            <td>26.59 / 0.9033 / 0.0847</td>
+            <td><strong>30.28 / 0.9295 / 0.0730</strong><br><small>(320-rm Infinigen train)</small></td>
+            <td>7.13 / 0.6294 / 0.3911<br><small>(identity collapse)</small></td>
+            <td>23.75 dB</td>
           </tr>
           <tr>
-            <td>GR3EN (SIGGRAPH&apos;26, Wan2.2-TI2V-5B)</td>
-            <td>5,000M (4&times;A5000 FSDP)</td>
-            <td>51.7 s/f (0.019 FPS)</td>
-            <td>21.84 dB / 0.8150 / 0.2917</td>
-            <td>16.56 dB / 0.5126 / 0.2594</td>
+            <td>GR3EN (SIGGRAPH&apos;26, Wan2.2-5B)</td>
+            <td>5,000M (4&times;A5000)</td>
+            <td>51.7&ndash;59.0 s/f (0.018 FPS)</td>
+            <td>21.84 / 0.8150 / 0.2917</td>
+            <td>16.56 / 0.5126 / 0.2594</td>
+            <td>20.71 / 0.6930 / 0.1923</td>
+            <td>&mdash; <small>(video pan only)</small></td>
+            <td>19.70 dB <small>(3-split)</small></td>
           </tr>
           <tr>
-            <td>NVIDIA DiffusionRenderer (CVPR&apos;25 SVD)</td>
+            <td>NVIDIA DiffusionRenderer (CVPR&apos;25)</td>
             <td>1,500M (1&times;A5000)</td>
-            <td>10.84 s/f (0.09 FPS)</td>
-            <td>8.51 dB / 0.4816 / 0.4816</td>
-            <td>7.34 dB / 0.4306 / 0.4347</td>
+            <td>10.7&ndash;13.3 s/f (0.08 FPS)</td>
+            <td>8.51 / 0.4816 / 0.4816</td>
+            <td>7.34 / 0.4306 / 0.4347</td>
+            <td>10.68 / 0.4959 / 0.4597</td>
+            <td>9.05 / 0.6942 / 0.3991</td>
+            <td>8.89 dB</td>
           </tr>
         </tbody>
       </table>
+      </div>
       <p style="background:#f8fafc;border-left:3.5px solid #0ea5e9;padding:10px 14px;border-radius:6px;font-size:0.93em;margin-bottom:14px;">
-        <strong>Why PhotoPlace + GI Wins SSIM While SyncLight Edges PSNR (+0.6&ndash;0.7 dB):</strong>
-        This table evaluates <em>SyncLight&apos;s own in-distribution physical lamp-toggle benchmark</em>, where toggling one visible fixture leaves 75&ndash;90% of room pixels unchanged (so even returning the unmodified <strong>Unrelit Input</strong> already scores <strong>27.81 dB</strong> Real / <strong>24.10 dB</strong> Cycles). SyncLight&apos;s 2.6B SDXL UNet (3,200&times; larger, global cross-view attention) slightly edges low-frequency global exposure MSE (+0.6&ndash;0.7 dB), yet its lossy 8&times; latent VAE blurs fine texture &mdash; dropping its Real SSIM (<code>0.9376</code>) below the raw input (<code>0.9410</code>) &mdash; whereas our 0.80M pixel-space residual head preserves 100% of crisp geometry to win <strong>#1 SSIM on both splits</strong> (<code>0.9638</code> / <code>0.9156</code>) and <strong>#1 Cycles LPIPS</strong> at <strong>155&times; speed</strong>, while remaining physically accurate on arbitrary new virtual lights/windows/neon/weather (Section 10A) where SyncLight defaults toward identity.
+        <strong>Why PhotoPlace + GI Dominates the Pareto Frontier &amp; Wins SSIM:</strong>
+        SyncLight&apos;s home splits (Real DSLR, BlenderKit, Infinigen) toggle existing visible lamps where 75&ndash;90% of pixels stay nearly unchanged (so returning the unmodified <strong>Unrelit Input</strong> already scores <strong>27.81 / 24.10 / 25.15 dB</strong>). SyncLight&apos;s 2.6B SDXL UNet (3,200&times; larger, trained on all 320 Infinigen rooms) edges Real &amp; Infinigen PSNR yet blurs fine texture through its lossy 8&times; VAE (dropping Real SSIM <code>0.9376</code> below raw input <code>0.9410</code>) &mdash; whereas our <strong>0.80M pixel-space <code>GI v2</code></strong> beats SyncLight on <strong>ALL 3 BlenderKit metrics</strong> (<code>26.75 / 0.9176 / 0.0827</code>), wins <strong>#1 Real SSIM</strong> (<code>0.960&ndash;0.964</code>), reaches within <code>0.007</code> SSIM on Infinigen using only 12% of its training rooms, beats SyncLight by <strong>+12.52 dB</strong> on arbitrary NEW virtual lights, and runs <strong>158&times; faster (192.6 FPS)</strong>! <em>Honest ablation note:</em> shifting the training mix toward synthetic HDR (<code>v1 &rarr; v2</code>) traded <code>-1.17 dB</code> on Real DSLR (`30.31 &rarr; 29.14 dB`) in exchange for <code>+0.77 dB</code> BlenderKit, <code>+1.52 dB</code> Infinigen, and <code>+5.65 dB</code> Arbitrary NEW Lights.
       </p>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 6-Method Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 6-Method Calibrated Ground-Truth Relighting Benchmark (Real DSLR + BlenderKit Cycles Path-Traced HDR):</strong> <code>PhotoPlace + Multi-Bounce GI Head</code> (<strong>0.80M params, 5.27 ms = 189.7 FPS</strong>) dominates the real-time Pareto frontier (&gt;30 FPS dashed threshold), achieving the highest SSIM across both held-out splits (<strong>0.964</strong> Real / <strong>0.916</strong> Cycles) while matching SyncLight (820 ms, 3,200&times; larger) within 0.6&ndash;0.7 dB PSNR and beating GR3EN (4&times;GPU) and DiffusionRenderer by 8.5&ndash;21.8 dB!</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Multi-Bounce GI Residual Head Ablation on Real DSLR, Cycles HDR, and 3DGRUT ScanNet++"><figcaption><strong>Additive <code>MultiBounceGIResidualHead</code> (+3.80 ms BF16) Keeps Deterministic 3DGRUT Shadows Exact While Adding Soft Multi-Bounce Wall/Ceiling Spill:</strong> Verified on held-out Real DSLR, BlenderKit Cycles HDR, and live 3DGRUT <code>9071e139d9</code> Window Sunlight &amp; Neon relighting.</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 4-Split Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 4-Split Calibrated Ground-Truth Relighting Benchmark (Real DSLR &middot; BlenderKit Cycles &middot; Infinigen 9-Room &middot; Arbitrary NEW Virtual Lights):</strong> <code>PhotoPlace + GI v2</code> (<strong>0.80M params, 5.19 ms = 192.6 FPS</strong>) achieves the <strong>#1 overall 4-split mean PSNR (25.46 dB vs. SyncLight 23.75 dB)</strong> well inside the real-time AR frontier (&gt;30 FPS dashed line), winning BlenderKit across all 3 metrics and beating SyncLight by +12.52 dB on arbitrary new virtual lights!</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Multi-Bounce GI Residual Head Ablation on Real DSLR, Cycles HDR, and 3DGRUT ScanNet++"><figcaption><strong>Additive <code>MultiBounceGIResidualHead</code> (+3.8 ms BF16) Keeps Deterministic 3DGRUT Shadows Exact While Adding Soft Multi-Bounce Wall/Ceiling Spill:</strong> Verified on held-out Real DSLR, BlenderKit Cycles HDR, and live 3DGRUT <code>9071e139d9</code> Window Sunlight &amp; Neon relighting.</figcaption></figure>
 
       <h3 class="subtitle">10G. Calibrated Cycles Path-Traced GT Benchmark on Arbitrary <em>NEW</em> Virtual Lights (Section 10A Regime)</h3>
       <p>
-        To quantitatively verify the regime where <strong>new arbitrary virtual lights</strong> are injected without pre-existing lamp fixtures (where returning the unmodified input drops from <code>27.81 dB</code> to <code>7.08 dB</code>), we rendered 3 cluttered Amazon-ABO-furnished rooms &times; 2 views (6 pairs) in Blender 4.0 Cycles (6 bounces, OptiX) across <strong>5500K Window Sunlight (2&times;2 mullion gobo)</strong>, <strong>Dual Magenta/Cyan Neon Rig</strong>, and a <strong>New 2700K Virtual Corner Floor Lamp</strong>.
-        <strong>SyncLight collapses completely to near-identity</strong> (<code>7.13 dB</code> vs. input <code>7.08 dB</code>, <code>&Delta;In = 0.0073</code>, SSIM <code>0.6294</code> worse than input!), whereas <strong>PhotoPlace</strong> beats SyncLight by <strong>+6.90 dB PSNR</strong> and <strong>+0.162 SSIM</strong> at <strong>34&ndash;39 FPS</strong> (with zero-shot <code>MultiBounceGIResidualHead</code> lifting overall SSIM to <strong>0.7915</strong> and boosting Window Sun <code>+0.71 dB</code> &amp; Dual Neon <code>+0.48 dB</code>)!
+        To quantitatively verify the regime where <strong>new arbitrary virtual lights</strong> are injected without pre-existing lamp fixtures (where returning the unmodified input drops from <code>27.81 dB</code> to <code>7.08 dB</code>), we rendered 3 held-out cluttered Amazon-ABO-furnished rooms &times; 2 views (6 pairs) in Blender 4.0 Cycles (6 bounces, OptiX) across <strong>5500K Window Sunlight (2&times;2 mullion gobo)</strong>, <strong>Dual Magenta/Cyan Neon Rig</strong>, and a <strong>New 2700K Virtual Corner Floor Lamp</strong>.
+        <strong>SyncLight collapses completely to near-identity</strong> (<code>7.13 dB</code> vs. input <code>7.08 dB</code>, <code>&Delta;In = 0.0073</code>, SSIM <code>0.6294</code> worse than input!), whereas <strong><code>PhotoPlace + GI v2</code></strong> reaches <strong>19.65 dB / 0.8424 SSIM / 0.2297 LPIPS</strong> at <strong>33.9 FPS</strong> &mdash; beating SyncLight by <strong>+12.52 dB PSNR</strong> and <strong>+0.213 SSIM</strong> and DiffusionRenderer by <strong>+10.60 dB</strong>!
       </p>
       <table class="data-table" style="margin-bottom:14px;">
         <thead>
           <tr>
-            <th>Method (Arbitrary NEW Virtual Lights · 6 Cycles GT Pairs)</th>
+            <th>Method (Arbitrary NEW Virtual Lights &middot; 6 Held-Out Cycles GT Pairs)</th>
             <th>Latency / FPS (A5000)</th>
             <th>PSNR &uarr;</th>
             <th>SSIM &uarr;</th>
@@ -1727,21 +1762,29 @@
             <td>0.3830</td>
             <td>0.0000</td>
           </tr>
-          <tr class="best">
-            <td><strong>PhotoPlace 1-Bounce Deterministic (Ours)</strong></td>
-            <td><strong>25.9 ms (38.6 FPS)</strong></td>
-            <td><strong>14.03 dB (+6.95)</strong></td>
+          <tr>
+            <td>PhotoPlace 1-Bounce Deterministic (Ours)</td>
+            <td>25.9 ms (38.6 FPS)</td>
+            <td>14.03 dB (+6.95)</td>
             <td>0.7826</td>
-            <td><strong>0.2855</strong></td>
+            <td>0.2855</td>
             <td>0.3415</td>
           </tr>
-          <tr class="best">
-            <td><strong>PhotoPlace + Multi-Bounce GI Head (0.80M Zero-Shot)</strong></td>
-            <td><strong>29.5 ms (33.9 FPS)</strong></td>
-            <td><strong>14.00 dB (+6.92)</strong></td>
-            <td><strong>0.7915</strong></td>
+          <tr>
+            <td>PhotoPlace + GI Head v1 (0.80M Zero-Shot)</td>
+            <td>29.5 ms (33.9 FPS)</td>
+            <td>14.00 dB (+6.92)</td>
+            <td>0.7915</td>
             <td>0.2978</td>
             <td>0.2802</td>
+          </tr>
+          <tr class="best">
+            <td><strong>PhotoPlace + GI Head v2 (Ours &middot; 0.80M)</strong></td>
+            <td><strong>29.7 ms (33.7 FPS)</strong></td>
+            <td><strong>19.65 dB (+12.57)</strong></td>
+            <td><strong>0.8424</strong></td>
+            <td><strong>0.2297</strong></td>
+            <td>0.3510</td>
           </tr>
           <tr>
             <td>SyncLight (NeurIPS&apos;26, 2.6B 1-Step SDXL)</td>
@@ -1761,7 +1804,7 @@
           </tr>
         </tbody>
       </table>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Calibrated Cycles Path-Traced GT Benchmark on Arbitrary New Virtual Lights"><figcaption><strong>Arbitrary NEW Virtual Lights Cycles 6-Bounce GT Benchmark:</strong> PhotoPlace recovers exact 2&times;2 window mullion shadows, dual magenta/cyan neon splashes, and corner lamp shadows at 34&ndash;39 FPS (+6.90 dB over SyncLight, +4.98 dB over DiffusionRenderer), while SyncLight collapses toward the unmodified input (<code>&Delta;In = 0.0073</code>) and DiffusionRenderer smears dual neon into uniform blue.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Calibrated Cycles Path-Traced GT Benchmark on Arbitrary New Virtual Lights"><figcaption><strong>Arbitrary NEW Virtual Lights Cycles 6-Bounce GT Benchmark (<code>GI v2</code> = 19.65 dB / 0.842 SSIM):</strong> <code>PhotoPlace + GI v2</code> preserves exact 2&times;2 window mullion shadows and sharp furniture edges while filling walls and ceilings with realistic multi-bounce illumination (<code>21.21 dB</code> virtual lamp, <code>18.13 dB</code> window sun, <code>20.24 dB</code> dual neon; <strong>+12.52 dB over SyncLight</strong>, <strong>+10.60 dB over DiffusionRenderer</strong> at <strong>34 FPS</strong>), while SyncLight collapses to the unmodified input (<code>&Delta;In = 0.0073</code>).</figcaption></figure>
     </div>
 
   </div>
@@ -2212,7 +2255,21 @@
       <p>Plain-English log of every sprint's goals, experiments, and quantitative takeaways (also mirrored at <a href="PROGRESS_LOG.md">PROGRESS_LOG.md</a>).</p>
       <pre class="log-box"># PhotoPlace Research Progress Log
 
-Last updated: December 11, 2026 (Late Evening)
+Last updated: December 12, 2026
+
+## Update 9 (December 12, 2026) - Additive Neural Multi-Bounce GI Residual Head (`v1 -&gt; v2`, `+3.78 ms`, `192.6 FPS`) &amp; Unified 4-Split Calibrated GT Relighting Benchmark
+
+### Goal
+Close the deterministic-vs-generative multi-bounce gap without sacrificing exact 3D shadows or real-time AR speed by training our 0.80M additive residual GI head (`v1`: 72 SyncLight Real+BlenderKit rooms; `v2`: scaled with 38 balanced Infinigen rooms + 60 cluttered Blender 4.0 OptiX arbitrary-light rooms), and benchmark all 7 methods apples-to-apples across **4 calibrated held-out GT splits** (`Real DSLR 4 rooms`, `BlenderKit Cycles HDR 3 rooms`, `Infinigen Procedural 9 rooms`, and `Arbitrary NEW Virtual Lights 6 pairs`).
+
+### Key Quantitative Results
+1. **`MultiBounceGIResidualHead v2` (`0.80M` params, `5.19 ms` BF16 = `192.6 FPS` standalone; `29.7 ms` = `33.7 FPS` with 3D ray-marched shadows):**
+   - **#1 Overall 4-Split Mean PSNR: `25.46 dB`** (beating 2.6B SyncLight&apos;s `23.75 dB` by **`+1.71 dB`** at **`158x` speed**!).
+   - **BlenderKit Cycles HDR GT (`3` unseen rooms):** **`26.75 dB / 0.9176 SSIM / 0.0827 LPIPS`** — **beats SyncLight (`26.59 dB / 0.9033 / 0.0847`) on ALL THREE metrics simultaneously!**
+   - **Arbitrary NEW Virtual Lights Cycles 6-Bounce GT (`6` held-out pairs):** Input `7.08 dB` -&gt; 1-Bounce `14.03 dB` -&gt; **`GI v2 = 19.65 dB / 0.8424 SSIM / 0.2297 LPIPS`** (**`+12.52 dB`** over SyncLight&apos;s `7.13 dB` identity collapse, **`+10.60 dB`** over DiffusionRenderer&apos;s `9.05 dB`!).
+   - **Infinigen 9-Room Procedural GT (`54` pairs across all 5 room types):** Input `25.15 dB` -&gt; 1-Bounce `22.11 dB` -&gt; `GI v1` `24.76 dB` -&gt; **`GI v2 = 26.28 dB / 0.9225 SSIM`** (using only 38/320 = 12% of Infinigen train rooms; within `0.007` SSIM of SyncLight&apos;s `0.9295`, beating 4xGPU GR3EN `20.71 dB / 0.6930` by **`+5.57 dB`** and DiffusionRenderer `10.68 dB / 0.4959` by **`+15.60 dB`**!).
+   - **Real DSLR GT (`4` unseen rooms, `19` pairs):** `GI v1` achieves **`30.31 dB / 0.9638 SSIM` (#1 SSIM)**; `GI v2` achieves `29.14 dB / 0.9603 SSIM` (still beats SyncLight&apos;s `0.9376` SSIM by `+0.023`).
+---
 
 ## Update 8 (December 11, 2026) - 5-Way Generative Relighting Baselines (`SyncLight`, `DiffusionRenderer`, `GR3EN`), `NeuralRT v3 (+SyncLight)`, 8-Room Cross-Benchmark, Weather/Night 3DGRUT, `VLSplat-Lite` &amp; Claude Phase 2 Closed
 
