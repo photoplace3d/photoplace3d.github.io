@@ -1633,6 +1633,70 @@
         (1) <strong>Intra-Group Outlier Denoising</strong> (pruning isolated sparse boundary floaters) and (2) <strong>Inter-Group Thin-Part / Leg Acquisition</strong> (recovering thin table/chair legs beneath elevated tabletops so collision boxes ground properly and Qwen live material edits target whole objects without wall bleed).
         Across 5 real MapAnything ScanNet++ twins (<code>07ff1c45bb</code>, <code>1b75758486</code>, <code>27dd4da69e</code>, <code>9071e139d9</code>, <code>acd69a1746</code>), <code>VLSplat-Lite</code> runs in <strong>24.4 ms mean</strong>, prunes <strong>229 outliers</strong>, recovers <strong>901 thin-leg points</strong>, and grounds <strong>15 previously-floating furniture objects</strong>!
       </p>
+
+      <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>+3.80 ms</code>) &amp; Unified 6-Method Calibrated Ground-Truth Relighting Benchmark</h3>
+      <p>
+        Deterministic 1-bounce shadow ray-tracing preserves exact geometry and zero far-field leakage, yet misses soft multi-bounce color bleeding across ceilings and adjacent walls.
+        Instead of replacing our deterministic shadow renderer, we train an ultra-lightweight <strong>0.80M-parameter zero-initialized additive residual head</strong> (<code>MultiBounceGIResidualHead</code>, <code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>) on SyncLight&apos;s 441 calibrated real DSLR &amp; BlenderKit Cycles multi-light pairs (<code>335.4 s</code> on 1&times;A5000).
+        At <code>768&times;512</code> BF16 it adds only <strong>+3.80 ms</strong> (<strong>5.27 ms total = 189.7 FPS</strong> standalone!) while boosting held-out ground-truth fidelity by <strong>+4.80 dB</strong> on Real DSLR and <strong>+3.44 dB</strong> on BlenderKit Cycles HDR &mdash; outperforming 2.6B-parameter <strong>SyncLight</strong> in SSIM on <em>both</em> held-out splits (<strong>0.9638 vs. 0.9376</strong> Real; <strong>0.9156 vs. 0.9033</strong> Cycles) at <strong>155&times; lower latency</strong>, and beating 4&times;GPU <strong>GR3EN</strong> by <strong>+8.47 dB / +9.42 dB</strong> and <strong>DiffusionRenderer</strong> by <strong>+21.8 dB / +18.6 dB</strong>!
+      </p>
+      <table class="data-table" style="margin-bottom:14px;">
+        <thead>
+          <tr>
+            <th>Method (Unified Calibrated GT Benchmark)</th>
+            <th>Params / Compute</th>
+            <th>Latency / FPS (A5000)</th>
+            <th>Real DSLR GT (4 Unseen Rooms)<br>PSNR &uarr; / SSIM &uarr; / LPIPS &darr;</th>
+            <th>BlenderKit Cycles HDR GT (3 Rooms)<br>PSNR &uarr; / SSIM &uarr; / LPIPS &darr;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unrelit Input (Baseline)</td>
+            <td>&mdash;</td>
+            <td>0 ms</td>
+            <td>27.81 dB / 0.9410 / 0.0800</td>
+            <td>24.10 dB / 0.8870 / 0.0885</td>
+          </tr>
+          <tr>
+            <td>PhotoPlace 1-Bounce Deterministic</td>
+            <td>0M (analytic)</td>
+            <td>1.48 ms (675.7 FPS)</td>
+            <td>25.51 dB / 0.9469 / 0.0829</td>
+            <td>22.54 dB / 0.9072 / 0.0920</td>
+          </tr>
+          <tr class="best">
+            <td><strong>PhotoPlace + Multi-Bounce GI Head (Ours)</strong></td>
+            <td><strong>0.80M (1&times;A5000)</strong></td>
+            <td><strong>5.27 ms (189.7 FPS)</strong></td>
+            <td><strong>30.31 dB (+4.80) / 0.9638 / 0.0689</strong></td>
+            <td><strong>25.98 dB (+3.44) / 0.9156 / 0.0835</strong></td>
+          </tr>
+          <tr>
+            <td>SyncLight (NeurIPS&apos;26, 1-step SDXL LBM)</td>
+            <td>2,600M (1&times;A5000)</td>
+            <td>820 ms (1.22 FPS)</td>
+            <td><strong>31.02 dB</strong> / 0.9376 / <strong>0.0572</strong></td>
+            <td><strong>26.59 dB</strong> / 0.9033 / 0.0847</td>
+          </tr>
+          <tr>
+            <td>GR3EN (SIGGRAPH&apos;26, Wan2.2-TI2V-5B)</td>
+            <td>5,000M (4&times;A5000 FSDP)</td>
+            <td>51.7 s/f (0.019 FPS)</td>
+            <td>21.84 dB / 0.8150 / 0.2917</td>
+            <td>16.56 dB / 0.5126 / 0.2594</td>
+          </tr>
+          <tr>
+            <td>NVIDIA DiffusionRenderer (CVPR&apos;25 SVD)</td>
+            <td>1,500M (1&times;A5000)</td>
+            <td>10.84 s/f (0.09 FPS)</td>
+            <td>8.51 dB / 0.4816 / 0.4816</td>
+            <td>7.34 dB / 0.4306 / 0.4347</td>
+          </tr>
+        </tbody>
+      </table>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 6-Method Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 6-Method Calibrated Ground-Truth Relighting Benchmark (Real DSLR + BlenderKit Cycles Path-Traced HDR):</strong> <code>PhotoPlace + Multi-Bounce GI Head</code> (<strong>0.80M params, 5.27 ms = 189.7 FPS</strong>) dominates the real-time Pareto frontier (&gt;30 FPS dashed threshold), achieving the highest SSIM across both held-out splits (<strong>0.964</strong> Real / <strong>0.916</strong> Cycles) while matching SyncLight (820 ms, 3,200&times; larger) within 0.6&ndash;0.7 dB PSNR and beating GR3EN (4&times;GPU) and DiffusionRenderer by 8.5&ndash;21.8 dB!</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Multi-Bounce GI Residual Head Ablation on Real DSLR, Cycles HDR, and 3DGRUT ScanNet++"><figcaption><strong>Additive <code>MultiBounceGIResidualHead</code> (+3.80 ms BF16) Keeps Deterministic 3DGRUT Shadows Exact While Adding Soft Multi-Bounce Wall/Ceiling Spill:</strong> Verified on held-out Real DSLR, BlenderKit Cycles HDR, and live 3DGRUT <code>9071e139d9</code> Window Sunlight &amp; Neon relighting.</figcaption></figure>
     </div>
 
   </div>
