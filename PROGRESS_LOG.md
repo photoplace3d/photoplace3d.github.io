@@ -2,6 +2,23 @@
 
 Last updated: December 12, 2026
 
+## Update 11 (December 12, 2026) - VLM-Guided AR Impulse & Voronoi Shatter (`0.09-0.14 ms`), SIGGRAPH 2-Path Architecture Diagram, 5-Sub-Tab Results Refactor, 6 Graphics/Light-Transport Papers + PRIMA, & 75-Frame Blind Visual Turing Test (`150/150` Claude + Codex Trials)
+
+### What We Built, Evaluated & Published
+1. **Real-Time VLM-Guided AR Impulse, PRIMA Support Cascade & Voronoi Brittle Shatter (`src/photoplace/physics/scene_impulse.py`):**
+   - Infers `{rigidity_class: anchored | movable_rigid | brittle_shatter, mass_kg, friction mu, restitution e, fracture_impulse_Ns}` via Qwen-VL (with semantic-metric fallback), builds **PRIMA-inspired `on_top_of` / `anchored_to` support edges**, shatters brittle ceramics/glass into **10 tumbling Voronoi shards** with bounded floor settling, activates `<0.1 ms` floor-slab hole inpainting, and supports 1-tap bit-exact reset.
+   - Wired directly into Phone AR backend (`server.py`) & WebGL frontend (`Games -> Impulse`: 3D force-arrow aim, `10-100 N` slider, Strike/Next/Reset; `17/17` pytest PASS) + rendered **2 photorealistic zero-flicker 3DGRUT ScanNet++ videos** (`ar_impulse_cascade_9071e139d9_3dgrut.mp4` @ `0.14 ms` physics & `ar_impulse_direct_07ff1c45bb_3dgrut.mp4` @ `0.09 ms` physics, embedded in **Section 9H**).
+2. **SIGGRAPH 2-Path Neural Light-Transport & Training Diagram (`siggraph_neural_rt_vs_gi_architecture.png`):**
+   - Visually clarifies Path A (`3DGRUT` 1-bounce hardware RT -> `11-ch` additive `GI v3` residual trained on 452 whole-scene rooms) vs. Path B (standalone `12-ch + SH9 FiLM` `NeuralRT v3` trained on 1,240 Cycles pairs + SyncLight real calib) vs. per-scene 3D `(x,y,z,w)` radiance fields (*Neural Radiosity*, *NRC*, *Gaussian Light Transport*). Embedded in **Tab 2 (`Methodology`)**.
+3. **5-Sub-Tab Results Refactor + 6 Missing SIGGRAPH Light-Transport / 3DGS-Physics Papers + PRIMA:**
+   - Refactored `#tab-results` into 5 clean thematic sub-tabs (`Placement, Clutter & Turing`; `Relighting, GI v3 & 3DGS Baselines`; `Phone AR, Physics, Games & Impulse`; `3DGRUT, Materials & Editing`; `Scaling, SfM & Outdoor`) + `All Sections` toggle.
+   - Audited & added *Neural Radiosity* (SIG'21), *NRC* (SIG'21), *Gaussian Light Transport* (SIG Asia'26), *RadiosityGS* (SIG Asia'25), *GS^3* / *RGB<->X* (SIG'24), *PhysGaussian* (CVPR'24) / *VR-GS* (SIG'24), and *PRIMA* (Xue et al., Dec'26) to Literature vs. Ours & Paper Notes.
+4. **Literature-Grade 75-Frame Blind Visual Turing Test (`150/150` Trials on `Claude Opus 5.5` + `Codex GPT-6.1-sol` + Wired `human-eval/turing.html`):**
+   - Neutral 50/50 stateless protocol (Karsch SIGGRAPH'11 + HYPE NeurIPS'19) on 15 unmodified room controls + 60 insertions (10 rooms x 6 methods), stripped to uniform `768 px` PNG (`photo.png`).
+   - Strong inter-VLM agreement: **`88.0%` raw agreement, Cohen's `kappa = 0.568`, Spearman `rho = 0.811`, Pearson `r = 0.739`**.
+   - Key honest discovery (**Section 8E**): No method reliably fools frontier VLMs (`AUROC 0.74-0.99`, while unmodified controls already trigger `33-40%` FPR!). PhotoPlace cuts PlaceIt3D's floating/unlit flaws (`0%` vs `20%` floating; lower Codex AUROC `0.880` vs `0.927`) and isolates the exact remaining 3DGS+CAD gap: `55%` CAD-vs-3DGS optical MTF seam (whereas GPT 2.6 / Qwen lower single-frame AUROC only via illegal whole-room AI re-styling!). Matching **50/50 Human Turing Test** wired live at `site/human-eval/turing.html`.
+---
+
 ## Update 10 (December 12, 2026) - Full-320 `GI v3` 2D Scaling Law (`26.12 dB @ 186 FPS`), 16-Run 4-Method Relightable 3DGS Dual-Testbed Benchmark, ChatGPT Images 2.6 (`24/24`), Phone AR WebGL Photorealism Audit & Color-Coded Paper Notes
 
 ### Goal

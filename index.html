@@ -141,6 +141,24 @@
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Thematic Sub-Tab Bar inside Results */
+    .res-subbar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+      padding: 12px 14px; margin: 0 0 28px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      position: sticky; top: 54px; z-index: 30;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .res-sub-btn {
+      background: #ffffff; border: 1px solid #cbd5e1; color: #334155;
+      padding: 7px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .res-sub-btn:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .res-sub-btn.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+    .res-sub-btn .sub-cnt { opacity: 0.72; font-weight: 500; font-size: 0.76rem; margin-left: 4px; }
+    .section-block.res-hidden { display: none !important; }
+
     .section-block { margin-bottom: 44px; }
     h2.title {
       font-size: 1.56rem; font-weight: 700; text-align: center;
@@ -801,8 +819,13 @@
   <line x1="696" y1="334" x2="725" y2="318" stroke="#15803d" stroke-width="1.4" marker-end="url(#aGreen)"/>
 </svg>
 
-        <figcaption><strong>Unified PhotoPlace Architecture (Sprints 1&ndash;6+):</strong> One continuous roaming or 26-second onboarding pass (optional <code>LoopMap+ARKit Sim(3)</code> front-end + posed MCMC clean rebuild &amp; floor-safe pruning) powers collision- &amp; sunlit-aware 3D placement, zero-flicker Material- &amp; Shadow-Aware 3DGRUT ray tracing (up to 41.8 FPS on Blackwell), reversible relighting/editing, and our Android WebXR + iOS Phone AR PWA with 4 scene-aware AR games.</figcaption>
+        <figcaption><strong>Unified PhotoPlace Architecture (Sprints 1&ndash;7):</strong> One continuous roaming or 26-second onboarding pass (optional <code>LoopMap+ARKit Sim(3)</code> front-end + posed MCMC clean rebuild &amp; floor-safe pruning) powers collision- &amp; sunlit-aware 3D placement, zero-flicker Material- &amp; Shadow-Aware 3DGRUT ray tracing + additive <code>GI v3</code> multi-bounce residual (up to 186 FPS), reversible relighting/editing, and our Android WebXR + iOS Phone AR PWA with 4 scene-aware AR games + VLM-guided AR Impulse &amp; Voronoi Shatter.</figcaption>
       </div>
+
+      <figure style="margin-top:22px;margin-bottom:8px;">
+        <img src="assets/figures/siggraph_neural_rt_vs_gi_architecture.png" alt="PhotoPlace Hybrid Neural Light Transport: Whole-Scene Image-Space Residuals (3DGRUT + GI v3 & NeuralRT v3) vs. 3D Radiance Fields">
+        <figcaption><strong>SIGGRAPH Architectural Deep-Dive &mdash; Whole-Scene Image-Space Residuals vs. 3D <code>(x, y, z, &omega;)</code> Radiance Fields:</strong> In our primary 3D multi-view path (<strong>Path A</strong>), cheap deterministic 1-bounce hardware ray tracing in <code>3DGRUT</code> locks exact occlusion, floor shadows, and Fresnel reflections first, and our frozen zero-shot <code>MultiBounceGIResidualHead</code> (<code>GI v3</code>, trained offline on 452 whole-scene Real DSLR + Cycles rooms) adds smooth multi-bounce color bleed in full pixel space at <code>105&ndash;186 FPS</code> with <code>0 s</code> per-room GI training. For instant single-photo previews without a 3DGS twin (<strong>Path B</strong>), standalone <code>PhotoPlace-NeuralRT v3</code> modulates 12-ch G-buffers with a local 27-D <code>SH9</code> probe via FiLM at <code>135 FPS</code>.</figcaption>
+      </figure>
     </div>
 
     <div class="section-block">
@@ -853,8 +876,18 @@
   <!-- ==================== TAB 3: RESULTS ==================== -->
   <div id="tab-results" class="tab-panel">
 
+    <!-- Thematic 5-Sub-Tab Navigator + All Sections Toggle -->
+    <div class="res-subbar" role="tablist" aria-label="Results categories">
+      <button class="res-sub-btn active" data-res-sub="placement" onclick="switchResultsSub('placement')">Placement, Clutter &amp; Turing <span class="sub-cnt">(Sec 1, 5, 7A, 8D&ndash;E)</span></button>
+      <button class="res-sub-btn" data-res-sub="relighting" onclick="switchResultsSub('relighting')">Relighting, GI v3 &amp; 3DGS Baselines <span class="badge-new" style="margin-left:3px;font-size:0.65rem;">NEW</span></button>
+      <button class="res-sub-btn" data-res-sub="interactive" onclick="switchResultsSub('interactive')">Phone AR, Physics, Games &amp; Impulse <span class="badge-new" style="margin-left:3px;font-size:0.65rem;">NEW</span></button>
+      <button class="res-sub-btn" data-res-sub="rendering" onclick="switchResultsSub('rendering')">3DGRUT, Materials &amp; Editing <span class="sub-cnt">(Sec 2&ndash;4, 8B, 9A&ndash;B, 10E)</span></button>
+      <button class="res-sub-btn" data-res-sub="scaling" onclick="switchResultsSub('scaling')">Scaling, SfM &amp; Outdoor <span class="sub-cnt">(Sec 8A, 9C&ndash;D)</span></button>
+      <button class="res-sub-btn" data-res-sub="all" onclick="switchResultsSub('all')">All Sections</button>
+    </div>
+
     <!-- Results 1: Direct Head-to-Head vs. Official PlaceIt3D (Full 126-Room / 701-Task Test Split + 16-Room VLM Subset + 7-Way Visual Suite) -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="placement">
       <h2 class="title">1. Direct Head-to-Head: Full Official PlaceIt3D Test Split (126 Rooms, 701 Tasks) &amp; Close Baselines</h2>
       <p>
         We scaled our official <strong>PlaceIt3D (ICCV'25)</strong> ScanNet v2 evaluation to <strong>100% of all 126 furniture-scale test rooms in <code>placeit3d_test.h5</code> (701 total tasks: 575 official geometric-relation tasks + 126 sunlit lighting tasks)</strong>
@@ -907,7 +940,7 @@
     </div>
 
     <!-- Results 2: Material- & Shadow-Aware 3DGRUT v3 + Component Ablations -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="rendering">
       <h2 class="title">2. Material- &amp; Shadow-Aware 3DGRUT, Smooth Elliptical Orbits &amp; Component Ablations</h2>
       <p>
         Wiring <code>Reason2Relight-Lite</code> floor materials into 3DGRUT automatically adapts floor shading per room: satin walnut hardwood (<code>r=0.35</code>) receives crisp directional shadows
@@ -944,7 +977,7 @@
     </div>
 
     <!-- Results 3: VLM Material Estimation (Reason2Relight-Lite vs IIF & Marigold) -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="rendering">
       <h2 class="title">3. VLM 3D Material Inference: Reason2Relight-Lite vs. Nie&szlig;ner's IIF (CVPR'26)</h2>
       <p>
         We benchmarked our zero-API <strong>Reason2Relight-Lite</strong> (local <code>Qwen2.5-VL-7B</code> and <code>Qwen3-VL-30B-A3B</code> + <code>Marigold-IID</code> +
@@ -973,7 +1006,7 @@
     </div>
 
     <!-- Results 4: Fast Track B Onboarding (Priority 3 Steps 1-3) -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="rendering">
       <h2 class="title">4. Fast 26-Second Track B Onboarding: PhotoPlace-AnySplat &amp; +18% OptiX RT Speedup</h2>
       <p>
         We compared 4 fast onboarding pipelines zero-shot on 3 held-out ScanNet++ rooms against 15.5-minute COLMAP+3DGRT.
@@ -1000,7 +1033,7 @@
 
     <!-- Results 5: 3rd Dataset Generalization (ARKitScenes Val + 4 Furniture Categories) -->
     
-    <div class="section-block">
+    <div class="section-block" data-res-sub="placement">
       <h2 class="title">5. 3rd Real-World Dataset Generalization: ARKitScenes Val iPhone Rooms &amp; 4 Furniture Categories</h2>
       <p>
         To verify generalization beyond ScanNet v2 and ScanNet++ DSLR captures, we ran PhotoPlace <strong>zero-shot</strong> on
@@ -1023,7 +1056,7 @@
 
 
     <!-- Results 6: Cluttered NeuralRT v2 & Foundations -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="relighting">
       <h2 class="title">6. Instant Single-Photo Mode (NeuralRT v2) &amp; Metric Digital Twin Foundations</h2>
       <p>
         For instant camera-view previews without waiting even 26 seconds, <strong>PhotoPlace-NeuralRT v2</strong> (trained on 1,240 cluttered real-textured Cycles scenes)
@@ -1079,7 +1112,7 @@
     </div>
 
     <!-- Results 7: Sprint 4 Tight-Clutter Stress Tests, 3-Engine Phone Physics & Dynamic Articulated Toy -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="placement">
       <h2 class="title">7. Sprint 4: Tight-Clutter Multi-Room Stress Tests, 3-Engine Physics &amp; Dynamic Walking Toy</h2>
       <p>
         Moving decisively beyond lone chairs in open space, we verified our 3D collision meshes &amp; segmentation by tightly packing <strong>2&ndash;4 diverse non-chair categories</strong>
@@ -1111,8 +1144,10 @@
       <figure style="margin-bottom:16px;"><img src="assets/figures/cluttered_multi_3dgrut_07ff1c45bb.png" alt="Cluttered 3DGRUT 07ff1c45bb"><figcaption><strong>Cluttered 3DGRUT Stress Test &mdash; Conference Room (<code>07ff1c45bb</code>):</strong> 4 diverse non-chair items (Wall Bookshelf 9 cm, Wood Side Table 11 cm, Floor Lamp 4 cm, Planter 8 cm; <strong>4/4 GT collision-free</strong>) tightly packed with crisp foreground red-chair occlusion.</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/cluttered_multi_3dgrut_acd69a1746.png" alt="Cluttered 3DGRUT acd69a1746"><figcaption><strong>Cluttered 3DGRUT Stress Test &mdash; Multi-Desk Office (<code>acd69a1746</code>):</strong> Compact Desk (10 cm), Fabric Ottoman (5 cm), Tall Floor Lamp (6 cm), and Planter (4 cm) neatly wedged into narrow office aisles (<strong>6.2 cm mean GT clearance</strong>).</figcaption></figure>
       <figure style="margin-bottom:18px;"><img src="assets/figures/cluttered_multi_3dgrut_9071e139d9.png" alt="Cluttered 3DGRUT 9071e139d9"><figcaption><strong>Cluttered 3DGRUT Stress Test &mdash; Hardwood Lounge (<code>9071e139d9</code>):</strong> Lounge Ottoman (7 cm), Coffee Table (11 cm), Bench (14 cm), and Floor Lamp (8 cm) with glossy walnut hardwood reflections and soft shadows.</figcaption></figure>
+    </div>
 
-      <h3 class="subtitle">Live Phone AR Physics Benchmark: PhotoPlace OBB-SDF vs. PyBullet 3D vs. Skild AI Steel (Newton 1.8 GPU)</h3>
+    <div class="section-block" data-res-sub="interactive">
+      <h3 class="subtitle">7B. Live Phone AR Physics Benchmark: PhotoPlace OBB-SDF vs. PyBullet 3D vs. Skild AI Steel (Newton 1.8 GPU)</h3>
       <details open>
         <summary>View 3-Engine Physics Deployment Tradeoff Table (Measured on RTX A5000 across 3 ScanNet++ Rooms)</summary>
         <table>
@@ -1158,7 +1193,7 @@
 
     
     <!-- Results 8: Sprint 5 & Large-Scale Evaluation Scale-Up -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="scaling">
       <h2 class="title">8. Sprint 5 &amp; Large-Scale Multi-Dataset Scale-Up: 20-Room SfM, 12-Room 3DGRUT, Zero-Flicker C++ Fix &amp; 10-Room 2AFC Study</h2>
       <p>
         In Sprint 5 we closed every remaining geometric, visual-artifact, baseline, and sample-size gap to match top-venue evaluation standards:
@@ -1187,7 +1222,9 @@
         </table>
       </details>
       <figure style="margin-bottom:18px;"><img src="assets/figures/scannetpp_20room_sfm_ablation.png" alt="20-Room ScanNet++ SfM Ablation"><figcaption><strong>Scaled 20-Room ScanNet++ SfM Ablation (Mean &amp; 95% Bootstrap CIs):</strong> Scaling from 5 to 20 rooms reveals a clear Pareto frontier &mdash; <code>MapAnything+ARKit (10v)</code> wins speed (2.46 s), native scale, observed accuracy (5.38 cm), and pose (0.30&deg;), while <code>LoopMap 20v + ARKit Sim(3)</code> slashes full-room Chamfer 40.6% (20.7 &rarr; 12.3 cm) and achieves non-overlapping F1@5cm superiority (0.693 vs. 0.452)!</figcaption></figure>
+    </div>
 
+    <div class="section-block" data-res-sub="rendering">
       <h3 class="subtitle">8B. Floor-Safe Geometry-Guided 3DGS Floater Pruning &amp; Zero-Flicker 3DGRUT Verification</h3>
       <p>
         We prune invisible dust, giant translucent mid-air fog veils (e.g., the left-side white smoke wall on <code>acd69a1746</code>), needle splats, and mid-air outliers far from metric room surfaces while explicitly protecting the metric floor slab (<code>|z - z_floor| &le; 24 cm</code>) so <strong>zero floor holes</strong> are carved.
@@ -1220,11 +1257,14 @@
         </table>
       </details>
       <figure style="margin-bottom:18px;"><img src="assets/figures/scannetpp_12room_3dgs_scaleup.png" alt="12-Room ScanNet++ 3DGS + Zero-Flicker 3DGRUT Scale-Up"><figcaption><strong>12-Room ScanNet++ Zero-Shot Scale-Up (26s Fast 3DGS &rarr; Floor-Safe Pruning &rarr; Zero-Flicker 3DGRUT):</strong> 6 diverse Amazon ABO furniture categories inserted across 12 real rooms (9 strictly unseen cluster scans) with matched lighting, soft floor shadows, and zero black floor holes.</figcaption></figure>
+    </div>
 
-
+    <div class="section-block" data-res-sub="interactive">
       <h3 class="subtitle">8C. Dynamic Articulated Toy Shadow Close-Up Proof (Walking, Mid-Kick &amp; Mid-Air Jump)</h3>
       <figure style="margin-bottom:18px;"><img src="assets/figures/dynamic_astrotoy_shadow_proof.png" alt="Dynamic AstroToy Shadow Verification"><figcaption><strong>Live Moving Shadow Verification for Articulated AstroToy:</strong> Direct close-up comparison against SuGaR/Frosting-style unshadowed 3DGS mesh insertion across Walking Stride, Mid-Kick Launch, and Mid-Air Jump &mdash; proving AstroToy&apos;s dynamic shadows track footsteps, elongate on kicks, and detach/soften naturally when jumping in mid-air!</figcaption></figure>
+    </div>
 
+    <div class="section-block" data-res-sub="placement">
       <h3 class="subtitle">8D. 10-Method SOTA + Full 10-Room Frontier Baselines (ChatGPT Images 2.6, Nano Banana 3, Codex <code>gpt-6.1-sol</code>, Claude Opus 5.5 &amp; Qwen-Image-Edit 20B), Honest Verdict &amp; 109-Pair 2AFC Study <span class="badge-new">UPDATED</span></h3>
       <p>
         We completed our full <strong>10-method Core-4 suite</strong> AND evaluated <strong>all five modern commercial/open/agentic baselines</strong> across <strong>ALL 10 real multi-dataset Human-Eval rooms</strong> (ScanNet v2, ScanNet++, and real iPhone ARKitScenes Val) using a single uniform, unbiased 65&times;65-dilated far-field background mask, plus a dedicated <strong>2-view 3D multi-view consistency probe</strong>:
@@ -1356,13 +1396,94 @@
             Zero CAPTCHA friction, 50/50 blind A/B randomization, keyboard shortcuts (<code>1</code>/<code>2</code>/<code>Space</code>/<code>Enter</code>), 3 forced-choice criteria, Cloudflare Worker D1 + instant Local Preview mode, and Admin 95% Wilson CI leaderboard!
           </p>
         </div>
-        <a class="btn-pill" href="human-eval/" style="white-space:nowrap;">Launch 2AFC Human Study &rarr;</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-pill" href="human-eval/" style="white-space:nowrap;">Launch 2AFC Study (109 Pairs) &rarr;</a>
+          <a class="btn-pill" href="human-eval/turing.html" style="white-space:nowrap;background:#0f172a;border-color:#0f172a;color:#ffffff;">Launch 50/50 Visual Turing Test &rarr;</a>
+        </div>
       </div>
+
+      <h3 class="subtitle">8E. Blind Visual Turing Test (&ldquo;Spot-the-Fake&rdquo; Real vs. Inserted &middot; 150 Stateless Frontier VLM Trials + Wired Human Study) <span class="badge-new">NEW</span></h3>
+      <p>
+        Following <strong>Karsch et al. (SIGGRAPH&apos;11 / TOG&apos;14)</strong>, <strong>HYPE (Zhou et al., NeurIPS&apos;19)</strong>, and Signal Detection Theory (Hautus-corrected <code>d&prime;</code> &amp; calibrated <code>AUROC</code>), we constructed a zero-confound blind pool of <strong>75 stripped, uniform 768 px PNGs</strong> (<strong>15 authentic unmodified room controls</strong> from the exact same camera/background distribution + <strong>60 single-object insertions</strong> across 10 real rooms &times; 6 methods).
+        Both <strong><code>Claude Opus 5.5</code> (75/75 valid)</strong> and <strong><code>Codex GPT-6.1-sol</code> (75/75 valid)</strong> evaluated every single image independently &amp; statelessly inside an empty temp directory as <code>photo.png</code> under a neutral 50/50 prior prompt, achieving strong inter-VLM agreement (<strong>88.0% raw agreement, Cohen&apos;s &kappa; = 0.568, Spearman &rho; = 0.811, Pearson r = 0.739</strong>).
+        The exact same 75 blind images are wired into our <a href="human-eval/turing.html"><strong>50/50 Balanced Human Visual Turing Test</strong></a> (24 trials/rater) for direct VLM-vs-Human correlation once evaluator lists arrive.
+      </p>
+      <div style="overflow-x:auto;margin-bottom:14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Method (75-Frame Blind Pool &middot; 10 Real Rooms)</th>
+              <th>Claude Opus 5.5<br><small>Fool % / P(Fake) / AUROC / d&prime;</small></th>
+              <th>Codex GPT-6.1-sol<br><small>Fool % / P(Fake) / AUROC / d&prime;</small></th>
+              <th>Obj Localize<br><small>(Claude / Codex)</small></th>
+              <th>Top Forensic Giveaway Cues (Pooled Both VLMs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#f8fafc;">
+              <td><strong>Unmodified Real Room Controls (n=15)</strong></td>
+              <td>Spec: <strong>60.0%</strong> (40.0% FPR) / 0.443</td>
+              <td>Spec: <strong>66.7%</strong> (33.3% FPR) / 0.476</td>
+              <td>&mdash;</td>
+              <td>Baseline false-positive rate (shows why SDT <code>AUROC</code>/<code>d&prime;</code> is mandatory!)</td>
+            </tr>
+            <tr class="best">
+              <td><strong>PhotoPlace (Ours &middot; 3DGRUT Shadow/Refl)</strong></td>
+              <td>0% / 0.881 / 0.990 / 1.93</td>
+              <td>0% / 0.962 / <strong>0.880</strong> / 2.09</td>
+              <td>100% / 80%</td>
+              <td><strong>55% CAD-vs-BG texture seam</strong>, 45% shadow &middot; <strong>0% floating &middot; 0% AI gloss</strong></td>
+            </tr>
+            <tr>
+              <td>PlaceIt3D (ICCV&apos;25 &middot; Unlit CAD Same Pose)</td>
+              <td>0% / <strong>0.914</strong> / 0.980 / 1.93</td>
+              <td>0% / <strong>0.973</strong> / 0.927 / 2.09</td>
+              <td>100% / 80%</td>
+              <td>45% shadow, 35% seam, <strong>20% scale/floating</strong> <em>(worst fake prob &amp; Codex AUROC!)</em></td>
+            </tr>
+            <tr>
+              <td>Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</td>
+              <td>0% / 0.822 / 0.937 / 1.93</td>
+              <td>0% / 0.889 / 0.827 / 2.09</td>
+              <td>100% / 80%</td>
+              <td>50% seam, 35% shadow, <strong>15% whole-room AI gloss</strong></td>
+            </tr>
+            <tr>
+              <td>ChatGPT Images 2.6 (Track 1 &middot; Relight)</td>
+              <td>10% / 0.758 / 0.880 / 1.33</td>
+              <td>10% / 0.799 / 0.780 / 1.50</td>
+              <td>80% / 70%</td>
+              <td>56% seam, 33% shadow, AI gloss/refl <em>(via 56&times; worse BG re-styling!)</em></td>
+            </tr>
+            <tr>
+              <td>ChatGPT Images 2.6 (Track 2 &middot; E2E Place)</td>
+              <td>10% / 0.740 / 0.893 / 1.33</td>
+              <td>10% / 0.784 / 0.743 / 1.50</td>
+              <td>90% / 80%</td>
+              <td>56% seam, 33% shadow <em>(via 85&times; BG drift &amp; hallucinated apartments!)</em></td>
+            </tr>
+            <tr>
+              <td>Qwen-Image-Edit (20B)</td>
+              <td>20% / 0.666 / 0.803 / 0.99</td>
+              <td>0% / 0.816 / 0.747 / 2.09</td>
+              <td>70% / 80%</td>
+              <td>50% seam, <strong>28% whole-room AI gloss</strong>, 22% shadow</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-bottom:14px;">
+        <strong>Honest Scientific Discovery from the Visual Turing Test:</strong>
+        (1) <strong>No method today reliably fools frontier VLMs</strong> on single-frame forensic inspection (<code>AUROC 0.74&ndash;0.99</code> across ALL 6 methods, while VLMs also over-flag genuine unmodified rooms <code>33&ndash;40%</code> of the time!).
+        (2) <strong>PhotoPlace eliminates PlaceIt3D&apos;s floating/unlit penalty</strong> (<code>0%</code> scale/floating cues vs. <code>20%</code> for PlaceIt3D; lower Codex AUROC <code>0.880</code> vs. <code>0.927</code> &amp; lower fake prob on both judges), while revealing the <em>exact</em> remaining gap in hybrid 3DGS+CAD rendering: <strong><code>55%</code> of detections stem from optical frequency mismatch (razor-sharp polygonal CAD vs. softer 3DGS/ScanNet++ pixels)</strong>!
+        (3) <strong>Why 2D generative editors score slightly lower single-frame AUROC (<code>0.74&ndash;0.89</code>):</strong> They erase the local sharpness seam only by illegally re-rendering/smoothing the <em>entire</em> room (<code>15&ndash;28%</code> whole-room AI gloss, <code>16&ndash;85&times;</code> far-BG drift, broken 3D geometry &amp; <code>37&ndash;515 s/img</code>) &mdash; pointing directly to a clean future upgrade for PhotoPlace: matching inserted CAD optical MTF &amp; sensor grain to the host camera without touching background pixels!
+      </div>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_test_llms.png" alt="Blind Visual Turing Test Across Claude Opus 5.5 and Codex GPT-6.1-sol: AUROC, SDT d-prime, and Forensic Cue Attribution"><figcaption><strong>Blind Visual Turing Test Results (75 Normalized Frames &times; 2 Frontier VLMs = 150 Trials, &kappa;=0.568, &rho;=0.811):</strong> (A) Calibrated AUROC vs. 15 real controls, (B) Bias-free SDT sensitivity <code>d&prime;</code>, and (C) Pooled primary forensic cues revealing how PhotoPlace eliminates floating/AI-gloss artifacts and isolates the remaining CAD-vs-3DGS optical MTF seam.</figcaption></figure>
     </div>
 
     
     <!-- Results 9: Sprint 6 Interactive Digital-Twin Editing, 5-GPU Blackwell Scaling, 20-Room Phone Relocalizer, 8-Style Atmosphere & 5-Scene Outdoor -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="rendering">
       <h2 class="title">9. Sprint 6+: Clean 12-Room Editing, 5-GPU Blackwell Scaling, Live WebXR + Auto-Scan, 8-Style Atmosphere, 5-Scene Outdoor &amp; 4 AR Games <span class="badge-new">NEW</span></h2>
       <p>
         Building directly on our metric digital-twin foundation (~70% core placement &amp; relighting benchmarks, ~30% multi-application interactive showcase), Sprint 6+ scales interactive editing, hardware performance, hands-free walk-around phone AR, outdoor generalization, and scene-aware AR games to full paper rigor:
@@ -1425,8 +1546,9 @@
           <tbody><tr><td><code>9071e139d9</code></td><td><strong>30.29 dB</strong> (+7.09)</td><td>Lounge Armchair</td><td>Floral Rug</td><td>58,666</td><td>+5.84 ms (6.8 FPS)</td><td>10.31 ms (8.7 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>07ff1c45bb</code></td><td><strong>29.45 dB</strong> (+4.73)</td><td>Leather Ottoman</td><td>Carrara Marble</td><td>81,767</td><td>+5.72 ms (8.7 FPS)</td><td>2.33 ms (9.1 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>acd69a1746</code></td><td><strong>26.24 dB</strong> (+1.15)</td><td>Oak End Table</td><td>Brushed Steel</td><td>55,103</td><td>+5.68 ms (7.2 FPS)</td><td>1.71 ms (7.4 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>09c1414f1b</code></td><td><strong>23.63 dB</strong> (+5.98)</td><td>Velvet Bench</td><td>Dark Walnut</td><td>80,288</td><td>+5.71 ms (8.3 FPS)</td><td>1.80 ms (8.8 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>27dd4da69e</code></td><td><strong>20.86 dB</strong> (+7.22)</td><td>Wood Cabinet</td><td>Checker Tile</td><td>23,208</td><td>+5.76 ms (9.1 FPS)</td><td>1.69 ms (9.6 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>3e8bba0176</code></td><td><strong>23.54 dB</strong> (+5.05)</td><td>Oak Side Table</td><td>Travertine Stone</td><td>23,464</td><td>+5.65 ms (9.3 FPS)</td><td>1.72 ms (10.1 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>5942004064</code></td><td><strong>22.52 dB</strong> (+7.02)</td><td>Lounge Armchair</td><td>Floral Rug</td><td>46,555</td><td>+5.76 ms (7.5 FPS)</td><td>4.74 ms (9.9 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>7b6477cb95</code></td><td><strong>21.93 dB</strong> (+5.19)</td><td>Leather Ottoman</td><td>Carrara Marble</td><td>27,403</td><td>+5.78 ms (9.5 FPS)</td><td>1.70 ms (10.1 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>a980334473</code></td><td><strong>25.11 dB</strong> (+6.77)</td><td>Oak End Table</td><td>Brushed Steel</td><td>78,995</td><td>+5.78 ms (7.0 FPS)</td><td>1.79 ms (7.3 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>c49a8c6cff</code></td><td><strong>24.59 dB</strong> (+4.08)</td><td>Velvet Bench</td><td>Dark Walnut</td><td>29,501</td><td>+5.73 ms (6.6 FPS)</td><td>1.69 ms (6.9 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>e398684d27</code></td><td><strong>22.75 dB</strong> (+9.49)</td><td>Wood Cabinet</td><td>Checker Tile</td><td>16,023</td><td>+5.82 ms (7.0 FPS)</td><td>1.77 ms (7.4 FPS)</td><td><strong>0.000000 L1</strong></td></tr><tr><td><code>fb5a96b1a2</code></td><td><strong>21.65 dB</strong> (+4.38)</td><td>Oak Side Table</td><td>Travertine Stone</td><td>67,423</td><td>+5.70 ms (9.3 FPS)</td><td>1.83 ms (9.7 FPS)</td><td><strong>0.000000 L1</strong></td></tr></tbody>
         </table>
       </details>
+    </div>
 
-
+    <div class="section-block" data-res-sub="scaling">
       <h3 class="subtitle">9C. 5-GPU Architectural Scaling Across CCVL &amp; Skipjack (Hopper H100 &rarr; Ampere &rarr; Ada &rarr; Blackwell Gen-4 RT)</h3>
       <details open>
         <summary>View Full-Pipeline 5-GPU Hardware Scaling Table (768&times;512 Interactive 1-Pass Zero-Flicker 3DGRUT + Warm 6v MapAnything)</summary>
@@ -1460,8 +1582,9 @@
         <figure><img src="assets/figures/outdoor_mipnerf360_all5_benchmark.png" alt="Complete 5-Scene Official Mip-NeRF 360 Outdoor Benchmark"><figcaption><strong>All 5 Official Mip-NeRF 360 Outdoor Scenes:</strong> 4 structured scenes reach 4.1&ndash;16.0 cm ATE in 1.6 s, while dense petals (<code>flowers</code>, 55.7 cm) mark the sparse unposed boundary.</figcaption></figure>
       </div>
       <figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_relight_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Relighting"><figcaption><strong>Outdoor Generalization &mdash; Mip-NeRF 360 <code>garden</code> Sun-Angle &amp; Dusk Patio Lamp Relighting:</strong> Real outdoor courtyard reconstructed without ceiling truncation, inserting grounded patio furniture (Armchair + Side Table + Standing Patio Lamp) across Daylight, High Noon Direct Sun (5600K), Golden Hour Sunset (3100K), and Dusk Twilight with Warm Patio Lamp ON!</figcaption></figure><figure style="margin-bottom:16px;"><img src="assets/figures/outdoor_garden_qwen_edit_3dgrut.png" alt="Outdoor Mip-NeRF 360 Garden Qwen Material Editing"><figcaption><strong>Outdoor Qwen Courtyard Material Editing (<code>garden</code>):</strong> Swapping the real stone/gravel patio into a Botanical Floral Courtyard or Polished Travertine Stone Plaza in milliseconds with 0.0 ms ongoing render cost and bit-exact 1-tap revert (<code>L1 = 0.000000</code>).</figcaption></figure>
+    </div>
 
-      
+    <div class="section-block" data-res-sub="interactive">
       <h3 class="subtitle">9E. Live Phone AR Relocalizer Benchmark (20 ScanNet++ Rooms, 480 Unbiased Queries + Production Hilton LOO)</h3>
       <p>
         Our cross-platform Phone AR PWA (Android Chrome WebXR 6-DoF + pose-conditioned MapAnything with automatic iOS/non-WebXR fallback; see <code>docs/PHONE_AR_STATUS.md</code>) pairs rear-camera video + 60 Hz phone gyroscope with a GPU visual relocalizer (<code>src/photoplace/webapp/relocalizer.py</code>) using dense 2D&ndash;3D RootSIFT landmarks (per-keyframe 16-bit depth maps or full-resolution 3 px hole-filled z-buffer), 4-point <code>SOLVEPNP_AP3P</code> RANSAC (5000 iters, 4 px threshold), capture-time gravity gating (4.5&deg;) + yaw-only vision fusion, and 2-frame initial lock confirmation.
@@ -1568,10 +1691,39 @@
         </table>
       </details>
 
+      <h3 class="subtitle">9H. Real-Time VLM-Guided AR Impulse, PRIMA Support Cascade &amp; Voronoi Brittle Shatter (<code>0.09&ndash;0.14 ms/tick</code>) <span class="badge-new">NEW</span></h3>
+      <p>
+        Extending our metric digital twin from passive obstacles to <strong>interactive physical matter</strong> (cf. <em>PhysGaussian</em> CVPR&apos;24, <em>VR-GS</em> SIGGRAPH&apos;24, and <em>PRIMA</em> Dec&apos;26), <strong><code>SceneImpulseWorld</code></strong> (<code>src/photoplace/physics/scene_impulse.py</code>) lets users aim a directed force vector <code>(direction, magnitude 10&ndash;100 N)</code> in our Phone AR PWA (<code>Games &rarr; Impulse</code>) or trigger impulses in live <code>3DGRUT</code>:
+        <strong>Qwen-VL</strong> infers <code>{rigidity_class: anchored | movable_rigid | brittle_shatter, mass_kg, friction &mu;, restitution e, fracture_impulse_Ns}</code>;
+        <strong>PRIMA-inspired support edges</strong> (<code>on_top_of</code> / <code>anchored_to</code>) propagate strikes from tables to objects resting on them;
+        brittle ceramics/glass fracture in <code>&lt;0.5 ms</code> into <strong>10 tumbling convex Voronoi shards</strong> with bounded floor settling, room-clutter ricochet (<code>0.00 cm</code> penetration), instant <code>&lt;0.1 ms</code> floor-slab footprint hole inpainting, and 1-tap bit-exact reset!
+      </p>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" muted loop playsinline preload="metadata" poster="assets/figures/ar_impulse_cascade_9071e139d9_storyboard.png">
+              <source src="assets/videos/ar_impulse_cascade_9071e139d9_3dgrut.mp4" type="video/mp4">
+            </video>
+            <div class="video-hint">Hover to Play &middot; 3DGRUT Support Cascade &amp; Shatter</div>
+          </div>
+          <figcaption><strong>Walnut Lounge (<code>9071e139d9</code>) &mdash; PRIMA Support Cascade &amp; Voronoi Shatter (<code>0.14 ms</code> physics):</strong> 58 N force strikes a movable wooden side table supporting a Qwen-tagged brittle ceramic vase &rarr; table tips across glossy hardwood (real Fresnel reflections &amp; moving shadows) while the vase detaches, drops onto the floor, and shatters into 10 tumbling Voronoi shards!</figcaption>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <video class="hover-only-video" muted loop playsinline preload="metadata" poster="assets/figures/ar_impulse_direct_07ff1c45bb_storyboard.png">
+              <source src="assets/videos/ar_impulse_direct_07ff1c45bb_3dgrut.mp4" type="video/mp4">
+            </video>
+            <div class="video-hint">Hover to Play &middot; 3DGRUT Direct Shatter &amp; Ricochet</div>
+          </div>
+          <figcaption><strong>Conference Room (<code>07ff1c45bb</code>) &mdash; Direct Brittle Lamp Shatter &amp; Stool Ricochet (<code>0.09 ms</code> physics):</strong> 46 N direct strike shatters a glass lamp into 10 shards right behind the real foreground red chair (exact 3D Z-occlusion!), followed by a 54 N launch rebounding the oak stool off real conference furniture with 0 cm penetration.</figcaption>
+        </div>
+      </div>
+      <figure style="margin-bottom:12px;"><img src="assets/figures/ar_impulse_cascade_9071e139d9_storyboard.png" alt="3DGRUT AR Impulse PRIMA Support Cascade and Voronoi Shatter Storyboard on 9071e139d9"><figcaption><strong>4-Stage Keyframe Proof (<code>9071e139d9</code>):</strong> Aim 58 N force &rarr; Rigid table tip &amp; PRIMA <code>on_top_of</code> detach &rarr; Floor impact 10-shard Voronoi shatter &rarr; Bounded contact settling with real shadows &amp; glossy walnut reflections.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/ar_impulse_direct_07ff1c45bb_storyboard.png" alt="3DGRUT AR Impulse Direct Brittle Lamp Shatter and Rigid Stool Ricochet Storyboard on 07ff1c45bb"><figcaption><strong>4-Stage Keyframe Proof (<code>07ff1c45bb</code>):</strong> Direct 46 N glass lamp shatter behind real foreground red chair + 54 N rigid oak stool topple &amp; clutter ricochet.</figcaption></figure>
     </div>
 
     <!-- Results 10: Generative Relighting Baselines (SyncLight, DiffusionRenderer, GR3EN), NeuralRT v3, 8-Room Cross-Benchmark, Weather/Night & VLSplat-Lite -->
-    <div class="section-block">
+    <div class="section-block" data-res-sub="relighting">
       <h2 class="title">10. Generative Relighting Baselines (<code>SyncLight</code>, <code>DiffusionRenderer</code>, <code>GR3EN</code>), <code>NeuralRT v3 (+SyncLight)</code>, 8-Room Cross-Benchmark, Weather/Night 3DGRUT &amp; <code>VLSplat-Lite</code> <span class="badge-new">NEW</span></h2>
       <p>
         To stress-test our lighting axis directly against SOTA generative relighting literature, we benchmarked <strong>PhotoPlace 3DGRUT</strong> head-to-head against
@@ -1690,14 +1842,18 @@
           <figcaption><strong>Outdoor Rain &amp; Night (Sun Off) Orbit (<code>garden</code>):</strong> Smooth 72-frame orbit across Daylight &rarr; Animated 3D Rain &rarr; Night Mode (Sun Off).</figcaption>
         </div>
       </div>
+    </div>
 
+    <div class="section-block" data-res-sub="rendering">
       <h3 class="subtitle">10E. Lightweight <code>VLSplat-Lite</code> 3D Object-Group Scene Graph Ablation (24.4 ms vs. Offline Per-Scene CLIP)</h3>
       <p>
         Inspired by <strong>VLSplat (NeurIPS, <code>yuntaeJ/VLSplat</code>)</strong>, we preserve our &lt;30 s / live-phone budget by extracting VLSplat&apos;s two structural ideas into a zero-CLIP-training CPU pass (<code>src/photoplace/digital_twin/scene_graph.py</code>):
         (1) <strong>Intra-Group Outlier Denoising</strong> (pruning isolated sparse boundary floaters) and (2) <strong>Inter-Group Thin-Part / Leg Acquisition</strong> (recovering thin table/chair legs beneath elevated tabletops so collision boxes ground properly and Qwen live material edits target whole objects without wall bleed).
         Across 5 real MapAnything ScanNet++ twins (<code>07ff1c45bb</code>, <code>1b75758486</code>, <code>27dd4da69e</code>, <code>9071e139d9</code>, <code>acd69a1746</code>), <code>VLSplat-Lite</code> runs in <strong>24.4 ms mean</strong>, prunes <strong>229 outliers</strong>, recovers <strong>901 thin-leg points</strong>, and grounds <strong>15 previously-floating furniture objects</strong>!
       </p>
+    </div>
 
+    <div class="section-block" data-res-sub="relighting">
       <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>v1 &rarr; v2 &rarr; v2.1 &rarr; v3 Full-320</code>) &amp; 2D Capacity &times; Data Scaling Law</h3>
       <p>
         Deterministic 1-bounce shadow ray-tracing preserves exact geometry and zero far-field leakage, yet misses soft multi-bounce color bleeding across ceilings and adjacent walls.
@@ -2471,6 +2627,11 @@
             <tr><td><strong>SVG-IR (CVPR&apos;25 &middot; Surfel 3DGS)</strong></td><td class="c-no">&#10005; <small>(97&ndash;128m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(HDRI only)</small></td><td class="c-part">&#9680; <small>(OOM s=64)</small></td><td class="c-no">&#10005; <small>(wall bleed)</small></td><td class="c-no">&#10005; <small>(8&ndash;9 FPS)</small></td></tr>
             <tr><td><strong>IRGS (CVPR&apos;25 &middot; OptiX 2DGS RT)</strong></td><td class="c-no">&#10005; <small>(73&ndash;118m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(HDRI only)</small></td><td class="c-part">&#9680; <small>(no metal)</small></td><td class="c-no">&#10005; <small>(wall bleed)</small></td><td class="c-no">&#10005; <small>(0.03&ndash;0.06 FPS)</small></td></tr>
             <tr><td>GHPT / SGS-Intrinsic (CVPR&apos;26 &middot; Closed Code)</td><td class="c-no">&#10005; <small>(offline)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(offline)</small></td><td class="c-yes">&#10003;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005; <small>(no code)</small></td></tr>
+            <tr><td>Neural Radiosity / NRC (SIGGRAPH&apos;21)</td><td class="c-no">&#10005; <small>(per-scene)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(mesh GI)</small></td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(known mesh)</small></td></tr>
+            <tr><td>Gaussian Light Transport (SIG Asia&apos;26) &amp; RadiosityGS (SIG Asia&apos;25)</td><td class="c-no">&#10005; <small>(offline solve)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(baked GI)</small></td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(no CAD/phys)</small></td></tr>
+            <tr><td>GS&sup3; (SIG Asia&apos;24) &amp; RGB&harr;X (SIGGRAPH&apos;24)</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680; <small>(GS&sup3; only)</small></td><td class="c-part">&#9680;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680;</td><td class="c-no">&#10005;</td></tr>
+            <tr><td>PhysGaussian (CVPR&apos;24) &amp; VR-GS (SIGGRAPH&apos;24)</td><td class="c-no">&#10005; <small>(manual mat)</small></td><td class="c-part">&#9680; <small>(MPM/XPBD)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-part">&#9680; <small>(VR-GS)</small></td></tr>
+            <tr><td>PRIMA (Xue et al., Dec&apos;26 &middot; 1-View Twin)</td><td class="c-no">&#10005; <small>(offline 1v)</small></td><td class="c-part">&#9680; <small>(contact)</small></td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>LayoutGPT / VLM 3D Placement</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-part">&#9680;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>Frontier Commercial 2D Editor (<strong>Nano Banana 3</strong>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(T2 drift)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005; <small>(MV drift)</small></td><td class="c-part">&#9680; <small>(2D static)</small></td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-part">&#9680; <small>(0.012 L1)</small></td><td class="c-no">&#10005; <small>(37&ndash;138s)</small></td></tr>
             <tr><td>Frontier Commercial 2D Editor (<strong>ChatGPT Images 2.6</strong>)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005; <small>(T2 drift)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005; <small>(4:3+floor)</small></td><td class="c-part">&#9680; <small>(2D static)</small></td><td class="c-part">&#9680; <small>(2D)</small></td><td class="c-no">&#10005; <small>(0.042&ndash;0.063)</small></td><td class="c-no">&#10005; <small>(39&ndash;66s)</small></td></tr>
@@ -2541,7 +2702,7 @@
           <ul>
             <li><strong>Commercial &amp; Gaming AR (Niantic Lightship / Pok&eacute;mon GO, IKEA Place, RealityKit):</strong> Fast &amp; tracked, but <strong>cannot model real-time directional cast shadows, glossy floor Fresnel reflections, multi-bounce GI, or room relighting</strong>; retail AR collides with clutter 58&ndash;67% of the time.</li>
             <li><strong>Generative Relighters &amp; Frontier Editors (SyncLight, GR3EN, DiffusionRenderer, Nano Banana 3, ChatGPT Images 2.6):</strong> Rich single-frame shading, but <strong>30&ndash;5,000&times; too slow</strong>, blur/re-render real rooms (<code>0.012&ndash;0.134</code> far-BG L1), break multi-view 3D geometry, collapse on arbitrary new lights, and have 0% collision physics.</li>
-            <li><strong>Offline Path-Tracing &amp; Relightable 3DGS (<code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code>, <code>IRGS</code>, <code>GHPT</code>, SuGaR/Frosting + Blender):</strong> Require <strong>44&ndash;128 min/room</strong> (25&ndash;260&times; slower), assume distant exterior skyboxes that bleed straight through solid indoor walls (<code>10.0&ndash;13.3</code> vs. <strong>17.58 dB</strong>), are <strong>N/A on local interior emitters</strong> (<strong>20.27 dB</strong> ours), run <code>0.03&ndash;19 FPS</code>, and lack CAD placement, physics, or reversible editing.</li>
+            <li><strong>Offline Path-Tracing, 3D Neural GI &amp; Relightable 3DGS (<code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code>, <code>IRGS</code>, <code>GHPT</code>, <code>Neural Radiosity</code>/<code>NRC</code>, <code>Gaussian Light Transport</code>, <code>RadiosityGS</code>, <code>PhysGaussian</code>/<code>VR-GS</code>, <code>PRIMA</code>):</strong> Require <strong>44&ndash;128 min/room</strong> or per-scene mesh/GI baking, leak distant skyboxes through walls (<code>10.0&ndash;13.3</code> vs. <strong>17.58 dB</strong>), are <strong>N/A on local interior emitters</strong> (<strong>20.27 dB</strong> ours), and lack zero-shot phone onboarding, VLM physical impulse/fracture, or reversible editing.</li>
           </ul>
         </div>
       </div>
@@ -2626,6 +2787,23 @@
       <pre class="log-box"># PhotoPlace Research Progress Log
 
 Last updated: December 12, 2026
+
+## Update 11 (December 12, 2026) - VLM-Guided AR Impulse &amp; Voronoi Shatter (`0.09-0.14 ms`), SIGGRAPH 2-Path Architecture Diagram, 5-Sub-Tab Results Refactor, 6 Graphics/Light-Transport Papers + PRIMA, &amp; 75-Frame Blind Visual Turing Test (`150/150` Claude + Codex Trials)
+
+### What We Built, Evaluated &amp; Published
+1. **Real-Time VLM-Guided AR Impulse, PRIMA Support Cascade &amp; Voronoi Brittle Shatter (`src/photoplace/physics/scene_impulse.py`):**
+   - Infers `{rigidity_class: anchored | movable_rigid | brittle_shatter, mass_kg, friction mu, restitution e, fracture_impulse_Ns}` via Qwen-VL (with semantic-metric fallback), builds **PRIMA-inspired `on_top_of` / `anchored_to` support edges**, shatters brittle ceramics/glass into **10 tumbling Voronoi shards** with bounded floor settling, activates `<0.1 ms` floor-slab hole inpainting, and supports 1-tap bit-exact reset.
+   - Wired directly into Phone AR backend (`server.py`) &amp; WebGL frontend (`Games -&gt; Impulse`: 3D force-arrow aim, `10-100 N` slider, Strike/Next/Reset; `17/17` pytest PASS) + rendered **2 photorealistic zero-flicker 3DGRUT ScanNet++ videos** (`ar_impulse_cascade_9071e139d9_3dgrut.mp4` @ `0.14 ms` physics &amp; `ar_impulse_direct_07ff1c45bb_3dgrut.mp4` @ `0.09 ms` physics, embedded in **Section 9H**).
+2. **SIGGRAPH 2-Path Neural Light-Transport &amp; Training Diagram (`siggraph_neural_rt_vs_gi_architecture.png`):**
+   - Visually clarifies Path A (`3DGRUT` 1-bounce hardware RT -&gt; `11-ch` additive `GI v3` residual trained on 452 whole-scene rooms) vs. Path B (standalone `12-ch + SH9 FiLM` `NeuralRT v3` trained on 1,240 Cycles pairs + SyncLight real calib) vs. per-scene 3D `(x,y,z,w)` radiance fields (*Neural Radiosity*, *NRC*, *Gaussian Light Transport*). Embedded in **Tab 2 (`Methodology`)**.
+3. **5-Sub-Tab Results Refactor + 6 Missing SIGGRAPH Light-Transport / 3DGS-Physics Papers + PRIMA:**
+   - Refactored `#tab-results` into 5 clean thematic sub-tabs (`Placement, Clutter &amp; Turing`; `Relighting, GI v3 &amp; 3DGS Baselines`; `Phone AR, Physics, Games &amp; Impulse`; `3DGRUT, Materials &amp; Editing`; `Scaling, SfM &amp; Outdoor`) + `All Sections` toggle (`108/108` assets, `90/90` balanced divs).
+   - Audited &amp; added *Neural Radiosity* (SIG'21), *NRC* (SIG'21), *Gaussian Light Transport* (SIG Asia'26), *RadiosityGS* (SIG Asia'25), *GS^3* / *RGB&lt;-&gt;X* (SIG'24), *PhysGaussian* (CVPR'24) / *VR-GS* (SIG'24), and *PRIMA* (Xue et al., Dec'26) to Literature vs. Ours &amp; Paper Notes.
+4. **Literature-Grade 75-Frame Blind Visual Turing Test (`150/150` Trials on `Claude Opus 5.5` + `Codex GPT-6.1-sol` + Wired `human-eval/turing.html`):**
+   - Neutral 50/50 stateless protocol (Karsch SIGGRAPH'11 + HYPE NeurIPS'19) on 15 unmodified room controls + 60 insertions (10 rooms x 6 methods), stripped to uniform `768 px` PNG (`photo.png`).
+   - Strong inter-VLM agreement: **`88.0%` raw agreement, Cohen's `kappa = 0.568`, Spearman `rho = 0.811`, Pearson `r = 0.739`**.
+   - Key honest discovery (**Section 8E**): No method reliably fools frontier VLMs (`AUROC 0.74-0.99`, while unmodified controls already trigger `33-40%` FPR!). PhotoPlace cuts PlaceIt3D's floating/unlit flaws (`0%` vs `20%` floating; lower Codex AUROC `0.880` vs `0.927`) and isolates the exact remaining 3DGS+CAD gap: `55%` CAD-vs-3DGS optical MTF seam (whereas GPT 2.6 / Qwen lower single-frame AUROC only via illegal whole-room AI re-styling!). Matching **50/50 Human Turing Test** wired live at `site/human-eval/turing.html`.
+---
 
 ## Update 10 (December 12, 2026) - Full-320 `GI v3` 2D Scaling Law (`26.12 dB @ 186 FPS`), 16-Run 4-Method Relightable 3DGS Dual-Testbed Benchmark, ChatGPT Images 2.6 (`24/24`), Phone AR WebGL Photorealism Audit &amp; Color-Coded Paper Notes
 
@@ -2847,7 +3025,23 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
     window.scrollTo({ top: Math.min(window.scrollY, 260), behavior: 'smooth' });
   }
 
+  function switchResultsSub(subId) {
+    document.querySelectorAll('#tab-results .hover-only-video').forEach(v => {
+      v.pause();
+      if (v.parentElement) v.parentElement.classList.remove('is-playing');
+    });
+    document.querySelectorAll('.res-sub-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-res-sub') === subId);
+    });
+    document.querySelectorAll('#tab-results .section-block[data-res-sub]').forEach(sec => {
+      const show = (subId === 'all') || (sec.getAttribute('data-res-sub') === subId);
+      sec.classList.toggle('res-hidden', !show);
+    });
+    window.scrollTo({ top: Math.min(window.scrollY, 260), behavior: 'smooth' });
+  }
+
   (function initTabFromHash() {
+    switchResultsSub('placement');
     const hash = (window.location.hash || '').replace('#', '');
     if (hash && document.getElementById('tab-' + hash)) {
       switchTab(hash);

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoPlace — Blind Visual Turing Test (Real vs. Inserted)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .turing-stage { max-width: 860px; margin: 0 auto; }
+    .turing-img-wrap {
+      position: relative; background: #020617; border: 1px solid #334155; border-radius: 14px;
+      overflow: hidden; margin-bottom: 16px; display: flex; justify-content: center; align-items: center;
+      min-height: 360px; cursor: crosshair;
+    }
+    .turing-img-wrap img { max-width: 100%; max-height: 520px; display: block; user-select: none; }
+    .pin-dot {
+      position: absolute; width: 22px; height: 22px; border-radius: 50%;
+      border: 3px solid #f59e0b; background: rgba(245,158,11,0.35);
+      transform: translate(-50%, -50%); pointer-events: none; display: none;
+      box-shadow: 0 0 0 4px rgba(15,23,42,0.55);
+    }
+    .verdict-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .verdict-btn {
+      padding: 14px 16px; border-radius: 12px; border: 2px solid #334155; background: #0f172a;
+      color: #f1f5f9; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    }
+    .verdict-btn:hover { border-color: #64748b; background: #1e293b; }
+    .verdict-btn.sel-real { border-color: #10b981; background: rgba(16,185,129,0.18); color: #a7f3d0; }
+    .verdict-btn.sel-fake { border-color: #f43f5e; background: rgba(244,63,94,0.18); color: #fecdd3; }
+    .cue-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .cue-chip {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid #334155; background: #0f172a;
+      color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .cue-chip.active { border-color: #38bdf8; background: rgba(56,189,248,0.2); color: #e0f2fe; }
+    .conf-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; font-size: 13px; color: #cbd5e1; }
+    .conf-row input[type=range] { flex: 1; accent-color: #38bdf8; }
+    .summary-tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    .summary-tbl th, .summary-tbl td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
+    .summary-tbl th { color: #94a3b8; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>PhotoPlace Visual Turing Test</span>
+      <span class="brand-badge">50/50 Blind Spot-the-Fake</span>
+    </div>
+    <div class="nav-right">
+      <a class="btn" href="index.html">← 2AFC Pairwise Study</a>
+      <a class="btn" href="../">Project Page</a>
+      <div id="t-progress-pill" class="progress-pill" style="display:none;">
+        <span id="t-progress-text">0 / 24</span>
+        <div class="progress-bar-mini"><div id="t-progress-fill"></div></div>
+      </div>
+      <button id="t-btn-export" class="btn" type="button" style="display:none;">⬇ Export JSON</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="t-auth" class="auth-shell">
+      <h1>Blind Visual Turing Test: Real Room or Inserted Object?</h1>
+      <p>
+        Following <strong>Karsch et al. (SIGGRAPH&apos;11)</strong> and <strong>HYPE (NeurIPS&apos;19)</strong> psychophysical guidelines,
+        you will view <strong>24 single indoor room photographs</strong> one at a time.
+        <strong>Exactly 50% (12)</strong> are completely authentic unmodified captures, and <strong>50% (12)</strong> contain one artificially inserted or AI-edited furniture item.
+        Judge whether each photo is authentic or edited (and if edited, click the suspicious object &amp; cue). Your ratings enable exact <strong>Human-vs-VLM correlation</strong> against Claude Opus 5.5 and Codex GPT-6.1-sol!
+      </p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="t-inp-name">Your Name or Rater ID</label>
+          <input id="t-inp-name" type="text" placeholder="e.g. Rater_01" />
+        </div>
+        <div class="field">
+          <label for="t-inp-code">Invite Code</label>
+          <input id="t-inp-code" type="text" value="photoplace2026" />
+        </div>
+      </div>
+      <button id="t-btn-start" class="btn primary" type="button" style="padding:11px 22px;font-size:14px;">🚀 Start 24-Trial Turing Test (~3 min)</button>
+    </section>
+
+    <section id="t-study" class="turing-stage" style="display:none;">
+      <div class="studio-head">
+        <span id="t-trial-label" style="font-size:13.5px;font-weight:700;color:#e2e8f0;">Trial 1 of 24 · 50% Real / 50% Inserted Prior</span>
+        <span class="hotkey-hint">Shortcuts: <kbd>1</kbd> Real &middot; <kbd>2</kbd> Inserted &middot; <kbd>Enter</kbd> Next</span>
+      </div>
+
+      <div id="t-img-wrap" class="turing-img-wrap" title="If Inserted, click on the suspicious object to mark it">
+        <img id="t-img" src="" alt="Blind Indoor Room Photograph" />
+        <div id="t-pin" class="pin-dot"></div>
+      </div>
+
+      <div class="vote-panel">
+        <div class="verdict-row">
+          <button id="btn-v-real" class="verdict-btn" type="button">1 · Authentic Unmodified Real Room</button>
+          <button id="btn-v-fake" class="verdict-btn" type="button">2 · Contains Inserted / Edited Object</button>
+        </div>
+
+        <div class="conf-row">
+          <span>Confidence:</span>
+          <input id="t-conf" type="range" min="1" max="5" step="1" value="3" />
+          <strong id="t-conf-lbl" style="min-width:120px;color:#7dd3fc;">3 / 5 (Moderate)</strong>
+        </div>
+
+        <div id="t-fake-extras" style="display:none;border-top:1px solid #1e293b;padding-top:12px;">
+          <div style="font-size:12.5px;color:#94a3b8;margin-bottom:6px;">
+            Optional: click the suspicious object in the photo above (<span id="t-pin-coord" style="color:#f59e0b;">no pin yet</span>) and pick the strongest giveaway cue:
+          </div>
+          <div id="t-cue-chips" class="cue-chips">
+            <button class="cue-chip" data-cue="shadow_mismatch" type="button">Shadow Mismatch</button>
+            <button class="cue-chip" data-cue="lighting_tint" type="button">Lighting / Color Tint</button>
+            <button class="cue-chip" data-cue="missing_reflection" type="button">Missing Reflection</button>
+            <button class="cue-chip" data-cue="scale_or_floating" type="button">Scale / Floating</button>
+            <button class="cue-chip" data-cue="whole_room_ai_gloss" type="button">Whole-Room AI Gloss</button>
+            <button class="cue-chip" data-cue="edge_or_texture_seam" type="button">Edge / Texture Seam</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <input id="t-obj-txt" type="text" placeholder="Optional: what object looks inserted? (e.g. brown chair, ottoman, coffee table)" />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+          <button id="t-btn-submit" class="btn primary" type="button" disabled style="padding:10px 22px;">Submit &amp; Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-done" class="auth-shell" style="display:none;">
+      <h1>🎉 Turing Test Complete!</h1>
+      <p id="t-done-sub"></p>
+      <table class="summary-tbl">
+        <thead>
+          <tr><th>Method</th><th>Trials</th><th>Judged "Real" (Fooling Rate ↑)</th><th>Mean Fake Prob ↓</th></tr>
+        </thead>
+        <tbody id="t-summary-body"></tbody>
+      </table>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+        <button id="t-btn-dl" class="btn primary" type="button">⬇ Download My Turing JSON (for VLM–Human Correlation)</button>
+        <a class="btn" href="index.html">Go to 2AFC Study</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CONF_LABELS = { 1: "1 / 5 (Guess)", 2: "2 / 5 (Slight)", 3: "3 / 5 (Moderate)", 4: "4 / 5 (Confident)", 5: "5 / 5 (Certain)" };
+    const st = {
+      rater: "",
+      manifest: null,
+      session: [],
+      idx: 0,
+      verdict: null,
+      cue: "none",
+      pinXY: null,
+      startMs: 0,
+      votes: [],
+    };
+    const $ = (id) => document.getElementById(id);
+
+    function seededShuffle(arr, seedStr) {
+      const out = arr.slice();
+      let s = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) s = Math.imul(s ^ seedStr.charCodeAt(i), 16777619) >>> 0;
+      for (let i = out.length - 1; i > 0; i--) {
+        s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function buildBalancedSession(items, raterSeed) {
+      const reals = seededShuffle(items.filter(x => !x.is_inserted), raterSeed + "_real").slice(0, 12);
+      const byMethod = {};
+      for (const x of items.filter(i => i.is_inserted)) {
+        (byMethod[x.method] = byMethod[x.method] || []).push(x);
+      }
+      const fakes = [];
+      for (const m of Object.keys(byMethod).sort()) {
+        const picked = seededShuffle(byMethod[m], raterSeed + "_" + m).slice(0, 2);
+        fakes.push(...picked);
+      }
+      return seededShuffle([...reals, ...fakes], raterSeed + "_order");
+    }
+
+    function renderTrial() {
+      if (st.idx >= st.session.length) {
+        finishStudy();
+        return;
+      }
+      const item = st.session[st.idx];
+      st.verdict = null;
+      st.cue = "none";
+      st.pinXY = null;
+      st.startMs = performance.now();
+
+      $("t-trial-label").textContent = `Trial ${st.idx + 1} of ${st.session.length} · 50% Real / 50% Inserted Prior`;
+      $("t-progress-text").textContent = `${st.idx} / ${st.session.length}`;
+      $("t-progress-fill").style.width = `${Math.round((st.idx / st.session.length) * 100)}%`;
+      $("t-img").src = item.media;
+      $("t-pin").style.display = "none";
+      $("t-pin-coord").textContent = "no pin yet";
+      $("t-obj-txt").value = "";
+      $("t-conf").value = "3";
+      $("t-conf-lbl").textContent = CONF_LABELS[3];
+      $("btn-v-real").className = "verdict-btn";
+      $("btn-v-fake").className = "verdict-btn";
+      $("t-fake-extras").style.display = "none";
+      document.querySelectorAll(".cue-chip").forEach(b => b.classList.remove("active"));
+      $("t-btn-submit").disabled = true;
+    }
+
+    function setVerdict(v) {
+      st.verdict = v;
+      $("btn-v-real").className = "verdict-btn" + (v === "real" ? " sel-real" : "");
+      $("btn-v-fake").className = "verdict-btn" + (v === "inserted" ? " sel-fake" : "");
+      $("t-fake-extras").style.display = v === "inserted" ? "block" : "none";
+      $("t-btn-submit").disabled = false;
+    }
+
+    function submitTrial() {
+      if (!st.verdict) return;
+      const item = st.session[st.idx];
+      const conf = Number($("t-conf").value) || 3;
+      // Map (verdict, confidence 1..5) smoothly to continuous fake_probability in [0.05, 0.95] for AUROC
+      const strength = 0.08 + (conf - 1) * 0.105; // 0.08 .. 0.50
+      const fakeProb = st.verdict === "inserted" ? (0.50 + strength) : (0.50 - strength);
+      st.votes.push({
+        trial_id: item.id,
+        room_id: item.room_id,
+        method: item.method,
+        method_label: item.method_label,
+        is_inserted: item.is_inserted,
+        verdict: st.verdict,
+        confidence_1_5: conf,
+        fake_probability: Number(fakeProb.toFixed(4)),
+        primary_cue: st.verdict === "inserted" ? st.cue : "none",
+        suspected_object: st.verdict === "inserted" ? ($("t-obj-txt").value || "").trim() : "none",
+        click_xy_norm: st.pinXY,
+        rt_ms: Math.round(performance.now() - st.startMs),
+      });
+      localStorage.setItem("pp_turing_votes_v1", JSON.stringify({ rater: st.rater, votes: st.votes }));
+      st.idx += 1;
+      renderTrial();
+    }
+
+    function finishStudy() {
+      $("t-study").style.display = "none";
+      $("t-done").style.display = "block";
+      $("t-progress-text").textContent = `${st.session.length} / ${st.session.length}`;
+      $("t-progress-fill").style.width = "100%";
+
+      const reals = st.votes.filter(v => !v.is_inserted);
+      const spec = reals.length ? Math.round((reals.filter(v => v.verdict === "real").length / reals.length) * 100) : 0;
+      $("t-done-sub").innerHTML = `Rater <strong>${st.rater}</strong> completed <strong>${st.votes.length}</strong> blind 50/50 trials. Your Real-Control Specificity was <strong>${spec}%</strong> (correctly identifying authentic unmodified rooms). Download your JSON below to include in the Human-vs-VLM correlation analysis!`;
+
+      const groups = {};
+      for (const v of st.votes) {
+        (groups[v.method_label] = groups[v.method_label] || []).push(v);
+      }
+      const tb = $("t-summary-body");
+      tb.innerHTML = "";
+      for (const [lbl, arr] of Object.entries(groups)) {
+        const fooled = Math.round((arr.filter(x => x.verdict === "real").length / arr.length) * 100);
+        const mp = (arr.reduce((a, b) => a + b.fake_probability, 0) / arr.length).toFixed(2);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${lbl}</strong></td><td>${arr.length}</td><td>${fooled}%</td><td>${mp}</td>`;
+        tb.appendChild(tr);
+      }
+    }
+
+    function downloadJson() {
+      const payload = { version: "human_turing_v1", rater: st.rater, timestamp: new Date().toISOString(), votes: st.votes };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `photoplace_human_turing_${(st.rater || "rater").replace(/[^a-zA-Z0-9_-]/g, "_")}.json`;
+      a.click();
+    }
+
+    $("t-btn-start").addEventListener("click", async () => {
+      st.rater = ($("t-inp-name").value || "Rater").trim();
+      const resp = await fetch("data/turing_manifest.json");
+      st.manifest = await resp.json();
+      st.session = buildBalancedSession(st.manifest.items || [], st.rater + "_" + Date.now());
+      st.idx = 0;
+      st.votes = [];
+      $("t-auth").style.display = "none";
+      $("t-study").style.display = "block";
+      $("t-progress-pill").style.display = "flex";
+      $("t-btn-export").style.display = "inline-block";
+      renderTrial();
+    });
+
+    $("btn-v-real").addEventListener("click", () => setVerdict("real"));
+    $("btn-v-fake").addEventListener("click", () => setVerdict("inserted"));
+    $("t-btn-submit").addEventListener("click", submitTrial);
+    $("t-btn-export").addEventListener("click", downloadJson);
+    $("t-btn-dl").addEventListener("click", downloadJson);
+    $("t-conf").addEventListener("input", (e) => {
+      $("t-conf-lbl").textContent = CONF_LABELS[Number(e.target.value)] || "";
+    });
+    document.querySelectorAll(".cue-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cue-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        st.cue = btn.dataset.cue;
+      });
+    });
+    $("t-img-wrap").addEventListener("click", (e) => {
+      const img = $("t-img");
+      const r = img.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      st.pinXY = [Number(nx.toFixed(3)), Number(ny.toFixed(3))];
+      const wr = $("t-img-wrap").getBoundingClientRect();
+      $("t-pin").style.left = `${e.clientX - wr.left}px`;
+      $("t-pin").style.top = `${e.clientY - wr.top}px`;
+      $("t-pin").style.display = "block";
+      $("t-pin-coord").textContent = `pinned (${Math.round(nx * 100)}%, ${Math.round(ny * 100)}%)`;
+      if (!st.verdict) setVerdict("inserted");
+    });
+    window.addEventListener("keydown", (e) => {
+      if ($("t-study").style.display === "none") return;
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (e.key === "1") setVerdict("real");
+      if (e.key === "2") setVerdict("inserted");
+      if (e.key === "Enter" && !$("t-btn-submit").disabled) submitTrial();
+    });
+  </script>
+</body>
+</html>
