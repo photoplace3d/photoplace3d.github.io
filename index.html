@@ -1888,7 +1888,7 @@
       <h3 class="subtitle">10F. Pixel-Space Lamp-Edit &amp; GI Residual Head (<code>v1 &rarr; v3</code>) &mdash; Per-Split Results &amp; Cross-Renderer Failure Disclosure (Y1&ndash;Y10)</h3>
       <div class="callout" style="margin-bottom:14px;border-left-color:#dc2626;background:#fef2f2;">
         <strong>Critical Honest Disclosure (Phase 3 Audit Y1&ndash;Y10):</strong>
-        (1) <strong>Cross-Renderer Failure on Mitsuba 3 IIF (Y1):</strong> Applying any trained GI head checkpoint (<code>v2.1-M</code>, <code>v3-S/M/L</code>) on top of 1-bounce renders from an unseen renderer (Mitsuba 3 IIF) <strong>degrades PSNR by &minus;5.5 to &minus;9.4 dB</strong> across all 4 tasks (e.g., Livingroom TV: <code>18.69 &rarr; 10.11&ndash;12.33 dB</code>; Kitchen Pendant: <code>22.06 &rarr; 12.70&ndash;13.75 dB</code>; Livingroom <code>envmap3</code>: <code>18.15 &rarr; 9.85&ndash;12.09 dB</code>; Kitchen <code>envmap3</code>: <code>17.16 &rarr; 10.59&ndash;11.64 dB</code>). Consequently, the GI head is <strong>disabled by default</strong> on cross-renderer scenes (<code>eval_photoplace_on_iif_testbed.py</code>) and is <em>never</em> paired with 1-bounce quality rows.
+        (1) <strong>Cross-Renderer Failure on Mitsuba 3 IIF (Y1):</strong> Applying any trained GI head checkpoint (<code>v2.1-M</code>, <code>v3-S/M/L</code>) on top of 1-bounce renders from an unseen renderer (Mitsuba 3 IIF) <strong>degrades PSNR by &minus;5.5 to &minus;15.2 dB</strong> across all 4 tasks (Livingroom TV: <code>18.69 &rarr; 10.11&ndash;12.33 dB</code>; Kitchen Pendant: <code>22.06 &rarr; 12.70&ndash;13.75 dB</code>; Livingroom <code>envmap3</code> heading-corrected: <code>27.32 &rarr; 12.09&ndash;15.82 dB</code>; Kitchen <code>envmap3</code> heading-corrected: <code>24.39 &rarr; 13.93&ndash;16.75 dB</code>). Consequently, the GI head is <strong>disabled by default</strong> on cross-renderer scenes (<code>eval_photoplace_on_iif_testbed.py</code>) and is <em>never</em> paired with 1-bounce quality rows.
         (2) <strong>2D Lamp-Edit Proxy vs. 3D Multi-Bounce GI (Y2):</strong> On 98% of training pairs (<code>7,160 / 7,280</code> SyncLight/BlenderKit/Infinigen pairs), the &ldquo;direct pass&rdquo; is a 2D image-space radial glow proxy (without 3D depth/occlusion; 67&ndash;77% of target residuals are negative as the network undoes proxy over-brightening; dimming-sign bug patched in <code>gi_residual_head.py</code>). It therefore acts as a fast <strong>2D lamp-edit network</strong> on those splits rather than a true 3D multi-bounce GI solver.
         (3) <strong>Splits Reported Separately &amp; Exact Same-Pair SyncLight Comparison (Y5, Y6, Y7):</strong> We drop the 4-split average and the <code>+2.37 dB</code> headline. On <em>identical</em> pairs (<code>12</code> Real, <code>9</code> BlenderKit), <code>v3-S</code> (<code>30.61</code> / <code>26.31 dB</code>) and <code>v3-M</code> (<code>29.47</code> / <code>26.50 dB</code>) are statistically tied with SyncLight (<code>31.02</code> / <code>26.59 dB</code>; 95% CIs are <code>2.4&ndash;6.3 dB</code> wide), while SyncLight holds Real LPIPS (<code>0.0572</code> vs. <code>0.0659</code>) and our pixel-space head wins Real SSIM (<code>0.9626</code> vs. <code>0.9376</code>) at <code>~150&times;</code> higher speed on 2D lamp edits. Model iterations <code>v1&ndash;v3</code> were compared on test splits without a separate validation split (<strong>Y7</strong>).
         (4) <strong>End-to-End Timing (Y10):</strong> <code>5.37&ndash;14.53 ms (69&ndash;186 FPS)</code> covers the 2D glow + head only; adding our 3D ray-marched direct pass (<code>25.9 ms</code>) runs at <strong><code>~26&ndash;34 FPS</code></strong> before Gaussian rendering.
@@ -1923,7 +1923,7 @@
             <td>25.51 / 0.9469 / 0.0829 <small>(2D)</small></td>
             <td>22.54 / 0.9072 / 0.0920 <small>(2D)</small></td>
             <td>22.11 / 0.8919 / 0.1109 <small>(2D)</small></td>
-            <td><strong>19.02 dB</strong> <small>(18.69/18.15/22.06/17.16)</small></td>
+            <td><strong>23.09 dB</strong> <small>(18.69/27.26/22.06/24.34)</small></td>
           </tr>
           <tr>
             <td>Lamp-Edit / GI Head <code>v3-S</code> <small>(ALL 320 Inf)</small></td>
@@ -1932,7 +1932,7 @@
             <td>30.76 (<strong>30.61</strong> same-12) / <strong>0.9626</strong> / 0.0665</td>
             <td>26.90 (26.31 same-9) / <strong>0.9217</strong> / 0.0784</td>
             <td>27.88 / 0.9341 / 0.0898</td>
-            <td style="color:#dc2626;">10.81 dB <small>(&minus;8.21 dB vs 1-b!)</small></td>
+            <td style="color:#dc2626;">12.23 dB <small>(&minus;10.86 dB vs 1-b!)</small></td>
           </tr>
           <tr>
             <td>Lamp-Edit / GI Head <code>v3-M</code> <small>(+Global Attn)</small></td>
@@ -1941,7 +1941,7 @@
             <td>29.80 (29.47 same-12) / 0.9623 / 0.0659</td>
             <td>27.21 (26.50 same-9) / 0.9211 / 0.0764</td>
             <td>28.31 / 0.9382 / 0.0858</td>
-            <td style="color:#dc2626;">12.16 dB <small>(&minus;6.86 dB vs 1-b!)</small></td>
+            <td style="color:#dc2626;">14.11 dB <small>(&minus;8.98 dB vs 1-b!)</small></td>
           </tr>
           <tr>
             <td>Lamp-Edit / GI Head <code>v3-L</code> <small>(+Global Attn)</small></td>
@@ -1950,7 +1950,7 @@
             <td>28.82 / 0.9579 / 0.0672</td>
             <td>26.48 / 0.9214 / <strong>0.0758</strong></td>
             <td>28.38 / <strong>0.9403</strong> / 0.0839</td>
-            <td style="color:#dc2626;">11.92 dB <small>(&minus;7.10 dB vs 1-b!)</small></td>
+            <td style="color:#dc2626;">13.74 dB <small>(&minus;9.35 dB vs 1-b!)</small></td>
           </tr>
           <tr>
             <td>SyncLight (NeurIPS&apos;26, 1-step SDXL)</td>
@@ -1980,7 +1980,7 @@
         </tbody>
       </table>
       </div>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/gi_capacity_data_scaling_law.png" alt="2D Capacity x Data Scaling Law on SyncLight Lamp-Edit Splits"><figcaption><strong>In-Domain 2D Lamp-Edit Scaling Curve (Historical Figure &mdash; Read With Y1&ndash;Y10 Caveats Above):</strong> Shows in-domain scaling on SyncLight splits; note that cross-renderer Mitsuba IIF degrades by &minus;5.5 to &minus;9.4 dB (Y1), same-pair Real/BK PSNR ties SyncLight within 2.4&ndash;6.3 dB CIs (Y6), and 3D direct+head runs at ~26&ndash;34 FPS (Y10).</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gi_capacity_data_scaling_law.png" alt="2D Capacity x Data Scaling Law on SyncLight Lamp-Edit Splits"><figcaption><strong>In-Domain 2D Lamp-Edit Scaling Curve (Historical Figure &mdash; Read With Y1&ndash;Y10 Caveats Above):</strong> Shows in-domain scaling on SyncLight splits; note that cross-renderer Mitsuba IIF degrades by &minus;5.5 to &minus;15.2 dB (Y1, heading-corrected HDRI), same-pair Real/BK PSNR ties SyncLight within 2.4&ndash;6.3 dB CIs (Y6), and 3D direct+head runs at ~26&ndash;34 FPS (Y10).</figcaption></figure>
       <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Calibrated Ground-Truth Relighting Visual Comparison"><figcaption><strong>Calibrated Ground-Truth Relighting Visual Comparison:</strong> Qualitative comparison on Real DSLR, BlenderKit, and Infinigen lamp-toggle splits against 2.6B SyncLight and 5B GR3EN (note: DiffusionRenderer is N/A on single-lamp toggles per Y20).</figcaption></figure>
       <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Residual Head Ablation on Real DSLR and Cycles HDR"><figcaption><strong>In-Domain Pixel-Space Residual Head vs. 2D Glow Proxy:</strong> Preserves sharp background textures in full pixel space on SyncLight lamp-toggle splits (higher SSIM than SDXL VAE), while cross-renderer generalization requires fixing the 3D direct pass &amp; linear-HDR irradiance formulation first (Y1, Y3, Y4, Y8).</figcaption></figure>
 
