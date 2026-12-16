@@ -1,6 +1,20 @@
 # PhotoPlace Research Progress Log
 
-Last updated: December 12, 2026
+Last updated: December 15, 2026
+
+## Update 12 (December 15, 2026) - Apples-to-Apples Empty-Room ScanNet++ Relightable 3DGS View #0 Fix (`29.81 dB @ 50.5 FPS`), SIGGRAPH Visual Pipeline Figure (Real `9071e139d9` Intermediates), & Bias-Free 4-AFC Odd-One-Out Visual Turing Test (`120/120` Claude + Codex Trials, 4-Way `kappa=0.755`)
+
+### What We Upgraded & Verified
+1. **Pixel-Aligned Empty-Room ScanNet++ Relightable 3DGS Comparison (`scripts/render_apples_and_siggraph_intermediates.py` + `compose_relight3dgs_figures.py`):**
+   - Fixed the camera-pose & CAD-object mismatch in `relight3dgs_4method_scannetpp_comparison.png`: PhotoPlace now renders the **exact held-out DSLR camera View #0** (`frame_0000.png`, zero foreign CAD objects!) for both NVS and Empty-Room Virtual-Lamp + `GI v3-M` relighting across all 6 columns.
+   - Exact 8-view ScanNet++ Testbed A NVS: **`29.31 dB / 0.9408 SSIM`** on `9071e139d9` (View #0 `26.87 dB`) and **`30.31 dB / 0.9362 SSIM`** on `07ff1c45bb` (View #0 `30.53 dB`) -> mean **`29.81 dB`** (`+5.31 to +17.27 dB` over all 4 Relightable 3DGS baselines!) with empty-room local relighting at **`49.9-51.0 FPS`** (`19.6-20.1 ms`) and zero skybox ceiling bleed.
+2. **True SIGGRAPH Visual Pipeline Figure with Real Intermediates (`siggraph_neural_rt_vs_gi_architecture.png`):**
+   - Replaced the text-heavy 2-path block diagram with a clean, visual ACM TOG / SIGGRAPH Figure 2 built from **100% genuine real-scene intermediate buffers** on `9071e139d9`: sparse unposed views + 1:1 PBR CAD mesh -> metric 3D semantic twin, `DINOv2IntrinsicNet` roughness `r(x)`, `SV-HDR` probe, 3DGS `I_before` -> hybrid PBR+occlusion, `Shd_64^3` soft floor shadow, `Refl_Fresnel` hardwood reflection -> 1-bounce `I_direct` -> `L_ctrl` + `3.7M` BF16 `GI v3` -> additive `Delta_GI` -> hero `I_final` + `2.5x` contact zoom (`PhotoPlace-NeuralRT` cleanly deferred to Appendix caption as single-photo fallback).
+3. **Bias-Free 4-AFC Odd-One-Out Visual Turing Test (`120/120` Stateless VLM Trials + Upgraded `site/human-eval/turing.html`):**
+   - Built **60 strictly domain-matched, slot-balanced (`15A/15B/15C/15D`) 2x2 lineups** pairing 1 inserted room with 3 strictly different unmodified rooms from the exact same rendering/camera domain (exact **25.0% chance floor = 75.0% ideal Fooling Rate**, zero criterion bias!).
+   - Evaluated independently on **`Claude Opus 5.5` (`60/60`)** and **`Codex GPT-6.1-sol` (`60/60`)**: **81.7% exact 4-slot agreement, 4-class Cohen's `kappa = 0.7554`** (`0.568 -> 0.755` jump!).
+   - Headline discovery (**Section 8E**): Under side-by-side 4-AFC inspection, `ChatGPT Images 2.6` (both T1 & T2) drops to `10%` Claude / `0%` Codex fooling (`d'=2.45/2.98`, tying real-time `PhotoPlace` at `1/1,000th` the latency!) because Claude immediately catches `whole_room_ai_gloss` in **67% (`12/18`)** of detections. Even oracle-pose `Nano Banana 3` remains far below Turing pass (`30%` Claude / `10%` Codex, `p <= 0.0035`), isolating optical MTF / sensor-grain harmonization (`58%` CAD-vs-BG texture seam) as the crisp open frontier. Wired the exact same 60 2x2 grids as the default clickable mode in `site/human-eval/turing.html`!
+---
 
 ## Update 11 (December 12, 2026) - VLM-Guided AR Impulse & Voronoi Shatter (`0.09-0.14 ms`), SIGGRAPH 2-Path Architecture Diagram, 5-Sub-Tab Results Refactor, 6 Graphics/Light-Transport Papers + PRIMA, & 75-Frame Blind Visual Turing Test (`150/150` Claude + Codex Trials)
 

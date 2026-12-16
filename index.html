@@ -823,8 +823,8 @@
       </div>
 
       <figure style="margin-top:22px;margin-bottom:8px;">
-        <img src="assets/figures/siggraph_neural_rt_vs_gi_architecture.png" alt="PhotoPlace Hybrid Neural Light Transport: Whole-Scene Image-Space Residuals (3DGRUT + GI v3 & NeuralRT v3) vs. 3D Radiance Fields">
-        <figcaption><strong>SIGGRAPH Architectural Deep-Dive &mdash; Whole-Scene Image-Space Residuals vs. 3D <code>(x, y, z, &omega;)</code> Radiance Fields:</strong> In our primary 3D multi-view path (<strong>Path A</strong>), cheap deterministic 1-bounce hardware ray tracing in <code>3DGRUT</code> locks exact occlusion, floor shadows, and Fresnel reflections first, and our frozen zero-shot <code>MultiBounceGIResidualHead</code> (<code>GI v3</code>, trained offline on 452 whole-scene Real DSLR + Cycles rooms) adds smooth multi-bounce color bleed in full pixel space at <code>105&ndash;186 FPS</code> with <code>0 s</code> per-room GI training. For instant single-photo previews without a 3DGS twin (<strong>Path B</strong>), standalone <code>PhotoPlace-NeuralRT v3</code> modulates 12-ch G-buffers with a local 27-D <code>SH9</code> probe via FiLM at <code>135 FPS</code>.</figcaption>
+        <img src="assets/figures/siggraph_neural_rt_vs_gi_architecture.png" alt="PhotoPlace Unified Visual Pipeline: Real-Scene Intermediates from Sparse Views through 1-Bounce Hybrid 3DGRUT to Additive Multi-Bounce GI v3">
+        <figcaption><strong>Figure 2 &mdash; Unified PhotoPlace Real-Time Rendering Pipeline (Real Intermediates on ScanNet++ <code>9071e139d9</code>, floor roughness <code>r=0.24</code>):</strong> From unposed sparse views, <strong>Stage 1</strong> reconstructs a metric 3D digital twin + clearance pad (<code>MapAnything</code> + <code>VLSplat-Lite</code>), per-pixel roughness <code>r(x)</code> (<code>DINOv2IntrinsicNet</code> / Qwen), <code>SV-HDR</code> directional light probe, and 3DGS base (<code>I_before</code>). <strong>Stage 2</strong> ray-traces inserted 1:1 PBR meshes and virtual lights deterministically in <code>3DGRUT</code> (~16 ms), combining hybrid Gaussian-mesh occlusion, <code>64&sup3;</code> voxel soft shadows &amp; contact AO (<code>Shd_64&sup3;</code>, 1.5 ms), and half-res Schlick Fresnel reflections (<code>R(x)</code>, 2.0 ms) into exact 1-bounce <code>I_direct</code>. <strong>Stage 3</strong> runs our frozen <code>3.7M</code> BF16 <code>MultiBounceGIResidualHead</code> (<code>GI v3-M</code>, 9.5 ms, trained offline on 452 whole-scene DSLR + Cycles rooms) to predict an additive multi-bounce indirect-light residual <code>&Delta;_GI</code>, composed via <code>I_final = clamp(I_direct + &Delta;_GI, 0, 1)</code> at 30&ndash;60 FPS. <em>(An optional single-photo fallback without a 3D twin, <code>PhotoPlace-NeuralRT</code>, is documented separately in the Appendix.)</em></figcaption>
       </figure>
     </div>
 
@@ -1398,7 +1398,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-pill" href="human-eval/" style="white-space:nowrap;">Launch 2AFC Study (109 Pairs) &rarr;</a>
-          <a class="btn-pill" href="human-eval/turing.html" style="white-space:nowrap;background:#0f172a;border-color:#0f172a;color:#ffffff;">Launch 50/50 Visual Turing Test &rarr;</a>
+          <a class="btn-pill" href="human-eval/turing.html" style="white-space:nowrap;background:#0f172a;border-color:#0f172a;color:#ffffff;">Launch 4-AFC / 50-50 Visual Turing Test &rarr;</a>
         </div>
       </div>
 
@@ -1478,7 +1478,76 @@
         (2) <strong>PhotoPlace eliminates PlaceIt3D&apos;s floating/unlit penalty</strong> (<code>0%</code> scale/floating cues vs. <code>20%</code> for PlaceIt3D; lower Codex AUROC <code>0.880</code> vs. <code>0.927</code> &amp; lower fake prob on both judges), while revealing the <em>exact</em> remaining gap in hybrid 3DGS+CAD rendering: <strong><code>55%</code> of detections stem from optical frequency mismatch (razor-sharp polygonal CAD vs. softer 3DGS/ScanNet++ pixels)</strong>!
         (3) <strong>Why 2D generative editors score slightly lower single-frame AUROC (<code>0.74&ndash;0.89</code>):</strong> They erase the local sharpness seam only by illegally re-rendering/smoothing the <em>entire</em> room (<code>15&ndash;28%</code> whole-room AI gloss, <code>16&ndash;85&times;</code> far-BG drift, broken 3D geometry &amp; <code>37&ndash;515 s/img</code>) &mdash; pointing directly to a clean future upgrade for PhotoPlace: matching inserted CAD optical MTF &amp; sensor grain to the host camera without touching background pixels!
       </div>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_test_llms.png" alt="Blind Visual Turing Test Across Claude Opus 5.5 and Codex GPT-6.1-sol: AUROC, SDT d-prime, and Forensic Cue Attribution"><figcaption><strong>Blind Visual Turing Test Results (75 Normalized Frames &times; 2 Frontier VLMs = 150 Trials, &kappa;=0.568, &rho;=0.811):</strong> (A) Calibrated AUROC vs. 15 real controls, (B) Bias-free SDT sensitivity <code>d&prime;</code>, and (C) Pooled primary forensic cues revealing how PhotoPlace eliminates floating/AI-gloss artifacts and isolates the remaining CAD-vs-3DGS optical MTF seam.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_test_llms.png" alt="Blind Visual Turing Test Across Claude Opus 5.5 and Codex GPT-6.1-sol: AUROC, SDT d-prime, and Forensic Cue Attribution"><figcaption><strong>Single-Image 50/50 Visual Turing Test (75 Normalized Frames &times; 2 Frontier VLMs = 150 Trials, &kappa;=0.568, &rho;=0.811):</strong> (A) Calibrated AUROC vs. 15 real controls, (B) Bias-free SDT sensitivity <code>d&prime;</code>, and (C) Pooled primary forensic cues revealing how PhotoPlace eliminates floating/AI-gloss artifacts and isolates the remaining CAD-vs-3DGS optical MTF seam.</figcaption></figure>
+
+      <h4 style="margin:18px 0 8px;color:#0f172a;font-size:15.5px;">Bias-Free 4-AFC Odd-One-Out Follow-Up (&ldquo;Find the 1 Inserted Room Among 4&rdquo; &middot; 120 Stateless VLM Trials &middot; Exact 25% Chance Floor) <span class="badge-new">NEW</span></h4>
+      <p>
+        Because single-image Yes/No judging suffers from strong VLM &ldquo;always predict fake&rdquo; criterion bias (<code>33.3&ndash;40.0%</code> false positives on genuine unmodified rooms), we ran a stricter, mathematically bias-free <strong>4-AFC Odd-One-Out Visual Turing Test</strong>: <strong>60 domain-matched 2&times;2 lineups</strong> (10 rooms &times; 6 methods, strictly balanced <code>15A / 15B / 15C / 15D</code>) where each inserted room is shown beside <strong>3 strictly different unmodified rooms from the exact same capture/rendering domain</strong> (Domain A: 6 crisp rooms; Domain B: 4 Scale-12 AnySplat 3DGS rooms).
+        Exact chance is <strong>25.0% accuracy (75.0% ideal Fooling Rate, <code>d&prime; = 0.0</code>)</strong>. Both <strong><code>Claude Opus 5.5</code> (60/60)</strong> and <strong><code>Codex GPT-6.1-sol</code> (60/60)</strong> achieved substantial 4-way agreement (<strong>81.7% exact slot agreement, 4-class Cohen&apos;s &kappa; = 0.755</strong>, up from <code>0.568</code> on Yes/No!) with balanced slot choices. The exact same 60 2&times;2 grids are now the default interactive mode in <a href="human-eval/turing.html"><strong>human-eval/turing.html</strong></a> (18 balanced lineups/rater).
+      </p>
+      <div style="overflow-x:auto;margin-bottom:14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Method (60 Domain-Matched 4-AFC Lineups &middot; 25% Chance)</th>
+              <th>Claude Opus 5.5<br><small>Fool % &uarr; / Acc % &darr; / 4-AFC d&prime; &darr;</small></th>
+              <th>Codex GPT-6.1-sol<br><small>Fool % &uarr; / Acc % &darr; / 4-AFC d&prime; &darr;</small></th>
+              <th>Obj Localize<br><small>(Claude / Codex)</small></th>
+              <th>Dominant Giveaway Cues Under Side-by-Side 4-AFC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best">
+              <td><strong>PhotoPlace (Ours &middot; 14&ndash;30 FPS 3DGRUT)</strong></td>
+              <td><strong>10.0%</strong> / 90.0% / 2.45</td>
+              <td>0.0% / 100.0% / 2.98</td>
+              <td>90% / 90%</td>
+              <td><strong>58% CAD-vs-BG texture seam</strong>, 26% shadow &middot; <strong>0% AI gloss</strong> <em>(ties GPT 2.6 at ~1,000&times; speed!)</em></td>
+            </tr>
+            <tr>
+              <td>PlaceIt3D (ICCV&apos;25 &middot; Unlit CAD Same Pose)</td>
+              <td>10.0% / 90.0% / 2.45</td>
+              <td>0.0% / 100.0% / 2.98</td>
+              <td>90% / 90%</td>
+              <td>47% seam, 37% shadow mismatch, 11% floating</td>
+            </tr>
+            <tr>
+              <td>Nano Banana 3 (Track 1 &middot; Oracle-Pose Relight)</td>
+              <td>30.0% / 70.0% / 1.49</td>
+              <td>10.0% / 90.0% / 2.45</td>
+              <td>60% / 80%</td>
+              <td>69% seam, 19% shadow, 13% whole-room AI gloss <em>(still p=0.0035 vs. 25% chance!)</em></td>
+            </tr>
+            <tr>
+              <td>ChatGPT Images 2.6 (Track 1 &middot; Relight)</td>
+              <td>10.0% / 90.0% / 2.45</td>
+              <td>0.0% / 100.0% / 2.98</td>
+              <td>90% / 80%</td>
+              <td><strong>67% whole-room AI gloss on Claude (6/9)</strong>, 42% seam, 21% shadow</td>
+            </tr>
+            <tr>
+              <td>ChatGPT Images 2.6 (Track 2 &middot; Fair E2E)</td>
+              <td>10.0% / 90.0% / 2.45</td>
+              <td>0.0% / 100.0% / 2.98</td>
+              <td>90% / 90%</td>
+              <td><strong>67% whole-room AI gloss on Claude (6/9)</strong>, 42% seam, 21% shadow</td>
+            </tr>
+            <tr>
+              <td>Qwen-Image-Edit (20B)</td>
+              <td>20.0% / 80.0% / 1.89</td>
+              <td>10.0% / 90.0% / 2.45</td>
+              <td>70% / 70%</td>
+              <td><strong>53% whole-room AI gloss (9/17)</strong>, 35% seam, 12% shadow</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-bottom:14px;">
+        <strong>Key 4-AFC Odd-One-Out Takeaway (Why Side-by-Side Real Anchors Change the Picture):</strong>
+        (1) <strong>ChatGPT Images 2.6&apos;s apparent Yes/No advantage completely vanishes under bias-free 4-AFC</strong> (collapsing to <code>10%</code> Claude / <code>0%</code> Codex fooling &mdash; identical to real-time PhotoPlace at <code>1/1,000th</code> the latency!), because placing its re-synthesized room beside 3 genuine unmodified rooms immediately exposes <strong><code>whole_room_ai_gloss</code> in 67% of Claude detections</strong>!
+        (2) <strong>Across the entire field, no method yet approaches the 75% (<code>d&prime;=0</code>) Turing pass bar</strong> (overall VLM detection: <code>96.7%</code> Codex, <code>85.0%</code> Claude; even oracle-pose Nano Banana 3 scores <code>70&ndash;90%</code> detected, <code>p &le; 0.0035</code>), confirming that optical MTF / camera-grain harmonization on inserted CAD geometry is the next clean frontier for real-time hybrid AR!
+      </div>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_4afc_llms.png" alt="Bias-Free 4-AFC Odd-One-Out Visual Turing Test Across Claude Opus 5.5 and Codex GPT-6.1-sol"><figcaption><strong>Bias-Free 4-AFC Odd-One-Out Visual Turing Test (60 Domain-Matched Lineups &times; 2 VLMs = 120 Trials, 4-way &kappa;=0.755):</strong> (A) 4-AFC Fooling Rate (75% dashed line = ideal chance), (B) Exact numerical <code>4-AFC d&prime;</code> (0.0 = indistinguishable), and (C) Domain-stratified mean fooling rate separating Crisp Rooms (n=6) from AnySplat 3DGS Rooms (n=4).</figcaption></figure>
     </div>
 
     
@@ -2191,7 +2260,7 @@
         (4) <strong>VRAM, Speed &amp; Interaction Walls:</strong> *<code>SVG-IR</code> OOMs 24 GB RTX A5000 at default <code>sample_num=64</code> on ScanNet++ &amp; Kitchen (required <code>s=32</code>), while <code>IRGS</code>&apos;s OptiX 2DGS tracer takes <strong>15&ndash;34 s/frame (0.03&ndash;0.06 FPS)</strong> despite achieving the strongest baseline Albedo (<code>16.06 dB</code>) and <code>GI-GS</code> achieving the strongest baseline NVS (<code>27.80</code> IIF / <code>24.50 dB</code> ScanNet++ @ <code>10.6&ndash;19.2 FPS</code>). Note: <code>R3DG</code>, <code>SVG-IR</code>, and <code>IRGS</code> assume dielectric-only GGX (<code>metallic=0</code> fixed). None support 1:1 metric CAD placement, collision physics, or reversible semantic material editing.
       </div>
       <figure style="margin-bottom:14px;"><img src="assets/figures/relight3dgs_4method_iif_gt_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Calibrated Mitsuba 3 IIF Livingroom and Kitchen Testbed"><figcaption><strong>Calibrated Mitsuba 3 GT Indoor Testbed (<code>iif_livingroom</code> &amp; <code>iif_kitchen</code>, 512&ndash;1024 spp):</strong> All 4 open-source Relightable 3DGS methods leak exterior <code>envmap3</code> light through solid walls (<code>8.41&ndash;11.42 dB</code> on Livingroom) and cannot represent localized interior emitters (<code>N/A</code> on TV &amp; pendant bulb), whereas PhotoPlace matches Mitsuba 3 GT window-portal shading (<code>18.08 dB</code>) and local emitters (<code>18.60 / 21.93 dB</code>) while operating strictly inside the live mobile AR Pareto zone (&lt;3 min onboard, &ge;30 FPS).</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/relight3dgs_4method_scannetpp_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Real ScanNet++ Rooms 9071e139d9 and 07ff1c45bb"><figcaption><strong>Real ScanNet++ Indoor Testbed (<code>9071e139d9</code> Walnut Lounge &amp; <code>07ff1c45bb</code> Conference Room, 64 DSLR views @ 876&times;584):</strong> <code>R3DG</code> suffers severe point-ray shards (<code>12.0&ndash;15.8 dB</code>, 74&ndash;101 min), <code>GI-GS</code> washes ceilings with cyan skybox bleed (<code>24.5 dB</code>, 66&ndash;68 min), <code>SVG-IR</code> muddies interior contrast (<code>12.5 dB</code>, 112&ndash;128 min, OOM at <code>s=64</code>), and <code>IRGS</code> runs at <strong>0.03&ndash;0.04 FPS</strong> (<code>28&ndash;34 s/frame</code>, 112&ndash;118 min). PhotoPlace delivers <strong>29.87 dB NVS</strong> in 2.1 min plus 1:1 shadow-/reflection-aware CAD placement and warm local virtual-lamp relighting at 105&ndash;186 FPS.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/relight3dgs_4method_scannetpp_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Real ScanNet++ Rooms 9071e139d9 and 07ff1c45bb Exact Empty-Room View 0"><figcaption><strong>Real ScanNet++ Indoor Testbed &mdash; Pixel-Aligned Empty-Room View #0 (<code>9071e139d9</code> Walnut Lounge &amp; <code>07ff1c45bb</code> Conference Room, 64 DSLR views @ 876&times;584, ZERO foreign CAD objects):</strong> Every column renders the exact same held-out DSLR camera View #0. <code>R3DG</code> suffers severe point-ray shards (<code>12.0&ndash;15.8 dB</code>, 74&ndash;101 min), <code>GI-GS</code> washes ceilings with cyan skybox bleed (<code>24.5 dB</code>, 66&ndash;68 min), <code>SVG-IR</code> muddies interior contrast (<code>12.5 dB</code>, 112&ndash;128 min, OOM at <code>s=64</code>), and <code>IRGS</code> runs at <strong>0.03&ndash;0.04 FPS</strong> (<code>28&ndash;34 s/frame</code>, 112&ndash;118 min). On the identical 8 held-out views, PhotoPlace delivers <strong>29.31 dB / 30.31 dB NVS</strong> (mean <code>29.81 dB / 0.9385 SSIM</code>; 14&ndash;16 min native 3DGRT or 1.8&ndash;2.4 min <code>gsplat</code> MCMC) and smooth empty-room warm virtual-lamp + <code>GI v3-M</code> relighting at <strong>49.9&ndash;51.0 FPS</strong> with zero skybox ceiling bleed.</figcaption></figure>
     </div>
 
   </div>
@@ -2786,7 +2855,21 @@
       <p>Plain-English log of every sprint's goals, experiments, and quantitative takeaways (also mirrored at <a href="PROGRESS_LOG.md">PROGRESS_LOG.md</a>).</p>
       <pre class="log-box"># PhotoPlace Research Progress Log
 
-Last updated: December 12, 2026
+Last updated: December 15, 2026
+
+## Update 12 (December 15, 2026) - Apples-to-Apples Empty-Room ScanNet++ Relightable 3DGS View #0 Fix (`29.81 dB @ 50.5 FPS`), SIGGRAPH Visual Pipeline Figure (Real `9071e139d9` Intermediates), &amp; Bias-Free 4-AFC Odd-One-Out Visual Turing Test (`120/120` Claude + Codex Trials, 4-Way `&kappa;=0.755`)
+
+### What We Upgraded &amp; Verified
+1. **Pixel-Aligned Empty-Room ScanNet++ Relightable 3DGS Comparison (`scripts/render_apples_and_siggraph_intermediates.py` + `compose_relight3dgs_figures.py`):**
+   - Fixed the camera-pose &amp; CAD-object mismatch in `relight3dgs_4method_scannetpp_comparison.png`: PhotoPlace now renders the **exact held-out DSLR camera View #0** (`frame_0000.png`, zero foreign CAD objects!) for both NVS and Empty-Room Virtual-Lamp + `GI v3-M` relighting across all 6 columns.
+   - Exact 8-view ScanNet++ Testbed A NVS: **`29.31 dB / 0.9408 SSIM`** on `9071e139d9` (View #0 `26.87 dB`) and **`30.31 dB / 0.9362 SSIM`** on `07ff1c45bb` (View #0 `30.53 dB`) -&gt; mean **`29.81 dB`** (`+5.31 to +17.27 dB` over all 4 Relightable 3DGS baselines!) with empty-room local relighting at **`49.9-51.0 FPS`** (`19.6-20.1 ms`) and zero skybox ceiling bleed.
+2. **True SIGGRAPH Visual Pipeline Figure with Real Intermediates (`siggraph_neural_rt_vs_gi_architecture.png`):**
+   - Replaced the text-heavy 2-path block diagram with a clean, visual ACM TOG / SIGGRAPH Figure 2 built from **100% genuine real-scene intermediate buffers** on `9071e139d9`: sparse unposed views + 1:1 PBR CAD mesh -&gt; metric 3D semantic twin, `DINOv2IntrinsicNet` roughness `r(x)`, `SV-HDR` probe, 3DGS `I_before` -&gt; hybrid PBR+occlusion, `Shd_64^3` soft floor shadow, `Refl_Fresnel` hardwood reflection -&gt; 1-bounce `I_direct` -&gt; `L_ctrl` + `3.7M` BF16 `GI v3` -&gt; additive `Delta_GI` -&gt; hero `I_final` + `2.5x` contact zoom (`PhotoPlace-NeuralRT` cleanly deferred to Appendix caption as single-photo fallback).
+3. **Bias-Free 4-AFC Odd-One-Out Visual Turing Test (`120/120` Stateless VLM Trials + Upgraded `site/human-eval/turing.html`):**
+   - Built **60 strictly domain-matched, slot-balanced (`15A/15B/15C/15D`) 2x2 lineups** pairing 1 inserted room with 3 strictly different unmodified rooms from the exact same rendering/camera domain (exact **25.0% chance floor = 75.0% ideal Fooling Rate**, zero criterion bias!).
+   - Evaluated independently on **`Claude Opus 5.5` (`60/60`)** and **`Codex GPT-6.1-sol` (`60/60`)**: **81.7% exact 4-slot agreement, 4-class Cohen's `&kappa; = 0.7554`** (`0.568 -&gt; 0.755` jump!).
+   - Headline discovery (**Section 8E**): Under side-by-side 4-AFC inspection, `ChatGPT Images 2.6` (both T1 &amp; T2) drops to `10%` Claude / `0%` Codex fooling (`d'=2.45/2.98`, tying real-time `PhotoPlace` at `1/1,000th` the latency!) because Claude immediately catches `whole_room_ai_gloss` in **67% (`12/18`)** of detections. Even oracle-pose `Nano Banana 3` remains far below Turing pass (`30%` Claude / `10%` Codex, `p &lt;= 0.0035`), isolating optical MTF / sensor-grain harmonization (`58%` CAD-vs-BG texture seam) as the crisp open frontier. Wired the exact same 60 2x2 grids as the default clickable mode in `site/human-eval/turing.html`!
+---
 
 ## Update 11 (December 12, 2026) - VLM-Guided AR Impulse &amp; Voronoi Shatter (`0.09-0.14 ms`), SIGGRAPH 2-Path Architecture Diagram, 5-Sub-Tab Results Refactor, 6 Graphics/Light-Transport Papers + PRIMA, &amp; 75-Frame Blind Visual Turing Test (`150/150` Claude + Codex Trials)
 

@@ -1,0 +1,557 @@
+{
+  "version": "turing_4afc_v1_60",
+  "created_at": "2026-12-15",
+  "protocol": "Pure 4-AFC Odd-One-Out Visual Turing Test (1 Inserted + 3 Domain-Matched Unmodified Rooms, Exact 25.0% Chance Floor)",
+  "total_pool": 60,
+  "chance_accuracy": 0.25,
+  "ideal_fooling_rate": 0.75,
+  "human_session_size": 18,
+  "slot_balance": {
+    "B": 15,
+    "D": 15,
+    "C": 15,
+    "A": 15
+  },
+  "items": [
+    {
+      "id": "lineup_001",
+      "media": "media/turing_4afc/lineup_001.png",
+      "room_id": "scene0084_00",
+      "domain": "crisp",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_002",
+      "media": "media/turing_4afc/lineup_002.png",
+      "room_id": "arkit_41069021_coffee_table",
+      "domain": "crisp",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_003",
+      "media": "media/turing_4afc/lineup_003.png",
+      "room_id": "s12_09c1414f1b",
+      "domain": "anysplat3dgs",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_004",
+      "media": "media/turing_4afc/lineup_004.png",
+      "room_id": "9071e139d9",
+      "domain": "crisp",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_005",
+      "media": "media/turing_4afc/lineup_005.png",
+      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
+      "domain": "crisp",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_006",
+      "media": "media/turing_4afc/lineup_006.png",
+      "room_id": "arkit_41069021_coffee_table",
+      "domain": "crisp",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_007",
+      "media": "media/turing_4afc/lineup_007.png",
+      "room_id": "scene0046_00",
+      "domain": "crisp",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_008",
+      "media": "media/turing_4afc/lineup_008.png",
+      "room_id": "s12_09c1414f1b",
+      "domain": "anysplat3dgs",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_009",
+      "media": "media/turing_4afc/lineup_009.png",
+      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
+      "domain": "crisp",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_010",
+      "media": "media/turing_4afc/lineup_010.png",
+      "room_id": "scene0046_00",
+      "domain": "crisp",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_011",
+      "media": "media/turing_4afc/lineup_011.png",
+      "room_id": "9071e139d9",
+      "domain": "crisp",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_012",
+      "media": "media/turing_4afc/lineup_012.png",
+      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
+      "domain": "crisp",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_013",
+      "media": "media/turing_4afc/lineup_013.png",
+      "room_id": "07ff1c45bb",
+      "domain": "crisp",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_014",
+      "media": "media/turing_4afc/lineup_014.png",
+      "room_id": "scene0084_00",
+      "domain": "crisp",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_015",
+      "media": "media/turing_4afc/lineup_015.png",
+      "room_id": "s12_fb5a96b1a2",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_016",
+      "media": "media/turing_4afc/lineup_016.png",
+      "room_id": "s12_5942004064",
+      "domain": "anysplat3dgs",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_017",
+      "media": "media/turing_4afc/lineup_017.png",
+      "room_id": "s12_09c1414f1b",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_018",
+      "media": "media/turing_4afc/lineup_018.png",
+      "room_id": "arkit_41069021_coffee_table",
+      "domain": "crisp",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_019",
+      "media": "media/turing_4afc/lineup_019.png",
+      "room_id": "scene0046_00",
+      "domain": "crisp",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_020",
+      "media": "media/turing_4afc/lineup_020.png",
+      "room_id": "s12_09c1414f1b",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_021",
+      "media": "media/turing_4afc/lineup_021.png",
+      "room_id": "s12_acd69a1746",
+      "domain": "anysplat3dgs",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_022",
+      "media": "media/turing_4afc/lineup_022.png",
+      "room_id": "s12_fb5a96b1a2",
+      "domain": "anysplat3dgs",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_023",
+      "media": "media/turing_4afc/lineup_023.png",
+      "room_id": "s12_acd69a1746",
+      "domain": "anysplat3dgs",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_024",
+      "media": "media/turing_4afc/lineup_024.png",
+      "room_id": "s12_5942004064",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_025",
+      "media": "media/turing_4afc/lineup_025.png",
+      "room_id": "s12_09c1414f1b",
+      "domain": "anysplat3dgs",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_026",
+      "media": "media/turing_4afc/lineup_026.png",
+      "room_id": "07ff1c45bb",
+      "domain": "crisp",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_027",
+      "media": "media/turing_4afc/lineup_027.png",
+      "room_id": "scene0046_00",
+      "domain": "crisp",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_028",
+      "media": "media/turing_4afc/lineup_028.png",
+      "room_id": "s12_fb5a96b1a2",
+      "domain": "anysplat3dgs",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_029",
+      "media": "media/turing_4afc/lineup_029.png",
+      "room_id": "s12_fb5a96b1a2",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_030",
+      "media": "media/turing_4afc/lineup_030.png",
+      "room_id": "s12_fb5a96b1a2",
+      "domain": "anysplat3dgs",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_031",
+      "media": "media/turing_4afc/lineup_031.png",
+      "room_id": "9071e139d9",
+      "domain": "crisp",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_032",
+      "media": "media/turing_4afc/lineup_032.png",
+      "room_id": "s12_acd69a1746",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_033",
+      "media": "media/turing_4afc/lineup_033.png",
+      "room_id": "scene0084_00",
+      "domain": "crisp",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_034",
+      "media": "media/turing_4afc/lineup_034.png",
+      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
+      "domain": "crisp",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_035",
+      "media": "media/turing_4afc/lineup_035.png",
+      "room_id": "9071e139d9",
+      "domain": "crisp",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_036",
+      "media": "media/turing_4afc/lineup_036.png",
+      "room_id": "s12_acd69a1746",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_037",
+      "media": "media/turing_4afc/lineup_037.png",
+      "room_id": "scene0084_00",
+      "domain": "crisp",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_038",
+      "media": "media/turing_4afc/lineup_038.png",
+      "room_id": "arkit_41069021_coffee_table",
+      "domain": "crisp",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_039",
+      "media": "media/turing_4afc/lineup_039.png",
+      "room_id": "s12_09c1414f1b",
+      "domain": "anysplat3dgs",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_040",
+      "media": "media/turing_4afc/lineup_040.png",
+      "room_id": "s12_acd69a1746",
+      "domain": "anysplat3dgs",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_041",
+      "media": "media/turing_4afc/lineup_041.png",
+      "room_id": "s12_acd69a1746",
+      "domain": "anysplat3dgs",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_042",
+      "media": "media/turing_4afc/lineup_042.png",
+      "room_id": "9071e139d9",
+      "domain": "crisp",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_043",
+      "media": "media/turing_4afc/lineup_043.png",
+      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
+      "domain": "crisp",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_044",
+      "media": "media/turing_4afc/lineup_044.png",
+      "room_id": "07ff1c45bb",
+      "domain": "crisp",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_045",
+      "media": "media/turing_4afc/lineup_045.png",
+      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
+      "domain": "crisp",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_046",
+      "media": "media/turing_4afc/lineup_046.png",
+      "room_id": "scene0084_00",
+      "domain": "crisp",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_047",
+      "media": "media/turing_4afc/lineup_047.png",
+      "room_id": "arkit_41069021_coffee_table",
+      "domain": "crisp",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_048",
+      "media": "media/turing_4afc/lineup_048.png",
+      "room_id": "07ff1c45bb",
+      "domain": "crisp",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_049",
+      "media": "media/turing_4afc/lineup_049.png",
+      "room_id": "scene0046_00",
+      "domain": "crisp",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_050",
+      "media": "media/turing_4afc/lineup_050.png",
+      "room_id": "07ff1c45bb",
+      "domain": "crisp",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_051",
+      "media": "media/turing_4afc/lineup_051.png",
+      "room_id": "s12_5942004064",
+      "domain": "anysplat3dgs",
+      "method": "nano_banana_3_relight",
+      "method_label": "Nano Banana 3 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_052",
+      "media": "media/turing_4afc/lineup_052.png",
+      "room_id": "scene0046_00",
+      "domain": "crisp",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "C"
+    },
+    {
+      "id": "lineup_053",
+      "media": "media/turing_4afc/lineup_053.png",
+      "room_id": "scene0084_00",
+      "domain": "crisp",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_054",
+      "media": "media/turing_4afc/lineup_054.png",
+      "room_id": "s12_fb5a96b1a2",
+      "domain": "anysplat3dgs",
+      "method": "qwen_image_edit_20b",
+      "method_label": "Qwen-Image-Edit (20B)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_055",
+      "media": "media/turing_4afc/lineup_055.png",
+      "room_id": "9071e139d9",
+      "domain": "crisp",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_056",
+      "media": "media/turing_4afc/lineup_056.png",
+      "room_id": "07ff1c45bb",
+      "domain": "crisp",
+      "method": "gpt_image_26_e2e_place",
+      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
+      "fake_slot": "A"
+    },
+    {
+      "id": "lineup_057",
+      "media": "media/turing_4afc/lineup_057.png",
+      "room_id": "s12_5942004064",
+      "domain": "anysplat3dgs",
+      "method": "gpt_image_26_relight",
+      "method_label": "ChatGPT Images 2.6 (T1)",
+      "fake_slot": "B"
+    },
+    {
+      "id": "lineup_058",
+      "media": "media/turing_4afc/lineup_058.png",
+      "room_id": "s12_5942004064",
+      "domain": "anysplat3dgs",
+      "method": "placeit3d_unlit",
+      "method_label": "PlaceIt3D (Unlit)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_059",
+      "media": "media/turing_4afc/lineup_059.png",
+      "room_id": "arkit_41069021_coffee_table",
+      "domain": "crisp",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "D"
+    },
+    {
+      "id": "lineup_060",
+      "media": "media/turing_4afc/lineup_060.png",
+      "room_id": "s12_5942004064",
+      "domain": "anysplat3dgs",
+      "method": "photoplace",
+      "method_label": "PhotoPlace (Ours)",
+      "fake_slot": "C"
+    }
+  ]
+}
