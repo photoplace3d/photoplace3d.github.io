@@ -2072,30 +2072,30 @@
       </table>
       <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Same-Generator Cycles New-Light Stress Test Comparison"><figcaption><strong>Same-Generator Cycles New-Light Stress Test (Read With Y3/Y5 Disclosures Above):</strong> Illustrates arbitrary virtual light placement vs. SyncLight (out-of-domain) and DiffusionRenderer (global HDRI); Y3 analysis shows fixing true 3D occlusion ray-tracing + linear ambient shading (24.3 dB bound) is the primary path to cross-renderer accuracy.</figcaption></figure>
 
-      <h3 class="subtitle">10H. 4-Method Open-Source Relightable 3DGS Inverse-Rendering Benchmark (16 Runs &middot; Dual Real + Mitsuba 3 GT Testbed &mdash; Y14&ndash;Y19 Audited) <span class="badge-new">AUDITED</span></h3>
+      <h3 class="subtitle">10H. 4-Method Open-Source Relightable 3DGS Inverse-Rendering Benchmark (16 Runs &middot; Dual Real + Mitsuba 3 GT Testbed &mdash; Y14&ndash;Y19, Y51 &amp; Y54 Audited) <span class="badge-new">AUDITED</span></h3>
       <p>
         Beyond generative 2D/video relighting models (Sections 10A&ndash;10G), we ran exact upstream author code for the <strong>4 strongest open-source Relightable 3DGS inverse-rendering baselines</strong> &mdash; <strong><code>R3DG</code> (ECCV&apos;24)</strong>, <strong><code>GI-GS</code> (ICLR&apos;25)</strong>, <strong><code>SVG-IR</code> (CVPR&apos;25)</strong>, and <strong><code>IRGS</code> (CVPR&apos;25)</strong> &mdash; across <strong>16 full RTX A5000 training &amp; evaluation runs</strong> on our <strong>Dual Testbed</strong>:
         (<strong>Testbed A</strong>) Real ScanNet++ DSLR rooms (<code>9071e139d9</code> &amp; <code>07ff1c45bb</code>, strict 56-train / 8-held-out split @ 876&times;584), and
         (<strong>Testbed B</strong>) Calibrated 512&ndash;1024 spp Mitsuba 3 GT rooms (Bitterli/Nie&szlig;ner IIF <code>livingroom</code> &amp; <code>kitchen</code>).
-        <strong>Phase 3 Audit Fixes Applied (Y14&ndash;Y19):</strong>
-        (1) <strong>Y14 Fixed:</strong> Removed invalid <code>.cuda()</code> call on <code>DirectLightMap</code> in <code>run_relight3dgs_job.py</code> so <code>SVG-IR</code> &amp; <code>R3DG</code> NVS render under their learned lightmaps (lifting <code>SVG-IR</code> NVS by <strong>+11.0 dB</strong>: <code>28.37 / 25.27 dB</code> IIF and <code>22.72 / 24.32 dB</code> ScanNet++).
-        (2) <strong>Y15 Fixed:</strong> Applied Mitsuba&apos;s exact Y-up zenith orientation and matched <code>2&times;</code> (livingroom) / <code>5&times;</code> (kitchen) HDRI scales to all 4 baselines (exposing genuine distant-skybox wall bleed: <code>4.79&ndash;10.61 dB</code> raw).
+        <strong>Phase 3 Audit Fixes Applied (Y14&ndash;Y19, Y51, Y54):</strong>
+        (1) <strong>Y14 Fixed:</strong> Removed invalid <code>.cuda()</code> call on <code>DirectLightMap</code> in <code>run_relight3dgs_job.py</code> so <code>SVG-IR</code> &amp; <code>R3DG</code> NVS render under their learned lightmaps (lifting <code>SVG-IR</code> NVS by <strong>+11.0 dB</strong>: <code>28.36 / 25.34 dB</code> IIF and <code>22.72 / 24.32 dB</code> ScanNet++).
+        (2) <strong>Y15 + Y51 Fixed:</strong> Aligned all 5 methods to Mitsuba&apos;s exact Y-up zenith, matched <code>2&times;</code> (livingroom) / <code>5&times;</code> (kitchen) HDRI scales, AND exact Mitsuba compass heading <code>u = atan2(x, -z)/(2&pi;)</code> (fixing 180&deg; offset in PhotoPlace, GI-GS, IRGS &amp; 90&deg; offset in R3DG, SVG-IR). PhotoPlace 1-bounce jumps <strong>+8.2 dB to <code>25.80 dB</code> raw PSNR</strong> with <code>~1.0</code> physical scale (no brightness fudge!), while all 4 distant-HDRI baselines still suffer indoor skybox wall bleed (<code>4.37&ndash;11.52 dB</code> raw, requiring <code>&times;0.023&ndash;0.132</code> rescaling).
         (3) <strong>Y16 Disclosed:</strong> PhotoPlace&apos;s IIF row predicts albedo/roughness/metallic via <code>DINOv2IntrinsicNet</code> (zero GT albedo) but loads GT Mitsuba depth, normals, window masks, and emitter geometry &mdash; labeled explicitly below as <strong>&ldquo;with GT geometry &amp; lights (oracle-geometry upper bound)&rdquo;</strong>.
-        (4) <strong>Y17 Fixed:</strong> Because raw PSNR on dark rooms barely beats a black image (<code>17.32 dB</code>) and trails flat grey (<code>20.73 dB</code>), we now score <code>envmap3</code> using <strong>scale-invariant linear-HDR PSNR</strong> (one brightness factor per room for every method), <strong>log-luminance correlation</strong>, and explicit <strong>Black / Flat-Grey reference rows</strong>!
-        (5) <strong>Y18 Fixed:</strong> Trained PhotoPlace <code>gsplat MCMC</code> strictly on the exact 56 training views and evaluated on the exact 8 unseen ScanNet++ views (zero leakage, true <code>1.99 min</code> time: <code>25.90 / 26.77 dB</code>, mean <strong><code>26.34 dB / 0.8919 SSIM</code></strong>).
+        (4) <strong>Y17 Fixed:</strong> Scores <code>envmap3</code> uniformly on 8-bit PNGs using raw PSNR, <strong>scale-invariant linear-HDR PSNR</strong> (one brightness factor per room for every method), <strong>log-luminance correlation</strong>, and explicit <strong>Black / Flat-Grey reference rows</strong>.
+        (5) <strong>Y18 + Y54 Fixed:</strong> Trained PhotoPlace <code>gsplat MCMC</code> strictly on the exact 56 training views and evaluated on the exact 8 unseen ScanNet++ views (zero leakage, <code>1.99 min</code>: <code>25.90 / 26.77 dB</code>, mean <strong><code>26.34 dB / 0.8919 SSIM</code></strong>), and added explicit like-for-like <strong>Stage-1 plain-3DGS</strong> baseline numbers &amp; times below.
         (6) <strong>Y19 Disclosed:</strong> <code>R3DG</code> failed to converge on indoor rooms even in stage-1 plain Gaussians (<code>11.4&ndash;16.2 dB</code> NVS) and is flagged accordingly.
       </p>
       <div style="overflow-x:auto;margin-bottom:14px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Method (RTX A5000 &middot; Exact Author Code &middot; Y14&ndash;Y19 Audited)</th>
+              <th>Method (RTX A5000 &middot; Exact Author Code &middot; Y14&ndash;Y19, Y51, Y54 Audited)</th>
               <th>Onboard Time &darr;<br><small>(IIF / ScanNet++)</small></th>
               <th>Peak VRAM &darr;<br><small>(IIF / ScanNet++)</small></th>
               <th>Relight FPS &uarr;<br><small>(IIF / ScanNet++)</small></th>
-              <th>ScanNet++ Strict-56 NVS &uarr;<br><small>(PSNR / SSIM)</small></th>
+              <th>ScanNet++ Strict-56 NVS &uarr;<br><small>(Stage-2 / Stage-1 PSNR)</small></th>
               <th>IIF NVS &amp; GT Albedo &uarr;<br><small>(NVS / Albedo PSNR)</small></th>
-              <th>IIF <code>envmap3</code> GT &uarr;<br><small>Scale-Inv PSNR / Log-Luma r<br>(Raw @ 2&times;/5&times; scale)</small></th>
+              <th>IIF <code>envmap3</code> GT (Y51 Heading Fixed) &uarr;<br><small>Scale-Inv PSNR / Log-Luma r<br>(Raw @ 2&times;/5&times; scale, best factor)</small></th>
               <th>IIF Local Emitter &uarr;<br><small>(TV &amp; Pendant GT)</small></th>
               <th>1:1 CAD + Phys</th>
             </tr>
@@ -2115,34 +2115,34 @@
             </tr>
             <tr>
               <td><code>R3DG</code> <small>(ECCV&apos;24 &mdash; <em>failed on rooms, Y19</em>)</small></td>
-              <td>99.5 / 87.3 min</td>
+              <td>99.5 / 87.3 min<br><small>(Stage-1: ~19.6 m)</small></td>
               <td>22.5 / 19.3 GB</td>
               <td>6.9 / 5.8 FPS</td>
               <td>14.15 / 0.6017 <small>(failed)</small></td>
               <td>13.03 / 12.42 dB</td>
-              <td>20.57 dB / r=0.148 <small>(raw 10.61)</small></td>
+              <td>20.90 dB / r=0.174<br><small>(raw 11.52; &times;0.067/&times;0.132)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
             <tr>
               <td><code>GI-GS</code> <small>(ICLR&apos;25 &middot; Deferred SSR GI)</small></td>
-              <td>43.7 / 67.2 min</td>
+              <td>43.7 / 67.2 min<br><small>(Stage-1: 39.1 m)</small></td>
               <td>5.8 / 6.5 GB</td>
               <td>19.3 / 10.6 FPS</td>
-              <td>24.50 / 0.8372</td>
+              <td>24.50 / 0.8372<br><small>(Stage-1: 25.95 dB)</small></td>
               <td><strong>27.80</strong> / 13.83 dB</td>
-              <td><strong>23.75 dB</strong> / r=0.625 <small>(raw 4.79)</small></td>
+              <td>23.80 dB / r=0.560<br><small>(raw 4.37; &times;0.026/&times;0.023)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
             <tr>
               <td><code>SVG-IR</code> <small>(CVPR&apos;25 &middot; Surfels, <code>s=32</code>*, Y14 fixed)</small></td>
-              <td>109.9 / 119.8 min</td>
+              <td>109.9 / 119.8 min<br><small>(Stage-1: 23.2 m)</small></td>
               <td>16.0 / 20.1 GB*</td>
               <td>8.5 / 9.0 FPS</td>
-              <td>23.52 / 0.8245</td>
-              <td>26.82 / 13.03 dB</td>
-              <td>22.68 dB / r=0.580 <small>(raw 5.67)</small></td>
+              <td>23.52 / 0.8245<br><small>(Stage-1: 25.99 dB)</small></td>
+              <td>26.85 / 13.03 dB</td>
+              <td>23.58 dB / r=0.629<br><small>(raw 5.74; &times;0.034/&times;0.026)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
@@ -2151,9 +2151,9 @@
               <td>83.2 / 114.9 min</td>
               <td>6.2 / 9.3 GB</td>
               <td><strong>0.06 / 0.03 FPS</strong> <small>(15&ndash;34 s/f!)</small></td>
-              <td>22.20 / 0.7702</td>
-              <td>26.36 / <strong>16.06 dB</strong></td>
-              <td>22.32 dB / r=0.435 <small>(raw 7.85)</small></td>
+              <td>22.20 / 0.7702<br><small>(Stage-1: 25.93 dB)</small></td>
+              <td>26.37 / <strong>16.06 dB</strong></td>
+              <td>22.34 dB / r=0.473<br><small>(raw 7.96; &times;0.039/&times;0.044)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
@@ -2180,13 +2180,13 @@
               <td class="c-no">&#10005;</td>
             </tr>
             <tr class="best">
-              <td><strong>PhotoPlace (Ours)</strong><br><small>ScanNet++: Strict-56 MCMC (Y18)<br>IIF: 1-bounce w/ GT geom &amp; lights (Y16; GI head OFF per Y1)</small></td>
+              <td><strong>PhotoPlace (Ours)</strong><br><small>ScanNet++: Strict-56 plain MCMC (Y18)<br>IIF: 1-bounce w/ GT geom &amp; lights (Y16; GI head OFF per Y1)</small></td>
               <td><strong>1.99 min</strong> <small>(strict-56 MCMC)<br>0.43 m fast AnySplat</small></td>
               <td><strong>0.94 GB</strong> <small>(MCMC)<br>~6.4 GB (3DGRUT)</small></td>
-              <td><strong>261&ndash;593 NVS</strong><br><small>8&ndash;62.8 IIF 1-b (no GI head)</small></td>
-              <td><strong>26.34 / 0.8919</strong><br><small>(25.90 / 26.77, zero leak)</small></td>
+              <td><strong>261&ndash;593 NVS</strong><br><small>8.9&ndash;64.1 IIF 1-b (no GI head)</small></td>
+              <td><strong>26.34 / 0.8919</strong><br><small>(25.90 / 26.77, plain 3DGS)</small></td>
               <td>&mdash; / <strong>18.03</strong> <small>(DINOv2)</small><br><strong>18.75</strong> <small>(R2R)</small></td>
-              <td>23.10 dB / <strong>r=0.719</strong><br><small>(raw 17.66; GT geom)</small></td>
+              <td><strong>25.80 dB</strong> / <strong>r=0.811</strong><br><small>(<strong>raw 25.80</strong>; &times;1.01/&times;0.88; GT geom)</small></td>
               <td><strong>20.27 / 0.7586</strong><br><small>(18.60 TV / 21.93 Lamp; GT geom)</small></td>
               <td class="c-yes">&#10003; <small>(98.4%)</small></td>
             </tr>
@@ -2194,9 +2194,9 @@
         </table>
       </div>
       <div class="callout" style="margin-bottom:14px;">
-        <strong>Honest Takeaways After Full Y14&ndash;Y19 Re-Scoring (16/16 Verified Runs + Strict-56 MCMC):</strong>
-        (1) <strong>Offline Onboarding Wall &amp; Like-for-Like Stage-1 NVS (Y54):</strong> Comparing plain-3DGS like-for-like on exact 56-train / 8-test ScanNet++ views, PhotoPlace MCMC (<strong>26.34 dB</strong> in <code>1.99 min</code>, <code>0.94 GB</code> VRAM) leads Stage-1 plain-3DGS baselines by <code>~0.4 dB</code> (<code>GI-GS Stage-1 25.95 dB</code> in <code>39.1 min</code>, <code>SVG-IR Stage-1 25.99 dB</code> in <code>23.2 min</code>, <code>IRGS Stage-1 25.93 dB</code>) in <strong>12&ndash;20&times; less Stage-1 time</strong> (and 22&ndash;64&times; less than full 44&ndash;128 min Stage-1+2 relightable training, whose decomposed Stage-2 NVS is <code>GI-GS 24.50</code>, fixed <code>SVG-IR 23.52</code>, <code>IRGS 22.20</code>, failed <code>R3DG 14.15</code>). <strong>Y51 HDRI Heading Update:</strong> With exact Mitsuba compass heading, PhotoPlace 1-bounce (GT geom &amp; lights) jumps <strong>+8.2 dB to <code>25.82 dB</code> raw PSNR</strong> (<code>27.30</code> livingroom / <code>24.34</code> kitchen, scale ~1.0); all 4 3DGS baselines are actively re-evaluating with corrected headings before finalizing the <code>envmap3</code> column.
-        (2) <strong>Distant-HDRI Skybox Wall Bleed vs. Scale-Invariant Relighting (Y15, Y17):</strong> At matched <code>2&times;/5&times;</code> Mitsuba HDRI scale, all 4 baselines severely over-brighten solid indoor walls/ceilings (raw <code>4.79&ndash;10.61 dB</code>, needing <code>&times;0.02&ndash;0.04</code> rescaling). Under a single per-room brightness factor, all working methods cluster tightly (<code>GI-GS 23.75 dB</code>, <code>PhotoPlace 1-bounce w/ GT geom 23.10 dB</code>, <code>SVG-IR 22.68 dB</code>, <code>IRGS 22.32 dB</code> &mdash; all above Flat Grey <code>20.73 dB</code> &amp; Black <code>17.32 dB</code>), while PhotoPlace&apos;s window-portal transport yields the highest spatial log-luminance correlation (<code>r=0.719</code> vs. <code>0.435&ndash;0.625</code>).
+        <strong>Honest Takeaways After Full Y14&ndash;Y19, Y51 &amp; Y54 Re-Scoring (16/16 Verified Runs + Strict-56 MCMC):</strong>
+        (1) <strong>Offline Onboarding Wall &amp; Like-for-Like Stage-1 NVS (Y54):</strong> Comparing plain-3DGS like-for-like on exact 56-train / 8-test ScanNet++ views, PhotoPlace MCMC (<strong>26.34 dB</strong> in <code>1.99 min</code>, <code>0.94 GB</code> VRAM) leads Stage-1 plain-3DGS baselines by <code>~0.4 dB</code> (<code>GI-GS Stage-1 25.95 dB</code> in <code>39.1 min</code>, <code>SVG-IR Stage-1 25.99 dB</code> in <code>23.2 min</code>, <code>IRGS Stage-1 25.93 dB</code>) in <strong>12&ndash;20&times; less Stage-1 time</strong> (and 22&ndash;64&times; less than full 44&ndash;128 min Stage-1+2 relightable training, whose decomposed Stage-2 NVS is <code>GI-GS 24.50</code>, fixed <code>SVG-IR 23.52</code>, <code>IRGS 22.20</code>, failed <code>R3DG 14.15</code>).
+        (2) <strong>Distant-HDRI Skybox Wall Bleed vs. Window-Portal Transport (Y15, Y17, Y51):</strong> With exact Mitsuba compass heading across all 5 methods, all 4 distant-HDRI baselines still project the entire exterior skybox through solid indoor walls (<code>0.29&ndash;0.74</code> mean luminance vs. <code>0.11&ndash;0.12</code> GT; raw <code>4.37&ndash;11.52 dB</code>, needing an artificial <code>&times;0.023&ndash;0.132</code> scale factor just to reach <code>20.90&ndash;23.80 dB</code>). PhotoPlace&apos;s physical 1-bounce window-portal transport (with GT geometry &amp; lights, Y16) matches Mitsuba&apos;s true energy scale (<code>&times;1.009 / &times;0.881</code>, mean <code>0.11 / 0.115</code>) with zero scale fudge, achieving <strong><code>25.80 dB</code> raw &amp; scale-invariant PSNR</strong> (<code>27.26 / 24.34 dB</code>, <strong>+2.0 dB</strong> above the best scale-rescaled baseline &amp; <strong>+5.07 dB</strong> above Flat Grey) and the highest spatial log-luminance correlation (<strong><code>r = 0.811</code></strong> vs. <code>0.174&ndash;0.629</code>).
         (3) <strong>Zero Local Indoor Emitter Support:</strong> All 4 distant-HDRI baselines are <code>N/A</code> on localized TV screens and pendant lamps, where PhotoPlace 1-bounce (with GT geometry &amp; lights, Y16; GI head disabled per Y1) achieves <strong>20.27 dB</strong> (<code>18.60 / 21.93 dB</code>).
         (4) <strong>VRAM, Speed &amp; Convergence Walls:</strong> *<code>SVG-IR</code> OOMs 24 GB at default <code>s=64</code>; <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS (15&ndash;34 s/f)</strong>; <code>R3DG</code> failed to converge on indoor rooms (Y19); and none support 1:1 CAD placement, collision physics, or reversible semantic editing.
       </div>
@@ -2784,7 +2784,7 @@
         </details>
         <details class="pn-rebuttal">
           <summary>Q6: &ldquo;What about Relightable 3DGS inverse-rendering baselines (R3DG, GI-GS, SVG-IR, IRGS, GHPT)?&rdquo;</summary>
-          <p>We ran exact upstream code for all 4 open-source Relightable 3DGS methods across 16 runs on ScanNet++ + Calibrated Mitsuba 3 IIF rooms (Section 10H, audited for Y14&ndash;Y19). Even after fixing the <code>SVG-IR</code>/<code>R3DG</code> evaluation harness (lifting <code>SVG-IR</code> to 23.52 dB ScanNet++ / 26.82 dB IIF) and scoring with matched Y-up 2&times;/5&times; HDRIs + scale-invariant linear-HDR PSNR, they fail live indoor AR on 4 axes: (1) <strong>44&ndash;128 min/room</strong> onboarding (22&ndash;64&times; slower than PhotoPlace&apos;s strict 56-view MCMC at 1.99 min / 26.34 dB zero-leakage NVS), (2) severe distant-HDRI skybox wall bleed at true scale (raw 4.79&ndash;10.61 dB; under a single per-room brightness factor, GI-GS hits 23.75 dB vs. PhotoPlace 1-bounce w/ GT geom 23.10 dB, while PhotoPlace achieves the highest spatial log-luma correlation r=0.719), (3) <strong>zero local interior emitter support (N/A)</strong> vs. PhotoPlace 1-bounce 20.27 dB (w/ GT geom &amp; lights), and (4) <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS</strong>, <code>SVG-IR</code> OOMs 24 GB at s=64, <code>R3DG</code> fails to converge on rooms, and none support 1:1 CAD placement or physics.</p>
+          <p>We ran exact upstream code for all 4 open-source Relightable 3DGS methods across 16 runs on ScanNet++ + Calibrated Mitsuba 3 IIF rooms (Section 10H, audited for Y14&ndash;Y19, Y51 &amp; Y54). Comparing like-for-like against Stage-1 plain-3DGS passes (<code>SVG-IR 25.99 dB</code> in 23.2 min, <code>GI-GS 25.95 dB</code> in 39.1 min, <code>IRGS 25.93 dB</code>), PhotoPlace&apos;s strict 56-view MCMC (26.34 dB in 1.99 min) leads by ~0.4 dB in 12&ndash;20&times; less Stage-1 time (and 22&ndash;64&times; less than their 44&ndash;128 min full Stage-1+2 pipelines, whose Stage-2 decomposed NVS drops to 22.2&ndash;24.5 dB). On <code>envmap3</code> with exact Mitsuba compass heading (Y51), all 4 distant-HDRI baselines still project skyboxes through solid walls (raw 4.37&ndash;11.52 dB; 20.90&ndash;23.80 dB even with an artificial &times;0.023&ndash;0.132 brightness multiplier; r=0.174&ndash;0.629), while PhotoPlace 1-bounce (with GT geometry &amp; lights, GI head disabled per Y1) achieves <strong>25.80 dB raw &amp; scale-invariant PSNR</strong> (&times;1.01/&times;0.88 scale, r=0.811). All 4 also have <strong>zero local interior emitter support (N/A)</strong> vs. PhotoPlace 1-bounce 20.27 dB (w/ GT geom &amp; lights), <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS</strong>, <code>SVG-IR</code> OOMs 24 GB at s=64, <code>R3DG</code> fails to converge on rooms, and none support 1:1 CAD placement or physics.</p>
         </details>
         <details class="pn-rebuttal">
           <summary>Q7: &ldquo;Why not use GPT-6.3 Astra + AHa-3D (arXiv:2612.15487) to author a procedural Blender digital twin instead?&rdquo;</summary>

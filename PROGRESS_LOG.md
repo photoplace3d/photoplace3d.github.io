@@ -2,6 +2,25 @@
 
 Last updated: December 16, 2026
 
+## Update 15 (December 16, 2026) - Phase 3 Final Audit (`Y51`-`Y58`), Heading-Corrected `envmap3` 5-Method Table (`25.80 dB` Raw), & `Pi3X` Live Phone SfM Default
+
+### Final Audited Findings & Engineering Upgrades
+1. **Y51 Mitsuba HDRI Compass Heading Fix (All 5 Methods Re-Rendered & Uniformly PNG-Scored):**
+   - Fixed 180° (PhotoPlace, GI-GS, IRGS) & 90° (R3DG, SVG-IR) compass offsets against Mitsuba's `u = atan2(x, -z)/(2pi)` across all 5 methods on calibrated `iif_livingroom` & `iif_kitchen` (`envmap3_gt`, 2-room mean vs. Black `17.32 dB` & Flat Grey `20.73 dB`):
+   - **PhotoPlace 1-Bounce (GT geom & lights, Y16; GI head OFF per Y1):** **`25.80 dB` raw & scale-inv PSNR** (`27.26` LR / `24.34` Kit), **`0.7050` SSIM**, physical scale **`x1.009 / x0.881`** (zero brightness fudge!), **`r = 0.8110`** log-luma corr, `0.7006` log-luma SSIM (`0.11 / 0.115` mean level).
+   - **GI-GS (ICLR'25):** `4.37 dB` raw / `23.80 dB` scale-inv (`x0.026 / x0.023`), `r = 0.5597` (`0.67-0.74` skybox wall bleed).
+   - **SVG-IR (CVPR'25):** `5.74 dB` raw / `23.58 dB` scale-inv (`x0.034 / x0.026`), `r = 0.6288` (`0.57-0.66`).
+   - **IRGS (CVPR'25):** `7.96 dB` raw / `22.34 dB` scale-inv (`x0.039 / x0.044`), `r = 0.4726` (`0.49-0.52`).
+   - **R3DG (ECCV'24, failed on indoor rooms, Y19):** `11.52 dB` raw / `20.90 dB` scale-inv (`x0.067 / x0.132`), `r = 0.1744`.
+2. **Y54 Like-for-Like Stage-1 Plain-3DGS Comparison (ScanNet++ Strict-56):**
+   - Added Stage-1 plain-3DGS baselines (`GI-GS 25.95 dB` in `39.1 min`, `SVG-IR 25.99 dB` in `23.2 min`, `IRGS 25.93 dB`) alongside PhotoPlace strict-56 MCMC (`26.34 dB` in `1.99 min`, `~0.4 dB` like-for-like lead in `12-20x` less Stage-1 time, cleanly separated from `44-128 min` Stage-1+2 relightable training).
+3. **Phone AR WebGL, Throw Mode, & `Pi3X` Live SfM Default (`Y48`, `Y52`-`Y58`):**
+   - `Y52` & `Y48`: `renderer.render` wrapper tracks light & visible shadow-caster matrices (`0%` wrong WebXR shadow pixels, `0` stale pixels on modal open, `0` idle shadow passes) and extracts full `(-pi, +pi]` quaternion yaw (`0/45/90/120/180/-135 deg` exact).
+   - `Y53` & `Y57`: Untouched scanned furniture stays uncovered (selected target wireframe outline only until struck); `set_pinned_obbs` early-returns on unchanged pins and `ar_games.js` excludes `arena_ver` from mesh cache keys (`10_impulse_rebuild.mjs`: `0/30` rebuilds, `0` shader links, `0` GPU buffers).
+   - `Y55`, `Y56`, `Y31`, `Y2`, `Y11`: Exact 2D AABB prop separation (`0/12` rooms over `0.14 m`, max tick-1 jump `0.11 m`), `ROOM_LIGHTING_VERSION = 2` auto-refresh for saved scans (`live_scan` `25.7 -> 65.5 deg`), falling vase strictly dissipative (`3.90 -> 2.71 J`), restored saved GI checkpoint proxy (`30.75 / 26.90 / 27.87 dB`), and fixed NeuralRT left-right SH flip `[1, 4, 5]`.
+   - `Y58` + `Pi3X` Default SfM: `Pi3X` (`yyfz233/Pi3X`) is now the default live phone SfM backend (`--sfm-backend mapanything` fallback), with center-crop aspect matching, persisted per-keyframe `pixel_window`, and orientation-invariant focal normalization for mixed portrait/landscape captures.
+---
+
 ## Update 14 (December 16, 2026) - Comprehensive Phase 3 Scientific & Engineering Audit (Claude Review Y1-Y50 Addressed)
 
 ### Major Fixes & Honest Re-Evaluations
