@@ -2,6 +2,22 @@
 
 Last updated: December 15, 2026
 
+## Update 13 (December 15, 2026) - Direct `AHa-3D 1.0 (GPT-6.3 Astra)` ScanNet++ Benchmark (`+11.90 dB / 360x Faster`), 20-Room `Pi3X` SfM Pareto Discovery (`140` Runs), & 3 Zero-API Physics Imports Verified
+
+### What We Benchmarked, Imported & Verified
+1. **Direct Held-Out ScanNet++ `9071e139d9` Comparison: `AHa-3D 1.0 (GPT-6.3 Astra)` vs. PhotoPlace (`scripts/run_aha3d_scannetpp_comparison.py`, `aha3d_vs_photoplace_9071e139d9.png`):**
+   - Ran official `AHa-3D 1.0 Minimum Mode (gpt-6.3-astra)` on 24 strictly training DSLR views + exact metric poses + the oracle 55k ScanNet++ metric cloud, holding out the exact same 8 unseen DSLR cameras (`frame_0000..0056`).
+   - AHa-3D built & verified a packed 28 MB Blender scene (`89` roots, `1,657` meshes, `41` materials, `7` lights, `98.4%` within 5 cm of oracle cloud) in **17.6 min (`1,054 s`)**, spending **119 LLM calls, 89 image inspections, and 14.27M input / 42.1k output tokens** (exhausting a full ChatGPT Plus quota on 1 room).
+   - Held-out Cycles GPU (64 spp, RTX A5000): **`17.41 dB` PSNR / `0.6574` SSIM / `0.3048` LPIPS @ `7.22 s/f (0.14 FPS)`** vs. **PhotoPlace (Ours)**: **`29.31 dB (+11.90 dB)` / `0.9408 (+0.283)` / `0.0878 (3.47x lower LPIPS)`** in **1.76 min (10.0x faster, `$0` tokens)** and **`49.9 FPS` (`20.1 ms/f` = 360x faster live relighting on the exact same RTX A5000!)**.
+2. **20-Room ScanNet++ `Pi3X` SfM Front-End Ablation (`140` Reconstructions, `scannetpp_scale20_sfm_with_pi3x.png`):**
+   - Benchmarked `yyfz233/Pi3X` (`10v RGB`, `10v+ARKit`, `20v+ARKit`) against `MapAnything` and `Meta LoopMap` on the exact same 20 rooms:
+   - **`Pi3X + ARKit (20v)` is the new overall Pareto Champion:** **`2.69 s`** (**3.17x faster** than LoopMap 20v `8.53 s`), **`#1 Raw Metric CD (15.4 cm`** vs. `21.3 cm` MapAnything / `65.6 cm` LoopMap), **`#1 Collision F1 (0.974`** vs. `0.948` / `0.938`), **`0.676` F1@5cm / `13.3 cm` Sim(3) CD**, and **22% lower VRAM (`11.6` vs. `14.8 GB`)**! Even unposed `Pi3X RGB (10v)` runs in **`1.03 s` (`9.6 GB`)**, slashing MapAnything RGB pose error 53.8% (`13.68° -> 6.32°`) and floor error 68.8% (`27.34 -> 8.52 cm`).
+3. **3 Zero-API AHa-3D Physics Imports Implemented & Real-Data Ablated (`22/22` pytest + `runs/aha3d_imports_ablation_v1/summary.json`):**
+   - **Auto 3D Window Portals (`window_portals.py`):** 4/4 real rooms localized in 6-48 ms CPU (found all 3 north-wall window bays on `9071e139d9` at exact `y=4.83m`) & auto-aims `window_mullions` sun emitters.
+   - **3DGS Eq. 10 Surface De-Lighting (`appearance_solvers.py` -> `QwenMaterialEditor3DGS`):** Across 3 real ScanNet++ 3DGS rooms, cuts baked floor illumination variance **-24.2%** (`-32.4%` on `9071`), cuts highlight/shadow clipping **11.4x** (`0.80% -> 0.07%`), and keeps `0.000000` bit-exact revert.
+   - **Closed-Form Linear Light-Power & Kelvin Solver (`fit_linear_light_powers`):** On 4 SyncLight Real DSLR rooms (15 held-out views), improves direct lightmaps by **+1.68 dB** (`26.61 -> 28.29 dB`, SSIM `0.9324 -> 0.9351`) in 253 ms CPU with zero neural weights.
+   - Added `AHa-3D 1.0 (arXiv:2612.15487)` to Tab 6 (`Literature vs. Ours`), Tab 7 (`Paper Notes`), `docs/PAPER_WRITING_NOTES.md`, and **Rebuttal Q7**.
+
 ## Update 12 (December 15, 2026) - Apples-to-Apples Empty-Room ScanNet++ Relightable 3DGS View #0 Fix (`29.81 dB @ 50.5 FPS`), SIGGRAPH Visual Pipeline Figure (Real `9071e139d9` Intermediates), & Bias-Free 4-AFC Odd-One-Out Visual Turing Test (`120/120` Claude + Codex Trials, 4-Way `kappa=0.755`)
 
 ### What We Upgraded & Verified
