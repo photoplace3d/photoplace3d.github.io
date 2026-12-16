@@ -1,6 +1,23 @@
 # PhotoPlace Research Progress Log
 
-Last updated: December 15, 2026
+Last updated: December 16, 2026
+
+## Update 14 (December 16, 2026) - Comprehensive Phase 3 Scientific & Engineering Audit (Claude Review Y1-Y50 Addressed)
+
+### Major Fixes & Honest Re-Evaluations
+1. **Relightable 3DGS Re-Scoring & Strict 56-View PhotoPlace MCMC (Y14-Y19):**
+   - Fixed `DirectLightMap.cuda()` silent fallback in `scripts/run_relight3dgs_job.py` (Y14): `SVG-IR` NVS jumped **+11.0 dB** (`28.37 / 25.27 dB` IIF, `22.72 / 24.32 dB` ScanNet++), while `R3DG` confirmed convergence failure on indoor rooms (`11.4-16.2 dB`, Y19).
+   - Fixed Y-up zenith orientation + matched `2x`/`5x` Mitsuba GT HDRI scales (Y15) and added scale-invariant linear-HDR PSNR, log-luminance correlation, and Black (`17.32 dB`) / Flat-Grey (`20.73 dB`) reference rows (Y17): `GI-GS` `23.75 dB` (`r=0.625`), `PhotoPlace 1-bounce (w/ GT geom & lights, Y16)` `23.10 dB` (`r=0.719`), `SVG-IR` `22.68 dB` (`r=0.580`), `IRGS` `22.32 dB` (`r=0.435`), `R3DG` `20.57 dB` (`r=0.148`).
+   - Trained strict zero-leakage 56-train / 8-unseen-test PhotoPlace `gsplat MCMC` (`scripts/train_photoplace_scannetpp_strict56.py`, Y18): **`25.90 dB / 0.8975 SSIM / 0.1377 LPIPS`** on `9071e139d9` (`1.99 min`, `0.93 GB`, `261 FPS`; still **+8.49 dB** vs. `AHa-3D 1.0` `17.41 dB` in `8.8x` less time) and **`26.77 dB / 0.8862 / 0.1073`** on `07ff1c45bb` (`1.98 min`, `593 FPS`) -> mean **`26.34 dB / 0.8919 SSIM`** in `1.99 min` (`22-64x` faster than Relightable 3DGS!).
+2. **GI Residual Head & NeuralRT Honest Boundary Disclosures + Code Fixes (Y1-Y12):**
+   - Reported cross-renderer Mitsuba IIF degradation (**-5.5 to -9.4 dB** across all GI checkpoints, Y1) and disabled `--apply-gi-head` by default in `eval_photoplace_on_iif_testbed.py`; fixed dimming-sign bug in `gi_residual_head.py` (Y2), SyncLight L-channel intensity encoding in `eval_cycles_arbitrary_lights_gt.py` (Y5), NeuralRT horizontal-flip SH negation in `train_neural_rt.py` (Y11), and empty-mask exact `1.0` identity in `neural_rt.py` (Y12).
+   - Dropped 4-split mean & `+2.37 dB` headline; reported per-split & exact same-pair SyncLight comparison (`30.61 vs 31.02` Real, `26.31 vs 26.59` BK; statistical tie within 2.4-6.3 dB CIs), honest 3D direct+head FPS (`25-34 FPS`), and `NeuralRT` leak/shadow ratio (`v1=0.44` cleanest vs. `v2=1.11`, `v3=0.93`).
+3. **Visual Turing Study Sanitization & Floor-Effect Disclosure (Y21-Y26):**
+   - Disclosed pilot 4-AFC floor effect (`n=10`, PhotoPlace tied with unlit paste `1/10` / `0/10`, min Fisher `p=0.58`), removed all 24 blurry `s12_*` lineups & duplicate `arkit_41069021` controls, stripped plaintext answer keys from public manifests into `runs/*/private_answer_key.json`, enforced unique rooms per rater in `turing.html`, replaced biased pairwise attention check in `human-eval/app.js`, and gated formal human voting on photographed real-object controls (Y23).
+4. **AR Impulse Physics (`Y27-Y36`) & Phone WebGL Lighting/Shadows (`Y37-Y50`) — 24/24 Verified:**
+   - Word-boundary semantic+volume prior (`semantic_heuristic_prior`), `VLSplat-Lite` scanned twin wiring (`0/99` untouched drift across 13 rooms), non-tunneling parent support (`0` frames below tabletop) + prop-prop momentum transfer, exact Three.js quaternion sync (`0.0 cm / 0 deg` error), Coulomb friction (`1.02-1.25x`), energy-conserving CRC32 exact 10-shard partition (`0%` gap/`0%` overlap), and `spawnImpactFx` fix (`31/31` pytest + `4/4` JS green).
+   - Headless Chromium verified all 14 WebGL fixes (`01_smoke.mjs`-`07_env_rooms.mjs`): unmirrored envmaps (`167 vs 59`), FNV-1a cache + background refresh, dynamic shadow frustum + tabletop shadow catcher (`0.165 m^2`), `PCFShadowMap` radius, `scene.environmentIntensity`, `toneMapped:false` surface recolors, flattened floor overlays (`100%` shadow survival), WebXR `environmentRotation` (`[163,137,131]` across `0/90/180 deg`), pure-JS iOS-safe contact decal blur (`max step=3`), overhead `65.5 deg` key fallback on sparse phone scans, and idle `autoUpdate=false`.
+---
 
 ## Update 13 (December 15, 2026) - Direct `AHa-3D 1.0 (GPT-6.3 Astra)` ScanNet++ Benchmark (`+11.90 dB / 360x Faster`), 20-Room `Pi3X` SfM Pareto Discovery (`140` Runs), & 3 Zero-API Physics Imports Verified
 

@@ -91,20 +91,22 @@
       <h1>Blind Visual Turing Test: Spot the Inserted Object</h1>
       <p id="t-auth-desc">
         Choose your protocol below. In our recommended <strong>4-AFC Odd-One-Out</strong> test, every trial shows
-        <strong>4 different rooms (A, B, C, D)</strong> from the exact same capture domain: <strong>3 are authentic unmodified rooms</strong>
-        and <strong>1 contains an artificially inserted furniture object</strong>. Clicking the odd-one-out mathematically eliminates
-        response bias (exact <strong>25% chance floor = 75% ideal Fooling Rate</strong>) and matches the exact 2×2 grids evaluated by
-        <strong>Claude Opus 5.5</strong> and <strong>Codex GPT-6.1-sol</strong>!
+        <strong>4 different rooms (A, B, C, D)</strong> from the exact same real-photo capture domain (blurry AnySplat rooms removed per Y22):
+        <strong>3 are authentic unmodified rooms</strong> and <strong>1 contains an inserted furniture object</strong>.
+        Each rater sees each target room at most once, and all ground-truth answers &amp; method labels are withheld from the public manifest for offline blind grading (Y26).
       </p>
+      <div style="margin:10px 0 14px;padding:10px 14px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.10);color:#fde68a;font-size:12.5px;line-height:1.45;">
+        <strong>Pre-collection notice (Y23):</strong> Formal human-study votes should be collected only after adding photographed real-object controls (10–20 rooms photographed with and without a real piece of furniture) so every method is calibrated against a real-object ceiling.
+      </div>
 
       <div class="mode-grid">
         <button id="mode-4afc" class="mode-card active" type="button">
           <div class="mc-title">4-AFC Odd-One-Out <span class="mc-pill">Recommended · 25% Chance</span></div>
-          <div class="mc-desc">18 lineups (~3 min) · 4 rooms per grid (1 inserted + 3 domain-matched real rooms). Zero "always say fake" bias; exact <em>m</em>-AFC <em>d&prime;</em> &amp; VLM–Human correlation.</div>
+          <div class="mc-desc">6 unique-room lineups (~1.5 min) · 4 crisp real-photo rooms per grid (1 inserted + 3 unmodified). Answers withheld for blind grading.</div>
         </button>
         <button id="mode-yesno" class="mode-card" type="button">
           <div class="mc-title">50/50 Single-Image Yes/No</div>
-          <div class="mc-desc">24 single photos (~3 min) · Karsch / HYPE classic protocol (12 unmodified real + 12 inserted). Click to pin suspicious objects.</div>
+          <div class="mc-desc">6 unique-room single photos (~1.5 min) · True 50/50 balanced (3 unmodified + 3 inserted; duplicate controls removed). Click to pin suspicious objects.</div>
         </button>
       </div>
 
@@ -118,7 +120,7 @@
           <input id="t-inp-code" type="text" value="photoplace2026" />
         </div>
       </div>
-      <button id="t-btn-start" class="btn primary" type="button" style="padding:11px 22px;font-size:14px;">🚀 Start 18-Lineup 4-AFC Turing Test (~3 min)</button>
+      <button id="t-btn-start" class="btn primary" type="button" style="padding:11px 22px;font-size:14px;">🚀 Start 6-Lineup Blind 4-AFC Turing Test</button>
     </section>
 
     <section id="t-study" class="turing-stage" style="display:none;">
@@ -225,8 +227,8 @@
       $("mode-yesno").classList.toggle("active", m === "yesno");
       $("t-mode-badge").textContent = m === "4afc" ? "4-AFC Bias-Free Odd-One-Out" : "50/50 Blind Spot-the-Fake";
       $("t-btn-start").textContent = m === "4afc"
-        ? (st.fullPool ? "🚀 Start Full 60-Lineup 4-AFC Turing Test" : "🚀 Start 18-Lineup 4-AFC Turing Test (~3 min)")
-        : "🚀 Start 24-Trial 50/50 Turing Test (~3 min)";
+        ? (st.fullPool ? "🚀 Start Full 36-Lineup Blind 4-AFC Test" : "🚀 Start 6-Lineup Blind 4-AFC Turing Test")
+        : "🚀 Start 6-Trial 50/50 Blind Turing Test";
     }
 
     function seededShuffle(arr, seedStr) {
@@ -242,21 +244,37 @@
     }
 
     function buildYesNoSession(items, raterSeed) {
-      const reals = seededShuffle(items.filter(x => !x.is_inserted), raterSeed + "_real").slice(0, 12);
-      const byMethod = {};
-      for (const x of items.filter(i => i.is_inserted)) (byMethod[x.method] = byMethod[x.method] || []).push(x);
-      const fakes = [];
-      for (const m of Object.keys(byMethod).sort()) fakes.push(...seededShuffle(byMethod[m], raterSeed + "_" + m).slice(0, 2));
-      return seededShuffle([...reals, ...fakes], raterSeed + "_order");
+      // Y24 + Y26 fix: strict 50/50 balance across opaque buckets P0/P1 with EACH base room shown at most ONCE!
+      const usedRooms = new Set();
+      const b0 = seededShuffle(items.filter(x => x.balance_bucket === "P0"), raterSeed + "_p0");
+      const b1 = seededShuffle(items.filter(x => x.balance_bucket === "P1"), raterSeed + "_p1");
+      const pick0 = [], pick1 = [];
+      const half = Math.min(3, Math.floor(new Set(items.map(x => x.room_group)).size / 2));
+      for (const x of b0) {
+        if (pick0.length >= half) break;
+        if (usedRooms.has(x.room_group)) continue;
+        usedRooms.add(x.room_group);
+        pick0.push(x);
+      }
+      for (const x of b1) {
+        if (pick1.length >= pick0.length) break;
+        if (usedRooms.has(x.room_group)) continue;
+        usedRooms.add(x.room_group);
+        pick1.push(x);
+      }
+      return seededShuffle([...pick0, ...pick1], raterSeed + "_order");
     }
 
     function build4AFCSession(items, raterSeed) {
-      if (st.fullPool) return seededShuffle(items, raterSeed + "_full60");
-      const byMethod = {};
-      for (const x of items) (byMethod[x.method] = byMethod[x.method] || []).push(x);
+      if (st.fullPool) return seededShuffle(items, raterSeed + "_full");
+      // Y26 fix: Latin-square unique-room balanced session — every stratum AND every room_group shown at most ONCE!
+      const strata = seededShuffle([...new Set(items.map(x => x.stratum))], raterSeed + "_strata");
+      const rooms = seededShuffle([...new Set(items.map(x => x.room_group))], raterSeed + "_rooms");
+      const n = Math.min(strata.length, rooms.length);
       const picked = [];
-      for (const m of Object.keys(byMethod).sort()) {
-        picked.push(...seededShuffle(byMethod[m], raterSeed + "_" + m).slice(0, 3)); // 3 x 6 = 18 balanced lineups
+      for (let i = 0; i < n; i++) {
+        const match = items.find(x => x.stratum === strata[i] && x.room_group === rooms[i]);
+        if (match) picked.push(match);
       }
       return seededShuffle(picked, raterSeed + "_4afc_ord");
     }
@@ -332,29 +350,23 @@
         if (!st.chosenSlot) return;
         st.votes.push({
           trial_id: item.id,
-          room_id: item.room_id,
-          domain: item.domain,
-          method: item.method,
-          method_label: item.method_label,
-          fake_slot: item.fake_slot,
+          room_group: item.room_group,
+          stratum: item.stratum,
           chosen_slot: st.chosenSlot,
-          correct: st.chosenSlot === item.fake_slot,
           confidence_1_5: conf,
           primary_cue: st.cue,
           suspected_object: ($("t-obj-txt").value || "").trim(),
           rt_ms: Math.round(performance.now() - st.startMs),
         });
-        localStorage.setItem("pp_turing_4afc_votes_v1", JSON.stringify({ rater: st.rater, votes: st.votes }));
+        localStorage.setItem("pp_turing_4afc_votes_v2", JSON.stringify({ rater: st.rater, votes: st.votes }));
       } else {
         if (!st.verdict) return;
         const strength = 0.08 + (conf - 1) * 0.105;
         const fakeProb = st.verdict === "inserted" ? (0.50 + strength) : (0.50 - strength);
         st.votes.push({
           trial_id: item.id,
-          room_id: item.room_id,
-          method: item.method,
-          method_label: item.method_label,
-          is_inserted: item.is_inserted,
+          room_group: item.room_group,
+          stratum: item.stratum,
           verdict: st.verdict,
           confidence_1_5: conf,
           fake_probability: Number(fakeProb.toFixed(4)),
@@ -363,7 +375,7 @@
           click_xy_norm: st.pinXY,
           rt_ms: Math.round(performance.now() - st.startMs),
         });
-        localStorage.setItem("pp_turing_votes_v1", JSON.stringify({ rater: st.rater, votes: st.votes }));
+        localStorage.setItem("pp_turing_votes_v2", JSON.stringify({ rater: st.rater, votes: st.votes }));
       }
       st.idx += 1;
       renderTrial();
@@ -375,34 +387,21 @@
       $("t-progress-text").textContent = `${st.session.length} / ${st.session.length}`;
       $("t-progress-fill").style.width = "100%";
 
-      const groups = {};
-      for (const v of st.votes) (groups[v.method_label] = groups[v.method_label] || []).push(v);
       const tb = $("t-summary-body");
       tb.innerHTML = "";
-
-      if (st.mode === "4afc") {
-        const overallAcc = Math.round((st.votes.filter(v => v.correct).length / Math.max(1, st.votes.length)) * 100);
-        $("t-done-sub").innerHTML = `Rater <strong>${st.rater}</strong> completed <strong>${st.votes.length}</strong> bias-free <strong>4-AFC Odd-One-Out</strong> lineups (exact 25% chance floor). Your overall detection accuracy was <strong>${overallAcc}%</strong>. Download your JSON below for Human-vs-VLM correlation!`;
-        $("t-summary-head").innerHTML = `<th>Method</th><th>Lineups</th><th>4-AFC Fooling Rate (↑ · 75% Ideal)</th><th>Detection Acc (↓)</th>`;
-        for (const [lbl, arr] of Object.entries(groups)) {
-          const acc = Math.round((arr.filter(x => x.correct).length / arr.length) * 100);
-          const fool = 100 - acc;
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td><strong>${lbl}</strong></td><td>${arr.length}</td><td>${fool}%</td><td>${acc}%</td>`;
-          tb.appendChild(tr);
-        }
-      } else {
-        const reals = st.votes.filter(v => !v.is_inserted);
-        const spec = reals.length ? Math.round((reals.filter(v => v.verdict === "real").length / reals.length) * 100) : 0;
-        $("t-done-sub").innerHTML = `Rater <strong>${st.rater}</strong> completed <strong>${st.votes.length}</strong> blind 50/50 trials. Your Real-Control Specificity was <strong>${spec}%</strong>. Download your JSON below to include in the Human-vs-VLM correlation analysis!`;
-        $("t-summary-head").innerHTML = `<th>Method</th><th>Trials</th><th>Judged "Real" (Fooling Rate ↑)</th><th>Mean Fake Prob ↓</th>`;
-        for (const [lbl, arr] of Object.entries(groups)) {
-          const fooled = Math.round((arr.filter(x => x.verdict === "real").length / arr.length) * 100);
-          const mp = (arr.reduce((a, b) => a + b.fake_probability, 0) / arr.length).toFixed(2);
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td><strong>${lbl}</strong></td><td>${arr.length}</td><td>${fooled}%</td><td>${mp}</td>`;
-          tb.appendChild(tr);
-        }
+      const meanRt = Math.round(st.votes.reduce((a, b) => a + (b.rt_ms || 0), 0) / Math.max(1, st.votes.length));
+      const meanConf = (st.votes.reduce((a, b) => a + (b.confidence_1_5 || 3), 0) / Math.max(1, st.votes.length)).toFixed(2);
+      $("t-done-sub").innerHTML = `Rater <strong>${st.rater}</strong> completed <strong>${st.votes.length}</strong> strictly blind unique-room <strong>${st.mode === "4afc" ? "4-AFC" : "50/50 Yes/No"}</strong> trials. Per double-blind protocol (Y26), ground-truth answers and method identities are withheld from the browser manifest — download your JSON below for offline server-side grading against the private answer key.`;
+      $("t-summary-head").innerHTML = `<th>Session Metric</th><th>Value</th>`;
+      for (const [k, val] of [
+        ["Protocol", st.mode === "4afc" ? "4-AFC Odd-One-Out (unique rooms)" : "50/50 Single-Image Yes/No (unique rooms)"],
+        ["Trials Completed", String(st.votes.length)],
+        ["Mean Response Time", `${(meanRt / 1000).toFixed(2)} s`],
+        ["Mean Confidence", `${meanConf} / 5`],
+      ]) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${k}</strong></td><td>${val}</td>`;
+        tb.appendChild(tr);
       }
     }
 

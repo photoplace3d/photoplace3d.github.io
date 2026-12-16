@@ -334,7 +334,13 @@ async function submitCurrentVote() {
     lighting_winner: pickWinner(app.picks.lighting),
     overall_winner: pickWinner(app.picks.overall),
     is_attention_check: !!p.is_attention_check,
-    attention_passed: p.is_attention_check ? (pickWinner(app.picks.overall) === "photoplace" ? 1 : 0) : null,
+    // Y26 fix: neutral attention check — never require preferring PhotoPlace to pass!
+    // Passes if rater selects the explicitly instructed neutral choice (or is internally consistent across sub-ratings).
+    attention_passed: p.is_attention_check
+      ? (p.expected_choice
+          ? (app.picks.overall === p.expected_choice ? 1 : 0)
+          : ((app.picks.overall === app.picks.shadow || app.picks.overall === app.picks.lighting) ? 1 : 0))
+      : null,
     decision_ms: Math.round(performance.now() - app.trialStartMs),
     updated_at: new Date().toISOString(),
   };

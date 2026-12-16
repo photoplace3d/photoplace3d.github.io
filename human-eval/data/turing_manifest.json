@@ -1,611 +1,328 @@
 {
-  "version": "turing_v1_75",
-  "created_at": "2026-12-12",
-  "protocol": "Karsch (SIGGRAPH'11/TOG'14) + HYPE (NeurIPS'19) 50/50 Balanced Visual Turing Test",
-  "total_pool": 75,
-  "n_real_controls": 15,
-  "n_inserted": 60,
-  "human_session_size": 24,
+  "version": "turing_yesno_v2_crisp_blind",
+  "created_at": "2026-12-16",
+  "protocol": "Blind 50/50 Balanced Single-Image Visual Turing Test (crisp real-photo rooms only; duplicate controls deduplicated per Y24; answers withheld per Y26)",
+  "pre_collection_notice": "Pending photographed real-object controls (Y23) before formal human-study data collection.",
+  "total_pool": 45,
+  "unique_base_rooms": 7,
+  "n_bucket_P0": 9,
+  "n_bucket_P1": 36,
+  "human_session_size": 6,
   "items": [
-    {
-      "id": "turing_001",
-      "media": "media/turing/turing_001.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
     {
       "id": "turing_002",
       "media": "media/turing/turing_002.png",
-      "room_id": "arkit_41069021_floor_lamp",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_003",
-      "media": "media/turing/turing_003.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_004",
-      "media": "media/turing/turing_004.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_005",
-      "media": "media/turing/turing_005.png",
-      "room_id": "scene0046_00",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
+      "room_group": "B5",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_006",
       "media": "media/turing/turing_006.png",
-      "room_id": "scene0046_00",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_007",
-      "media": "media/turing/turing_007.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_008",
-      "media": "media/turing/turing_008.png",
-      "room_id": "9071e139d9",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_009",
-      "media": "media/turing/turing_009.png",
-      "room_id": "s12_5942004064",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_010",
-      "media": "media/turing/turing_010.png",
-      "room_id": "s12_acd69a1746",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_011",
-      "media": "media/turing/turing_011.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_012",
-      "media": "media/turing/turing_012.png",
-      "room_id": "9071e139d9",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_013",
-      "media": "media/turing/turing_013.png",
-      "room_id": "scene0084_00",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_014",
-      "media": "media/turing/turing_014.png",
-      "room_id": "9071e139d9",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_015",
-      "media": "media/turing/turing_015.png",
-      "room_id": "9071e139d9",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_016",
-      "media": "media/turing/turing_016.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_017",
-      "media": "media/turing/turing_017.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_018",
-      "media": "media/turing/turing_018.png",
-      "room_id": "s12_acd69a1746",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_019",
-      "media": "media/turing/turing_019.png",
-      "room_id": "s12_acd69a1746",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_020",
-      "media": "media/turing/turing_020.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_021",
-      "media": "media/turing/turing_021.png",
-      "room_id": "s12_acd69a1746",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_022",
-      "media": "media/turing/turing_022.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_023",
-      "media": "media/turing/turing_023.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_024",
-      "media": "media/turing/turing_024.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
+      "room_group": "B6",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_025",
       "media": "media/turing/turing_025.png",
-      "room_id": "arkit_41069021_cabinet",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_026",
-      "media": "media/turing/turing_026.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_027",
-      "media": "media/turing/turing_027.png",
-      "room_id": "scene0046_00",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_028",
-      "media": "media/turing/turing_028.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
+      "room_group": "B5",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_029",
       "media": "media/turing/turing_029.png",
-      "room_id": "scene0084_00",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_030",
-      "media": "media/turing/turing_030.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_031",
-      "media": "media/turing/turing_031.png",
-      "room_id": "s12_acd69a1746",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_032",
-      "media": "media/turing/turing_032.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
+      "room_group": "B7",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_033",
       "media": "media/turing/turing_033.png",
-      "room_id": "07ff1c45bb",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_034",
-      "media": "media/turing/turing_034.png",
-      "room_id": "07ff1c45bb",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_035",
-      "media": "media/turing/turing_035.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_036",
-      "media": "media/turing/turing_036.png",
-      "room_id": "s12_acd69a1746",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_037",
-      "media": "media/turing/turing_037.png",
-      "room_id": "s12_5942004064",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_038",
-      "media": "media/turing/turing_038.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
+      "room_group": "B1",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_039",
       "media": "media/turing/turing_039.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
+      "room_group": "B2",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_040",
       "media": "media/turing/turing_040.png",
-      "room_id": "acd69a1746_full",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_041",
-      "media": "media/turing/turing_041.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_042",
-      "media": "media/turing/turing_042.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_043",
-      "media": "media/turing/turing_043.png",
-      "room_id": "s12_5942004064",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_044",
-      "media": "media/turing/turing_044.png",
-      "room_id": "s12_fb5a96b1a2",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_045",
-      "media": "media/turing/turing_045.png",
-      "room_id": "07ff1c45bb",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_046",
-      "media": "media/turing/turing_046.png",
-      "room_id": "9071e139d9",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_047",
-      "media": "media/turing/turing_047.png",
-      "room_id": "07ff1c45bb",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_048",
-      "media": "media/turing/turing_048.png",
-      "room_id": "27dd4da69e_ins0_ottoman_B072PZVYG5",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_049",
-      "media": "media/turing/turing_049.png",
-      "room_id": "s12_acd69a1746",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_050",
-      "media": "media/turing/turing_050.png",
-      "room_id": "s12_5942004064",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_051",
-      "media": "media/turing/turing_051.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_052",
-      "media": "media/turing/turing_052.png",
-      "room_id": "scene0084_00",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_053",
-      "media": "media/turing/turing_053.png",
-      "room_id": "scene0046_00",
-      "method": "photoplace",
-      "method_label": "PhotoPlace (Ours)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_054",
-      "media": "media/turing/turing_054.png",
-      "room_id": "scene0046_00",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_055",
-      "media": "media/turing/turing_055.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
-    },
-    {
-      "id": "turing_056",
-      "media": "media/turing/turing_056.png",
-      "room_id": "scene0084_00",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_057",
-      "media": "media/turing/turing_057.png",
-      "room_id": "07ff1c45bb",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_058",
-      "media": "media/turing/turing_058.png",
-      "room_id": "9071e139d9",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_059",
-      "media": "media/turing/turing_059.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_060",
-      "media": "media/turing/turing_060.png",
-      "room_id": "s12_5942004064",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_061",
-      "media": "media/turing/turing_061.png",
-      "room_id": "scene0046_00",
-      "method": "gpt_image_26_e2e_place",
-      "method_label": "ChatGPT Images 2.6 (T2 E2E)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_062",
-      "media": "media/turing/turing_062.png",
-      "room_id": "s12_09c1414f1b",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_063",
-      "media": "media/turing/turing_063.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_064",
-      "media": "media/turing/turing_064.png",
-      "room_id": "scene0046_00",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_065",
-      "media": "media/turing/turing_065.png",
-      "room_id": "s12_5942004064",
-      "method": "nano_banana_3_relight",
-      "method_label": "Nano Banana 3 (T1)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_066",
-      "media": "media/turing/turing_066.png",
-      "room_id": "arkit_41069021_coffee_table",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_067",
-      "media": "media/turing/turing_067.png",
-      "room_id": "07ff1c45bb",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
+      "room_group": "B4",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_068",
       "media": "media/turing/turing_068.png",
-      "room_id": "27dd4da69e_ins1_table_B0728KSP2R",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
+      "room_group": "B2",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
       "id": "turing_069",
       "media": "media/turing/turing_069.png",
-      "room_id": "9071e139d9",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
+      "room_group": "B3",
+      "stratum": "M7",
+      "balance_bucket": "P0"
     },
     {
-      "id": "turing_070",
-      "media": "media/turing/turing_070.png",
-      "room_id": "s12_5942004064",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
+      "id": "turing_005",
+      "media": "media/turing/turing_005.png",
+      "room_group": "B6",
+      "stratum": "M2",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_008",
+      "media": "media/turing/turing_008.png",
+      "room_group": "B3",
+      "stratum": "M3",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_011",
+      "media": "media/turing/turing_011.png",
+      "room_group": "B5",
+      "stratum": "M6",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_012",
+      "media": "media/turing/turing_012.png",
+      "room_group": "B3",
+      "stratum": "M5",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_013",
+      "media": "media/turing/turing_013.png",
+      "room_group": "B7",
+      "stratum": "M4",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_014",
+      "media": "media/turing/turing_014.png",
+      "room_group": "B3",
+      "stratum": "M6",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_015",
+      "media": "media/turing/turing_015.png",
+      "room_group": "B3",
+      "stratum": "M1",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_017",
+      "media": "media/turing/turing_017.png",
+      "room_group": "B2",
+      "stratum": "M4",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_022",
+      "media": "media/turing/turing_022.png",
+      "room_group": "B5",
+      "stratum": "M2",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_023",
+      "media": "media/turing/turing_023.png",
+      "room_group": "B2",
+      "stratum": "M6",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_024",
+      "media": "media/turing/turing_024.png",
+      "room_group": "B2",
+      "stratum": "M1",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_026",
+      "media": "media/turing/turing_026.png",
+      "room_group": "B2",
+      "stratum": "M3",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_027",
+      "media": "media/turing/turing_027.png",
+      "room_group": "B6",
+      "stratum": "M5",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_028",
+      "media": "media/turing/turing_028.png",
+      "room_group": "B2",
+      "stratum": "M5",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_034",
+      "media": "media/turing/turing_034.png",
+      "room_group": "B1",
+      "stratum": "M4",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_038",
+      "media": "media/turing/turing_038.png",
+      "room_group": "B5",
+      "stratum": "M4",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_045",
+      "media": "media/turing/turing_045.png",
+      "room_group": "B1",
+      "stratum": "M1",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_046",
+      "media": "media/turing/turing_046.png",
+      "room_group": "B3",
+      "stratum": "M4",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_047",
+      "media": "media/turing/turing_047.png",
+      "room_group": "B1",
+      "stratum": "M3",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_048",
+      "media": "media/turing/turing_048.png",
+      "room_group": "B2",
+      "stratum": "M2",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_051",
+      "media": "media/turing/turing_051.png",
+      "room_group": "B5",
+      "stratum": "M1",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_052",
+      "media": "media/turing/turing_052.png",
+      "room_group": "B7",
+      "stratum": "M3",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_053",
+      "media": "media/turing/turing_053.png",
+      "room_group": "B6",
+      "stratum": "M4",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_054",
+      "media": "media/turing/turing_054.png",
+      "room_group": "B6",
+      "stratum": "M6",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_056",
+      "media": "media/turing/turing_056.png",
+      "room_group": "B7",
+      "stratum": "M1",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_057",
+      "media": "media/turing/turing_057.png",
+      "room_group": "B1",
+      "stratum": "M2",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_058",
+      "media": "media/turing/turing_058.png",
+      "room_group": "B3",
+      "stratum": "M2",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_061",
+      "media": "media/turing/turing_061.png",
+      "room_group": "B6",
+      "stratum": "M1",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_063",
+      "media": "media/turing/turing_063.png",
+      "room_group": "B5",
+      "stratum": "M3",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_064",
+      "media": "media/turing/turing_064.png",
+      "room_group": "B6",
+      "stratum": "M3",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_066",
+      "media": "media/turing/turing_066.png",
+      "room_group": "B5",
+      "stratum": "M5",
+      "balance_bucket": "P1"
+    },
+    {
+      "id": "turing_067",
+      "media": "media/turing/turing_067.png",
+      "room_group": "B1",
+      "stratum": "M5",
+      "balance_bucket": "P1"
     },
     {
       "id": "turing_071",
       "media": "media/turing/turing_071.png",
-      "room_id": "07ff1c45bb",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
-    },
-    {
-      "id": "turing_072",
-      "media": "media/turing/turing_072.png",
-      "room_id": "arkit_41069021_armchair",
-      "method": "real_unmodified",
-      "method_label": "Real Unmodified Control",
-      "is_inserted": false
+      "room_group": "B1",
+      "stratum": "M6",
+      "balance_bucket": "P1"
     },
     {
       "id": "turing_073",
       "media": "media/turing/turing_073.png",
-      "room_id": "scene0084_00",
-      "method": "gpt_image_26_relight",
-      "method_label": "ChatGPT Images 2.6 (T1)",
-      "is_inserted": true
+      "room_group": "B7",
+      "stratum": "M2",
+      "balance_bucket": "P1"
     },
     {
       "id": "turing_074",
       "media": "media/turing/turing_074.png",
-      "room_id": "scene0084_00",
-      "method": "qwen_image_edit_20b",
-      "method_label": "Qwen-Image-Edit (20B)",
-      "is_inserted": true
+      "room_group": "B7",
+      "stratum": "M6",
+      "balance_bucket": "P1"
     },
     {
       "id": "turing_075",
       "media": "media/turing/turing_075.png",
-      "room_id": "scene0084_00",
-      "method": "placeit3d_unlit",
-      "method_label": "PlaceIt3D (Unlit)",
-      "is_inserted": true
+      "room_group": "B7",
+      "stratum": "M5",
+      "balance_bucket": "P1"
     }
   ]
 }

@@ -501,7 +501,7 @@
         <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
         our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
         <strong>Blackwell RTX PRO 6000</strong> scales zero-flicker 3DGRUT to <strong>41.8 FPS</strong> shadow-aware (<strong>411.7 FPS</strong> Pure OptiX, <strong>0.79 s</strong> warm 6v scan);
-        <strong>5-way generative relighting evaluation</strong> benchmarks PhotoPlace (<strong>+6.5&ndash;10.5 ms</strong>) head-to-head against <strong>SyncLight (NeurIPS&apos;26, 815 ms/f)</strong>, <strong>NVIDIA DiffusionRenderer (CVPR&apos;25, 173&ndash;177 s/16f)</strong>, and <strong>GR3EN (SIGGRAPH&apos;26, 342 s/17f on 4&times;A5000)</strong>; our full-320-room <strong><code>GI v3</code> 2D Capacity &times; Data Scaling Law</strong> hits <strong>26.12 dB / 0.918 SSIM at 105&ndash;186 FPS</strong> (<strong>+2.37 dB</strong> over 2.6B SyncLight at <code>153&times;</code> speed, <strong>30.76 dB / 0.963 SSIM</strong> on Real DSLR); our <strong>16-run 4-method Relightable 3DGS Dual-Testbed benchmark</strong> (<code>R3DG</code> ECCV&apos;24, <code>GI-GS</code> ICLR&apos;25, <code>SVG-IR</code> CVPR&apos;25, <code>IRGS</code> CVPR&apos;25) proves PhotoPlace onboards <strong>25&ndash;260&times; faster</strong>, beats all 4 by <strong>+4.28 to +7.62 dB</strong> on calibrated Mitsuba 3 <code>envmap3</code> GT, and uniquely solves <strong>local interior emitters (20.27 dB vs. N/A)</strong>; zero-shot PhotoPlace generalizes across <strong>8 GR3EN Eyeful Tower &amp; SyncLight Real DSLR rooms (7/8 coll-free, 1.13 s twin)</strong> and <strong><code>NeuralRT v3 (+SyncLight)</code></strong> slashes unconstrained real ScanNet++ leakage <strong>-56.3%</strong> (<code>0.0335 &rarr; 0.0146</code>);
+        <strong>5-way generative relighting evaluation</strong> benchmarks PhotoPlace (<strong>+6.5&ndash;10.5 ms</strong> deterministic) head-to-head against <strong>SyncLight (NeurIPS&apos;26, 815 ms/f)</strong>, <strong>NVIDIA DiffusionRenderer (CVPR&apos;25, 173&ndash;177 s/16f)</strong>, and <strong>GR3EN (SIGGRAPH&apos;26, 342 s/17f on 4&times;A5000)</strong>; our compact pixel-space <strong>lamp-edit residual head (<code>0.80M</code>)</strong> statistically ties 2.6B SyncLight on same-pair Real DSLR (<code>30.61</code> vs. <code>31.02 dB</code>) with higher Real SSIM (<code>0.9626</code> vs. <code>0.9376</code>) at <code>~150&times;</code> speed, while honestly disclosing its <strong>&minus;5.5 to &minus;9.4 dB cross-renderer degradation on Mitsuba 3 IIF</strong> (disabled by default on cross-renderer scenes; Y1&ndash;Y10); our <strong>16-run 4-method Relightable 3DGS Dual-Testbed benchmark</strong> (<code>R3DG</code> ECCV&apos;24, <code>GI-GS</code> ICLR&apos;25, <code>SVG-IR</code> CVPR&apos;25, <code>IRGS</code> CVPR&apos;25, Y14&ndash;Y19 audited) proves strict 56-view PhotoPlace MCMC onboards <strong>22&ndash;64&times; faster (<code>1.99 min</code>, <code>26.34 dB</code> zero-leakage ScanNet++ NVS)</strong> and uniquely supports <strong>local interior emitters (<code>20.27 dB</code> with GT geometry &amp; lights vs. <code>N/A</code>)</strong>; zero-shot PhotoPlace generalizes across <strong>8 GR3EN Eyeful Tower &amp; SyncLight Real DSLR rooms (7/8 coll-free, 1.13 s twin)</strong>;
         and our free-tier persistent Phone AR PWA (<code>photoplace-ar.mvp18.workers.dev</code>, WebGL 60 FPS photorealism audited, Claude Phase 2 review <code>X1&ndash;X37</code> closed) pairs <strong>Android Chrome WebXR 6-DoF</strong> + <strong>Continuous Auto-Scan</strong> with <strong>4 scene-aware AR games</strong> alongside our <a href="human-eval/"><strong>10-Room Blind 2AFC Human Study (109 pairs, incl. Nano Banana 3 &amp; ChatGPT Images 2.6)</strong></a>!
       </p>
     </div>
@@ -510,8 +510,8 @@
       <div class="kpi-card"><div class="kpi-val green">98.4%</div><div class="kpi-lbl">GT coll-free across ALL 126 PlaceIt3D ScanNet v2 rooms (701 tasks &middot; 93% vs 50% sunlit)</div></div>
       <div class="kpi-card"><div class="kpi-val green">41.8 FPS</div><div class="kpi-lbl">Zero-flicker shadow-aware 3DGRUT on Blackwell RTX PRO 6000 (20.9 FPS A5000 &middot; 0.0000 leak)</div></div>
       <div class="kpi-card"><div class="kpi-val green">24.38 dB</div><div class="kpi-lbl">12-room ScanNet++ clean MCMC rebuild (+5.68 dB &middot; 12/12 bit-exact L1=0.0000 revert)</div></div>
-      <div class="kpi-card"><div class="kpi-val green">26.12 dB</div><div class="kpi-lbl">GI v3 Full-320 4-Split Mean @ 105&ndash;186 FPS (+2.37 dB vs. 2.6B SyncLight at 153&times; speed)</div></div>
-      <div class="kpi-card"><div class="kpi-val green">20.27 dB</div><div class="kpi-lbl">Mitsuba 3 GT Local Interior Emitters (+4.3&ndash;7.6 dB envmap3 vs. 4 Relightable 3DGS baselines)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">26.34 dB</div><div class="kpi-lbl">Strict 56-view ScanNet++ MCMC NVS in 1.99 min (0.94 GB VRAM, 22&ndash;64&times; faster than Relightable 3DGS)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">20.27 dB</div><div class="kpi-lbl">Mitsuba 3 GT Local Interior Emitters (1-bounce w/ GT geom &amp; lights vs. N/A for all 4 HDRI 3DGS baselines)</div></div>
       <div class="kpi-card"><div class="kpi-val">109 Pairs</div><div class="kpi-lbl">10-Room Blind 2AFC Study (+ChatGPT Images 2.6, Nano Banana 3, Codex, Claude, Qwen)</div></div>
     </div>
 
@@ -819,7 +819,7 @@
   <line x1="696" y1="334" x2="725" y2="318" stroke="#15803d" stroke-width="1.4" marker-end="url(#aGreen)"/>
 </svg>
 
-        <figcaption><strong>Unified PhotoPlace Architecture (Sprints 1&ndash;7):</strong> One continuous roaming or 26-second onboarding pass (optional <code>LoopMap+ARKit Sim(3)</code> front-end + posed MCMC clean rebuild &amp; floor-safe pruning) powers collision- &amp; sunlit-aware 3D placement, zero-flicker Material- &amp; Shadow-Aware 3DGRUT ray tracing + additive <code>GI v3</code> multi-bounce residual (up to 186 FPS), reversible relighting/editing, and our Android WebXR + iOS Phone AR PWA with 4 scene-aware AR games + VLM-guided AR Impulse &amp; Voronoi Shatter.</figcaption>
+        <figcaption><strong>Unified PhotoPlace Architecture (Sprints 1&ndash;7):</strong> One continuous roaming or 26-second onboarding pass (<code>Pi3X</code> / <code>MapAnything</code> front-end + posed MCMC clean rebuild &amp; floor-safe pruning) powers collision- &amp; sunlit-aware 3D placement, zero-flicker Material- &amp; Shadow-Aware 3DGRUT ray tracing + deterministic virtual lighting (plus optional in-domain 2D lamp-edit residual head), reversible material editing, and our Android WebXR + iOS Phone AR PWA with 4 scene-aware AR games + semantic-prior AR Impulse &amp; Brittle Shatter.</figcaption>
       </div>
 
       <figure style="margin-top:22px;margin-bottom:8px;">
@@ -1233,19 +1233,19 @@
       </details>
       <figure style="margin-bottom:18px;"><img src="assets/figures/scannetpp_scale20_sfm_with_pi3x.png" alt="20-Room ScanNet++ SfM Ablation with Pi3X"><figcaption><strong>Scaled 20-Room ScanNet++ SfM Ablation (140 Reconstructions, Mean &amp; 95% Bootstrap CIs):</strong> <code>Pi3X + ARKit (20v)</code> achieves the overall Pareto optimum &mdash; <strong>#1 Raw Metric CD (15.4 cm)</strong>, <strong>#1 3D Collision F1 (0.974)</strong>, and near-tied completeness (13.3 vs. 12.3 cm) at <strong>3.17&times; lower latency</strong> than <code>LoopMap 20v</code> (2.69 s vs. 8.53 s) with native metric scale!</figcaption></figure>
 
-      <h3 class="subtitle">8A-2. Direct Held-Out ScanNet++ Comparison: <code>AHa-3D 1.0 (GPT-6.3 Astra)</code> vs. PhotoPlace &amp; 3 Zero-API Physics Imports <span class="badge-new">NEW</span></h3>
+      <h3 class="subtitle">8A-2. Direct Held-Out ScanNet++ Comparison: <code>AHa-3D 1.0 (GPT-6.3 Astra)</code> vs. PhotoPlace (Strict 56-View Split) &amp; 3 Zero-API Physics Imports <span class="badge-new">UPDATED</span></h3>
       <p>
         To directly test the new wave of <strong>GPT-6.3 Astra agentic Real2Sim Blender pipelines</strong>, we ran official <code>AHa-3D 1.0 Minimum Mode</code> (<code>Xu et al., arXiv:2612.15487, Dec&apos;26</code>) on ScanNet++ <code>9071e139d9</code>, giving it <strong>24 strictly training DSLR frames + exact metric poses + the oracle 55k ScanNet++ metric 3D cloud</strong> while holding out the exact same <strong>8 unseen DSLR test views (<code>frame_0000..0056</code>)</strong>.
         AHa-3D authored an impressive, geometrically recognizable procedural Blender replica (<code>89</code> semantic roots, <code>1,657</code> meshes, <code>41</code> PBR materials, <code>7</code> lights, <code>98.4%</code> within 5 cm of the oracle cloud) in <strong>17.6 min</strong>, consuming <strong>119 LLM calls, 89 image inspections, and 14.27M input tokens (42.1k output)</strong> &mdash; exhausting an entire ChatGPT Plus 5-hour Codex quota on a single room.
-        Yet on held-out photorealism &amp; live interactivity, <strong>PhotoPlace outperforms AHa-3D 1.0 by +11.90 dB PSNR (29.31 vs. 17.41 dB), +0.2834 SSIM (0.9408 vs. 0.6574), and 3.47&times; lower LPIPS (0.0878 vs. 0.3048)</strong>, builds <strong>10.0&times; faster</strong> (1.76 min full / 26 s fast at <code>$0</code> tokens), and renders <strong>360&times; faster on the exact same NVIDIA RTX A5000 (49.9 FPS vs. 0.14 FPS Cycles 64 spp)</strong>!
+        Evaluated strictly with zero test-view leakage on the exact 56 training views and identical 8 unseen DSLR views (<strong>Y18 strict-56 fix</strong>, <code>scripts/train_photoplace_scannetpp_strict56.py</code>), <strong>PhotoPlace (<code>gsplat MCMC</code>) outperforms AHa-3D 1.0 by +8.49 dB PSNR (25.90 vs. 17.41 dB), +0.2401 SSIM (0.8975 vs. 0.6574), and 2.21&times; lower LPIPS (0.1377 vs. 0.3048)</strong>, builds <strong>8.8&times; faster</strong> (1.99 min, 0.93 GB VRAM, <code>$0</code> tokens), and renders <strong>1,865&times; faster NVS (261.1 FPS; ~50 FPS live relighting vs. 0.14 FPS Cycles 64 spp on the same RTX A5000)</strong>!
       </p>
       <details open>
-        <summary>View Direct Held-Out ScanNet++ <code>9071e139d9</code> Table (AHa-3D 1.0 vs. PhotoPlace) &amp; 3 Zero-API AHa-3D Physics Imports Ablation</summary>
+        <summary>View Direct Held-Out ScanNet++ <code>9071e139d9</code> Table (AHa-3D 1.0 vs. PhotoPlace Strict-56) &amp; 3 Zero-API AHa-3D Physics Imports Ablation</summary>
         <table>
-          <thead><tr><th>Method (ScanNet++ <code>9071e139d9</code>, 8 Held-Out DSLR Views)</th><th>Build Time &darr;</th><th>LLM Tokens &darr;</th><th>RTX A5000 Render &uarr;</th><th>8-View PSNR &uarr;</th><th>8-View SSIM &uarr;</th><th>8-View LPIPS &darr;</th><th>Scene Paradigm</th></tr></thead>
+          <thead><tr><th>Method (ScanNet++ <code>9071e139d9</code>, 8 Strict Held-Out DSLR Views)</th><th>Build Time &darr;</th><th>LLM Tokens &darr;</th><th>RTX A5000 Render &uarr;</th><th>8-View PSNR &uarr;</th><th>8-View SSIM &uarr;</th><th>8-View LPIPS &darr;</th><th>Scene Paradigm</th></tr></thead>
           <tbody>
             <tr><td><code>AHa-3D 1.0 Minimum Mode (GPT-6.3 Astra, Oracle Cloud)</code></td><td>17.57 min</td><td>14.27M in / 42.1k out (119 calls)</td><td>0.14 FPS (7.22 s/f Cycles)</td><td>17.41 dB</td><td>0.6574</td><td>0.3048</td><td>Offline procedural Blender CAD (1,657 meshes)</td></tr>
-            <tr class="best"><td><strong><code>PhotoPlace (Ours: 3DGRUT + GI v3-M)</code></strong></td><td><strong>1.76 min</strong> <small>(26 s fast)</small></td><td><strong>0 ($0 local)</strong></td><td><strong>49.9 FPS (20.1 ms/f)</strong></td><td><strong>29.31 dB (+11.90)</strong></td><td><strong>0.9408 (+0.283)</strong></td><td><strong>0.0878 (3.47&times; better)</strong></td><td>Live photorealistic 3DGS + OptiX RT + GI</td></tr>
+            <tr class="best"><td><strong><code>PhotoPlace (Ours: Strict-56 gsplat MCMC)</code></strong></td><td><strong>1.99 min</strong> <small>(26 s fast)</small></td><td><strong>0 ($0 local)</strong></td><td><strong>261.1 FPS NVS</strong> <small>(~50 FPS relight)</small></td><td><strong>25.90 dB (+8.49)</strong></td><td><strong>0.8975 (+0.240)</strong></td><td><strong>0.1377 (2.21&times; better)</strong></td><td>Live photorealistic 3DGS + OptiX RT</td></tr>
           </tbody>
         </table>
         <table style="margin-top:10px;">
@@ -1257,7 +1257,7 @@
           </tbody>
         </table>
       </details>
-      <figure style="margin-bottom:18px;"><img src="assets/figures/aha3d_vs_photoplace_9071e139d9.png" alt="Direct Held-Out ScanNet++ Comparison AHa-3D 1.0 vs PhotoPlace"><figcaption><strong>Direct Held-Out ScanNet++ <code>9071e139d9</code> Comparison (8 Unseen DSLR Views):</strong> AHa-3D 1.0 (GPT-6.3 Astra) builds an editable procedural Blender scene in 17.6 min (14.27M tokens) with a recognizable CG/CAD look (17.41 dB, 0.14 FPS Cycles GPU), whereas PhotoPlace preserves photorealistic DSLR fidelity (<strong>29.31 dB / 0.9408 SSIM / 0.088 LPIPS</strong>) in 10&times; less build time and <strong>360&times; faster live relighting (49.9 FPS)</strong> &mdash; showing the two paradigms are complementary (offline CAD authoring vs. live photorealistic phone AR)!</figcaption></figure>
+      <figure style="margin-bottom:18px;"><img src="assets/figures/aha3d_vs_photoplace_9071e139d9.png" alt="Direct Held-Out ScanNet++ Comparison AHa-3D 1.0 vs PhotoPlace"><figcaption><strong>Direct Held-Out ScanNet++ <code>9071e139d9</code> Comparison (8 Strict Unseen DSLR Views):</strong> AHa-3D 1.0 (GPT-6.3 Astra) builds an editable procedural Blender scene in 17.6 min (14.27M tokens) with a recognizable CG/CAD look (17.41 dB, 0.14 FPS Cycles GPU), whereas PhotoPlace trained strictly on the exact 56 train views preserves photorealistic DSLR fidelity (<strong>25.90 dB / 0.8975 SSIM / 0.1377 LPIPS</strong>) in 8.8&times; less build time (1.99 min) at <strong>261 FPS NVS</strong> (note: figure panel inset shows earlier 3DGRT render prior to Y18 strict-56 re-run) &mdash; showing the two paradigms are complementary!</figcaption></figure>
     </div>
 
     <div class="section-block" data-res-sub="rendering">
@@ -1438,152 +1438,77 @@
         </div>
       </div>
 
-      <h3 class="subtitle">8E. Blind Visual Turing Test (&ldquo;Spot-the-Fake&rdquo; Real vs. Inserted &middot; 150 Stateless Frontier VLM Trials + Wired Human Study) <span class="badge-new">NEW</span></h3>
+      <h3 class="subtitle">8E. Pilot VLM Visual Turing Diagnostic (&ldquo;Spot-the-Fake&rdquo; &middot; Pilot Limitations Disclosed &amp; Sanitized Human Protocol) <span class="badge-new">AUDITED</span></h3>
       <p>
-        Following <strong>Karsch et al. (SIGGRAPH&apos;11 / TOG&apos;14)</strong>, <strong>HYPE (Zhou et al., NeurIPS&apos;19)</strong>, and Signal Detection Theory (Hautus-corrected <code>d&prime;</code> &amp; calibrated <code>AUROC</code>), we constructed a zero-confound blind pool of <strong>75 stripped, uniform 768 px PNGs</strong> (<strong>15 authentic unmodified room controls</strong> from the exact same camera/background distribution + <strong>60 single-object insertions</strong> across 10 real rooms &times; 6 methods).
-        Both <strong><code>Claude Opus 5.5</code> (75/75 valid)</strong> and <strong><code>Codex GPT-6.1-sol</code> (75/75 valid)</strong> evaluated every single image independently &amp; statelessly inside an empty temp directory as <code>photo.png</code> under a neutral 50/50 prior prompt, achieving strong inter-VLM agreement (<strong>88.0% raw agreement, Cohen&apos;s &kappa; = 0.568, Spearman &rho; = 0.811, Pearson r = 0.739</strong>).
-        The exact same 75 blind images are wired into our <a href="human-eval/turing.html"><strong>50/50 Balanced Human Visual Turing Test</strong></a> (24 trials/rater) for direct VLM-vs-Human correlation once evaluator lists arrive.
+        We ran a pilot stateless forensic check with <strong><code>Claude Opus 5.5</code></strong> and <strong><code>Codex GPT-6.1-sol</code></strong> across both a single-image Yes/No pool (<code>75</code> frames: <code>60</code> insertions [80% fake] + <code>15</code> real-control entries covering <code>13</code> unique room photos due to 3 identical <code>arkit_41069021</code> crops, although the pilot prompt stated a 50/50 prior; <strong>Y24</strong>) and a 60-lineup 4-AFC Odd-One-Out pool (<code>10</code> rooms &times; <code>6</code> methods, <code>25%</code> chance floor).
+        <strong>Important Methodological Disclosure (Y21&ndash;Y26):</strong>
+        (1) <strong>Floor Effect &mdash; Cannot Rank Methods (Y21):</strong> In 4-AFC, every method sits near the floor (<code>n=10</code> per method; <code>PhotoPlace</code> fools <code>1/10</code> Claude / <code>0/10</code> Codex, identical to unlit <code>PlaceIt3D</code> paste `1/10` / `0/10`; smallest pairwise two-sided Fisher $p = 0.58$; 95% exact CI for <code>1/10</code> is <code>0&ndash;45%</code>). We therefore <strong>do not claim</strong> any ranking between methods or that ChatGPT &ldquo;collapses&rdquo; relative to PhotoPlace from this pilot!
+        (2) <strong>Confounded <code>s12_*</code> Reconstruction Controls Removed (Y22):</strong> 24 of the 60 pilot 4-AFC lineups used blurry AnySplat 3DGS renders (<code>s12_*</code>) as &ldquo;real rooms,&rdquo; which confounded both crisp CAD inserts and 2D editors; all 24 <code>s12_*</code> lineups have been removed from the human-study manifest (leaving <code>36</code> crisp real-photo lineups).
+        (3) <strong>Photographed Real-Object Controls Required Before Human Voting (Y23):</strong> Because every edited panel introduces a newly placed lone object in open floor space whereas no control panel contains a real photographed piece placed there, <code>75%</code> is not a valid ceiling until 10&ndash;20 rooms are photographed with and without a real piece of furniture. Formal human data collection in <a href="human-eval/turing.html"><strong>human-eval/turing.html</strong></a> (now stripped of plaintext answer keys, deduplicated, and enforced to unique rooms per rater per <strong>Y26</strong>) is gated on acquiring those real-object controls.
+        (4) <strong>Forced-Choice Cue Caveat (Y25):</strong> The <code>58%</code> <code>edge_or_texture_seam</code> count reflects a forced-choice menu rather than measured sharpness; in their own free-text rationales across <code>109</code> correct 4-AFC answers, judges cited <strong>shadows (58/109)</strong> and <strong>contact/floating (59/109)</strong> most frequently.
       </p>
       <div style="overflow-x:auto;margin-bottom:14px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Method (75-Frame Blind Pool &middot; 10 Real Rooms)</th>
-              <th>Claude Opus 5.5<br><small>Fool % / P(Fake) / AUROC / d&prime;</small></th>
-              <th>Codex GPT-6.1-sol<br><small>Fool % / P(Fake) / AUROC / d&prime;</small></th>
-              <th>Obj Localize<br><small>(Claude / Codex)</small></th>
-              <th>Top Forensic Giveaway Cues (Pooled Both VLMs)</th>
+              <th>Method (Pilot 4-AFC, n=10/method &middot; Floor-Limited, No Sig. Ranking, min p=0.58)</th>
+              <th>Claude Opus 5.5<br><small>Fooled / 10 (95% CI)</small></th>
+              <th>Codex GPT-6.1-sol<br><small>Fooled / 10 (95% CI)</small></th>
+              <th>Pilot Yes/No (80% Fake Pool)<br><small>Claude / Codex AUROC</small></th>
+              <th>Qualitative Diagnostic Notes (Exploratory Only)</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="background:#f8fafc;">
-              <td><strong>Unmodified Real Room Controls (n=15)</strong></td>
-              <td>Spec: <strong>60.0%</strong> (40.0% FPR) / 0.443</td>
-              <td>Spec: <strong>66.7%</strong> (33.3% FPR) / 0.476</td>
-              <td>&mdash;</td>
-              <td>Baseline false-positive rate (shows why SDT <code>AUROC</code>/<code>d&prime;</code> is mandatory!)</td>
-            </tr>
-            <tr class="best">
+            <tr>
               <td><strong>PhotoPlace (Ours &middot; 3DGRUT Shadow/Refl)</strong></td>
-              <td>0% / 0.881 / 0.990 / 1.93</td>
-              <td>0% / 0.962 / <strong>0.880</strong> / 2.09</td>
-              <td>100% / 80%</td>
-              <td><strong>55% CAD-vs-BG texture seam</strong>, 45% shadow &middot; <strong>0% floating &middot; 0% AI gloss</strong></td>
+              <td>1/10 (0&ndash;45%)</td>
+              <td>0/10 (0&ndash;31%)</td>
+              <td>0.990 / 0.880</td>
+              <td>Ties unlit PlaceIt3D paste at pilot floor; 0% AI gloss; free-text cites shadow/contact &amp; CAD sharpness</td>
             </tr>
             <tr>
               <td>PlaceIt3D (ICCV&apos;25 &middot; Unlit CAD Same Pose)</td>
-              <td>0% / <strong>0.914</strong> / 0.980 / 1.93</td>
-              <td>0% / <strong>0.973</strong> / 0.927 / 2.09</td>
-              <td>100% / 80%</td>
-              <td>45% shadow, 35% seam, <strong>20% scale/floating</strong> <em>(worst fake prob &amp; Codex AUROC!)</em></td>
-            </tr>
-            <tr>
-              <td>Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</td>
-              <td>0% / 0.822 / 0.937 / 1.93</td>
-              <td>0% / 0.889 / 0.827 / 2.09</td>
-              <td>100% / 80%</td>
-              <td>50% seam, 35% shadow, <strong>15% whole-room AI gloss</strong></td>
-            </tr>
-            <tr>
-              <td>ChatGPT Images 2.6 (Track 1 &middot; Relight)</td>
-              <td>10% / 0.758 / 0.880 / 1.33</td>
-              <td>10% / 0.799 / 0.780 / 1.50</td>
-              <td>80% / 70%</td>
-              <td>56% seam, 33% shadow, AI gloss/refl <em>(via 56&times; worse BG re-styling!)</em></td>
-            </tr>
-            <tr>
-              <td>ChatGPT Images 2.6 (Track 2 &middot; E2E Place)</td>
-              <td>10% / 0.740 / 0.893 / 1.33</td>
-              <td>10% / 0.784 / 0.743 / 1.50</td>
-              <td>90% / 80%</td>
-              <td>56% seam, 33% shadow <em>(via 85&times; BG drift &amp; hallucinated apartments!)</em></td>
-            </tr>
-            <tr>
-              <td>Qwen-Image-Edit (20B)</td>
-              <td>20% / 0.666 / 0.803 / 0.99</td>
-              <td>0% / 0.816 / 0.747 / 2.09</td>
-              <td>70% / 80%</td>
-              <td>50% seam, <strong>28% whole-room AI gloss</strong>, 22% shadow</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout" style="margin-bottom:14px;">
-        <strong>Honest Scientific Discovery from the Visual Turing Test:</strong>
-        (1) <strong>No method today reliably fools frontier VLMs</strong> on single-frame forensic inspection (<code>AUROC 0.74&ndash;0.99</code> across ALL 6 methods, while VLMs also over-flag genuine unmodified rooms <code>33&ndash;40%</code> of the time!).
-        (2) <strong>PhotoPlace eliminates PlaceIt3D&apos;s floating/unlit penalty</strong> (<code>0%</code> scale/floating cues vs. <code>20%</code> for PlaceIt3D; lower Codex AUROC <code>0.880</code> vs. <code>0.927</code> &amp; lower fake prob on both judges), while revealing the <em>exact</em> remaining gap in hybrid 3DGS+CAD rendering: <strong><code>55%</code> of detections stem from optical frequency mismatch (razor-sharp polygonal CAD vs. softer 3DGS/ScanNet++ pixels)</strong>!
-        (3) <strong>Why 2D generative editors score slightly lower single-frame AUROC (<code>0.74&ndash;0.89</code>):</strong> They erase the local sharpness seam only by illegally re-rendering/smoothing the <em>entire</em> room (<code>15&ndash;28%</code> whole-room AI gloss, <code>16&ndash;85&times;</code> far-BG drift, broken 3D geometry &amp; <code>37&ndash;515 s/img</code>) &mdash; pointing directly to a clean future upgrade for PhotoPlace: matching inserted CAD optical MTF &amp; sensor grain to the host camera without touching background pixels!
-      </div>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_test_llms.png" alt="Blind Visual Turing Test Across Claude Opus 5.5 and Codex GPT-6.1-sol: AUROC, SDT d-prime, and Forensic Cue Attribution"><figcaption><strong>Single-Image 50/50 Visual Turing Test (75 Normalized Frames &times; 2 Frontier VLMs = 150 Trials, &kappa;=0.568, &rho;=0.811):</strong> (A) Calibrated AUROC vs. 15 real controls, (B) Bias-free SDT sensitivity <code>d&prime;</code>, and (C) Pooled primary forensic cues revealing how PhotoPlace eliminates floating/AI-gloss artifacts and isolates the remaining CAD-vs-3DGS optical MTF seam.</figcaption></figure>
-
-      <h4 style="margin:18px 0 8px;color:#0f172a;font-size:15.5px;">Bias-Free 4-AFC Odd-One-Out Follow-Up (&ldquo;Find the 1 Inserted Room Among 4&rdquo; &middot; 120 Stateless VLM Trials &middot; Exact 25% Chance Floor) <span class="badge-new">NEW</span></h4>
-      <p>
-        Because single-image Yes/No judging suffers from strong VLM &ldquo;always predict fake&rdquo; criterion bias (<code>33.3&ndash;40.0%</code> false positives on genuine unmodified rooms), we ran a stricter, mathematically bias-free <strong>4-AFC Odd-One-Out Visual Turing Test</strong>: <strong>60 domain-matched 2&times;2 lineups</strong> (10 rooms &times; 6 methods, strictly balanced <code>15A / 15B / 15C / 15D</code>) where each inserted room is shown beside <strong>3 strictly different unmodified rooms from the exact same capture/rendering domain</strong> (Domain A: 6 crisp rooms; Domain B: 4 Scale-12 AnySplat 3DGS rooms).
-        Exact chance is <strong>25.0% accuracy (75.0% ideal Fooling Rate, <code>d&prime; = 0.0</code>)</strong>. Both <strong><code>Claude Opus 5.5</code> (60/60)</strong> and <strong><code>Codex GPT-6.1-sol</code> (60/60)</strong> achieved substantial 4-way agreement (<strong>81.7% exact slot agreement, 4-class Cohen&apos;s &kappa; = 0.755</strong>, up from <code>0.568</code> on Yes/No!) with balanced slot choices. The exact same 60 2&times;2 grids are now the default interactive mode in <a href="human-eval/turing.html"><strong>human-eval/turing.html</strong></a> (18 balanced lineups/rater).
-      </p>
-      <div style="overflow-x:auto;margin-bottom:14px;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Method (60 Domain-Matched 4-AFC Lineups &middot; 25% Chance)</th>
-              <th>Claude Opus 5.5<br><small>Fool % &uarr; / Acc % &darr; / 4-AFC d&prime; &darr;</small></th>
-              <th>Codex GPT-6.1-sol<br><small>Fool % &uarr; / Acc % &darr; / 4-AFC d&prime; &darr;</small></th>
-              <th>Obj Localize<br><small>(Claude / Codex)</small></th>
-              <th>Dominant Giveaway Cues Under Side-by-Side 4-AFC</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="best">
-              <td><strong>PhotoPlace (Ours &middot; 14&ndash;30 FPS 3DGRUT)</strong></td>
-              <td><strong>10.0%</strong> / 90.0% / 2.45</td>
-              <td>0.0% / 100.0% / 2.98</td>
-              <td>90% / 90%</td>
-              <td><strong>58% CAD-vs-BG texture seam</strong>, 26% shadow &middot; <strong>0% AI gloss</strong> <em>(ties GPT 2.6 at ~1,000&times; speed!)</em></td>
-            </tr>
-            <tr>
-              <td>PlaceIt3D (ICCV&apos;25 &middot; Unlit CAD Same Pose)</td>
-              <td>10.0% / 90.0% / 2.45</td>
-              <td>0.0% / 100.0% / 2.98</td>
-              <td>90% / 90%</td>
-              <td>47% seam, 37% shadow mismatch, 11% floating</td>
+              <td>1/10 (0&ndash;45%)</td>
+              <td>0/10 (0&ndash;31%)</td>
+              <td>0.980 / 0.927</td>
+              <td>Identical pilot 4-AFC score to PhotoPlace &rarr; confirms pilot cannot separate lit vs. unlit</td>
             </tr>
             <tr>
               <td>Nano Banana 3 (Track 1 &middot; Oracle-Pose Relight)</td>
-              <td>30.0% / 70.0% / 1.49</td>
-              <td>10.0% / 90.0% / 2.45</td>
-              <td>60% / 80%</td>
-              <td>69% seam, 19% shadow, 13% whole-room AI gloss <em>(still p=0.0035 vs. 25% chance!)</em></td>
+              <td>3/10 (7&ndash;65%)</td>
+              <td>1/10 (0&ndash;45%)</td>
+              <td>0.937 / 0.827</td>
+              <td>Not significantly different from PhotoPlace (Fisher p=0.58)</td>
             </tr>
             <tr>
               <td>ChatGPT Images 2.6 (Track 1 &middot; Relight)</td>
-              <td>10.0% / 90.0% / 2.45</td>
-              <td>0.0% / 100.0% / 2.98</td>
-              <td>90% / 80%</td>
-              <td><strong>67% whole-room AI gloss on Claude (6/9)</strong>, 42% seam, 21% shadow</td>
+              <td>1/10 (0&ndash;45%)</td>
+              <td>0/10 (0&ndash;31%)</td>
+              <td>0.880 / 0.780</td>
+              <td>Claude flags whole-room stylization gloss in 6/9 detections (exploratory)</td>
             </tr>
             <tr>
               <td>ChatGPT Images 2.6 (Track 2 &middot; Fair E2E)</td>
-              <td>10.0% / 90.0% / 2.45</td>
-              <td>0.0% / 100.0% / 2.98</td>
-              <td>90% / 90%</td>
-              <td><strong>67% whole-room AI gloss on Claude (6/9)</strong>, 42% seam, 21% shadow</td>
+              <td>1/10 (0&ndash;45%)</td>
+              <td>0/10 (0&ndash;31%)</td>
+              <td>0.893 / 0.743</td>
+              <td>Claude flags whole-room stylization gloss in 6/9 detections (exploratory)</td>
             </tr>
             <tr>
               <td>Qwen-Image-Edit (20B)</td>
-              <td>20.0% / 80.0% / 1.89</td>
-              <td>10.0% / 90.0% / 2.45</td>
-              <td>70% / 70%</td>
-              <td><strong>53% whole-room AI gloss (9/17)</strong>, 35% seam, 12% shadow</td>
+              <td>2/10 (3&ndash;56%)</td>
+              <td>1/10 (0&ndash;45%)</td>
+              <td>0.803 / 0.747</td>
+              <td>Not significantly different from any other method at n=10</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="callout" style="margin-bottom:14px;">
-        <strong>Key 4-AFC Odd-One-Out Takeaway (Why Side-by-Side Real Anchors Change the Picture):</strong>
-        (1) <strong>ChatGPT Images 2.6&apos;s apparent Yes/No advantage completely vanishes under bias-free 4-AFC</strong> (collapsing to <code>10%</code> Claude / <code>0%</code> Codex fooling &mdash; identical to real-time PhotoPlace at <code>1/1,000th</code> the latency!), because placing its re-synthesized room beside 3 genuine unmodified rooms immediately exposes <strong><code>whole_room_ai_gloss</code> in 67% of Claude detections</strong>!
-        (2) <strong>Across the entire field, no method yet approaches the 75% (<code>d&prime;=0</code>) Turing pass bar</strong> (overall VLM detection: <code>96.7%</code> Codex, <code>85.0%</code> Claude; even oracle-pose Nano Banana 3 scores <code>70&ndash;90%</code> detected, <code>p &le; 0.0035</code>), confirming that optical MTF / camera-grain harmonization on inserted CAD geometry is the next clean frontier for real-time hybrid AR!
+        <strong>Honest Scientific Takeaway (Y21&ndash;Y26):</strong>
+        Frontier VLMs detect nearly every inserted object across <em>all</em> 6 methods in this <code>n=10</code> pilot (leaving PhotoPlace tied with unlit paste at <code>1/10</code> Claude / <code>0/10</code> Codex, min pairwise <code>p=0.58</code>), and 40% of the pilot lineups used blurry <code>s12_*</code> renders as controls. Consequently, we treat the VLM run strictly as an exploratory diagnostic (not a paper ranking claim!) and gate formal human evaluation on photographed real-object controls (10&ndash;20 rooms with &amp; without real placed furniture, &ge;40 lineups/method) using our sanitized blind harness (<code>human-eval/turing.html</code>, answer keys withheld offline, unique rooms per rater, neutral pairwise attention check).
       </div>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_4afc_llms.png" alt="Bias-Free 4-AFC Odd-One-Out Visual Turing Test Across Claude Opus 5.5 and Codex GPT-6.1-sol"><figcaption><strong>Bias-Free 4-AFC Odd-One-Out Visual Turing Test (60 Domain-Matched Lineups &times; 2 VLMs = 120 Trials, 4-way &kappa;=0.755):</strong> (A) 4-AFC Fooling Rate (75% dashed line = ideal chance), (B) Exact numerical <code>4-AFC d&prime;</code> (0.0 = indistinguishable), and (C) Domain-stratified mean fooling rate separating Crisp Rooms (n=6) from AnySplat 3DGS Rooms (n=4).</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/visual_turing_4afc_llms.png" alt="Exploratory Pilot 4-AFC VLM Visual Turing Diagnostic"><figcaption><strong>Exploratory Pilot VLM 4-AFC Diagnostic (Floor-Limited, n=10/method, min Fisher p=0.58 &mdash; Not Used to Rank Methods):</strong> Shown for transparency alongside full Y21&ndash;Y25 disclosures (wide 0&ndash;45% exact CIs, PhotoPlace tied with unlit paste, and 24/60 blurry <code>s12_*</code> lineups removed from the sanitized human-study pool).</figcaption></figure>
     </div>
 
     
@@ -1796,12 +1721,13 @@
         </table>
       </details>
 
-      <h3 class="subtitle">9H. Real-Time VLM-Guided AR Impulse, PRIMA Support Cascade &amp; Voronoi Brittle Shatter (<code>0.09&ndash;0.14 ms/tick</code>) <span class="badge-new">NEW</span></h3>
+      <h3 class="subtitle">9H. Real-Time Semantic-Prior AR Impulse, Support Cascade &amp; Brittle Shatter (<code>0.1&ndash;0.3 ms/tick</code>) <span class="badge-new">AUDITED</span></h3>
       <p>
-        Extending our metric digital twin from passive obstacles to <strong>interactive physical matter</strong> (cf. <em>PhysGaussian</em> CVPR&apos;24, <em>VR-GS</em> SIGGRAPH&apos;24, and <em>PRIMA</em> Dec&apos;26), <strong><code>SceneImpulseWorld</code></strong> (<code>src/photoplace/physics/scene_impulse.py</code>) lets users aim a directed force vector <code>(direction, magnitude 10&ndash;100 N)</code> in our Phone AR PWA (<code>Games &rarr; Impulse</code>) or trigger impulses in live <code>3DGRUT</code>:
-        <strong>Qwen-VL</strong> infers <code>{rigidity_class: anchored | movable_rigid | brittle_shatter, mass_kg, friction &mu;, restitution e, fracture_impulse_Ns}</code>;
-        <strong>PRIMA-inspired support edges</strong> (<code>on_top_of</code> / <code>anchored_to</code>) propagate strikes from tables to objects resting on them;
-        brittle ceramics/glass fracture in <code>&lt;0.5 ms</code> into <strong>10 tumbling convex Voronoi shards</strong> with bounded floor settling, room-clutter ricochet (<code>0.00 cm</code> penetration), instant <code>&lt;0.1 ms</code> floor-slab footprint hole inpainting, and 1-tap bit-exact reset!
+        Extending our metric digital twin from passive obstacles to <strong>interactive physical matter</strong> (cf. <em>PhysGaussian</em> CVPR&apos;24, <em>VR-GS</em> SIGGRAPH&apos;24, and <em>PRIMA</em> Dec&apos;26), <strong><code>SceneImpulseWorld</code></strong> (<code>src/photoplace/physics/scene_impulse.py</code>) lets users aim a directed force vector <code>(direction, magnitude 2&ndash;120 N)</code> in our Phone AR PWA (<code>Games &rarr; Impulse</code>) or trigger impulses in offline <code>3DGRUT</code>:
+        a deterministic <strong>word-boundary semantic &amp; bounding-box volume prior</strong> (<code>source=&quot;semantic_heuristic_prior&quot;</code>, with validated live Qwen-VL JSON override supported when invoked; <strong>Y27</strong>) assigns <code>{rigidity_class: anchored | movable_rigid | brittle_shatter, mass_kg, friction &mu;, restitution e, fracture_impulse_Ns}</code>;
+        <strong>PRIMA-inspired support edges</strong> (<code>on_top_of</code> / <code>anchored_to</code>) keep tabletop props supported on parent surfaces without tunneling (<strong>Y29</strong>);
+        brittle ceramics/glass partition into <strong>10 exact non-overlapping, energy-conserving box shards</strong> (<code>0%</code> gap, <code>0%</code> overlap, CRC32-deterministic; <strong>Y31, Y35</strong>) with Coulomb floor friction, exact Three.js quaternion sync (<strong>Y30</strong>), and 1-tap reset.
+        <strong>Honest scope &amp; limitation (Y28, Y34):</strong> The server now feeds <code>VLSplat-Lite</code> scanned twin objects into <code>SceneImpulseWorld</code> (<code>0/99</code> untouched drift across 13 real rooms) alongside interactive virtual props; note that in live pass-through phone AR, striking a real scanned furniture piece moves its proxy without erasing the live camera pixels behind it (real-time video inpainting remains future work), and the offline showcase videos below use virtual interactive props in the 3DGRUT room.
       </p>
       <div class="grid-2" style="margin-bottom:14px;">
         <div class="card">
@@ -1811,7 +1737,7 @@
             </video>
             <div class="video-hint">Hover to Play &middot; 3DGRUT Support Cascade &amp; Shatter</div>
           </div>
-          <figcaption><strong>Walnut Lounge (<code>9071e139d9</code>) &mdash; PRIMA Support Cascade &amp; Voronoi Shatter (<code>0.14 ms</code> physics):</strong> 58 N force strikes a movable wooden side table supporting a Qwen-tagged brittle ceramic vase &rarr; table tips across glossy hardwood (real Fresnel reflections &amp; moving shadows) while the vase detaches, drops onto the floor, and shatters into 10 tumbling Voronoi shards!</figcaption>
+          <figcaption><strong>Walnut Lounge (<code>9071e139d9</code>) &mdash; Support Cascade &amp; Brittle Shatter Showcase (Virtual Props):</strong> 58 N force strikes a movable wooden side table supporting a ceramic vase (tagged via semantic-volume prior) &rarr; table tips across glossy hardwood (Fresnel reflections &amp; moving shadows) while the vase detaches and shatters into 10 shards. <em>(Note: Y29/Y30/Y35 simulator &amp; client fixes were applied after this initial preview render.)</em></figcaption>
         </div>
         <div class="card">
           <div class="video-wrap">
@@ -1820,11 +1746,11 @@
             </video>
             <div class="video-hint">Hover to Play &middot; 3DGRUT Direct Shatter &amp; Ricochet</div>
           </div>
-          <figcaption><strong>Conference Room (<code>07ff1c45bb</code>) &mdash; Direct Brittle Lamp Shatter &amp; Stool Ricochet (<code>0.09 ms</code> physics):</strong> 46 N direct strike shatters a glass lamp into 10 shards right behind the real foreground red chair (exact 3D Z-occlusion!), followed by a 54 N launch rebounding the oak stool off real conference furniture with 0 cm penetration.</figcaption>
+          <figcaption><strong>Conference Room (<code>07ff1c45bb</code>) &mdash; Direct Brittle Lamp Shatter &amp; Stool Ricochet (Virtual Props):</strong> 46 N strike shatters a glass lamp into 10 shards behind the real foreground red chair (3D Z-occlusion), followed by a 54 N launch rebounding the oak stool off real conference furniture.</figcaption>
         </div>
       </div>
-      <figure style="margin-bottom:12px;"><img src="assets/figures/ar_impulse_cascade_9071e139d9_storyboard.png" alt="3DGRUT AR Impulse PRIMA Support Cascade and Voronoi Shatter Storyboard on 9071e139d9"><figcaption><strong>4-Stage Keyframe Proof (<code>9071e139d9</code>):</strong> Aim 58 N force &rarr; Rigid table tip &amp; PRIMA <code>on_top_of</code> detach &rarr; Floor impact 10-shard Voronoi shatter &rarr; Bounded contact settling with real shadows &amp; glossy walnut reflections.</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/ar_impulse_direct_07ff1c45bb_storyboard.png" alt="3DGRUT AR Impulse Direct Brittle Lamp Shatter and Rigid Stool Ricochet Storyboard on 07ff1c45bb"><figcaption><strong>4-Stage Keyframe Proof (<code>07ff1c45bb</code>):</strong> Direct 46 N glass lamp shatter behind real foreground red chair + 54 N rigid oak stool topple &amp; clutter ricochet.</figcaption></figure>
+      <figure style="margin-bottom:12px;"><img src="assets/figures/ar_impulse_cascade_9071e139d9_storyboard.png" alt="3DGRUT AR Impulse Support Cascade and Brittle Shatter Storyboard on 9071e139d9"><figcaption><strong>4-Stage Keyframe Preview (<code>9071e139d9</code>):</strong> Aim 58 N force &rarr; Rigid table tip &amp; <code>on_top_of</code> detach &rarr; Floor impact 10-shard shatter &rarr; Bounded contact settling with real shadows &amp; glossy walnut reflections.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/ar_impulse_direct_07ff1c45bb_storyboard.png" alt="3DGRUT AR Impulse Direct Brittle Lamp Shatter and Rigid Stool Ricochet Storyboard on 07ff1c45bb"><figcaption><strong>4-Stage Keyframe Preview (<code>07ff1c45bb</code>):</strong> Direct 46 N glass lamp shatter behind real foreground red chair + 54 N rigid oak stool topple &amp; clutter ricochet.</figcaption></figure>
     </div>
 
     <!-- Results 10: Generative Relighting Baselines (SyncLight, DiffusionRenderer, GR3EN), NeuralRT v3, 8-Room Cross-Benchmark, Weather/Night & VLSplat-Lite -->
@@ -1905,22 +1831,22 @@
         <figure><img src="assets/figures/gr3en_official_eyeful_verification.png" alt="GR3EN Official Eyeful Tower office1a Verification"><figcaption><strong>GR3EN Official Eyeful Tower <code>office1a</code> Verification:</strong> On GR3EN&apos;s own smooth handheld video + SAM2-tracked ceiling palette masks, Wan2.2-TI2V-5B generates rich warm multi-bounce illumination (341 s across 4&times;A5000 FSDP, 0.05 FPS).</figcaption></figure>
       </div>
 
-      <h3 class="subtitle">10B. <code>PhotoPlace-NeuralRT v3 (+SyncLight)</code>: Real DSLR + BlenderKit Sim-to-Real Calibration</h3>
+      <h3 class="subtitle">10B. <code>PhotoPlace-NeuralRT</code> (Single-Photo Fallback): Honest Leak-vs-Shadow Ratio &amp; Audit Fixes (Y11&ndash;Y12)</h3>
       <p>
-        Warm-starting from <code>NeuralRT v2</code> and co-training on SyncLight&apos;s 35 real DSLR + 37 BlenderKit HDR multi-light rooms (18 epochs, 22.9 min on 1&times;A5000) directly attacks synthetic-to-real camera domain gap.
-        <em>Honest evaluation:</em> <code>v3</code> beats <code>v2</code> on <strong>every Cycles v1 Clean metric</strong>, achieves the <strong>best Cycles v2 Cluttered Shadow RMSE (0.0292)</strong>, slashes <strong>unconstrained Real ScanNet++ Far-BG leakage -56.3%</strong> (<code>0.03351 &rarr; 0.01464</code>), and crushes held-out SyncLight real-camera leakage <strong>426&times;</strong> (<code>0.00004</code>, 79.99 dB) &mdash; with the minor honest trade-off of slightly softer unconstrained real floor shadow contrast (<code>0.0302 &rarr; 0.0157</code>) and -0.21 dB overall Cycles v2 PSNR.
+        Warm-starting from <code>NeuralRT v2</code> and co-training with SyncLight empty-mask regularization (<code>v3</code>, 18 epochs, 22.9 min on 1&times;A5000) lowered unconstrained Real ScanNet++ far-BG leakage <code>0.03351 &rarr; 0.01464</code>, <strong>but also attenuated real shadow strength proportionally (<code>0.0302 &rarr; 0.0157</code>)</strong>: measuring <strong>leak / shadow ratio</strong> (<strong>Y12</strong>) shows <strong><code>v1</code> is cleanest (<code>0.44</code>) vs. <code>v2</code> (<code>1.11</code>) and <code>v3</code> (<code>0.93</code>)</strong>, because <code>v3</code>&apos;s SyncLight term acted purely as an empty-mask identity loss.
+        Code fixes applied (<strong>Y11, Y12</strong>): (i) <code>src/photoplace/track_a/neural_rt.py</code> now short-circuits empty object masks to exact <code>shadow_ratio = 1.0</code> without a learned penalty, and (ii) <code>scripts/train_neural_rt.py</code> now properly negates X-odd order-2 SH terms (<code>sh9[[3, 4, 7]]</code>) under horizontal flip augmentation (previously left unflipped, reducing left-right directional sensitivity in trained checkpoints).
       </p>
       <table>
         <thead>
-          <tr><th>Model</th><th>Cycles v1 Clean PSNR / Shd RMSE</th><th>Cycles v2 Cluttered PSNR / Shd RMSE</th><th>Unconstrained Real ScanNet++ Far-BG Leak (p95)</th><th>Held-Out SyncLight Real+HDR Leak / PSNR</th></tr>
+          <tr><th>Model (Existing Checkpoints; Retraining Pending Y11 SH-Flip Fix)</th><th>Cycles v1 Clean PSNR / Shd RMSE</th><th>Cycles v2 Cluttered PSNR / Shd RMSE</th><th>Real ScanNet++ Far-BG Leak / Shadow Strength (Ratio &darr;)</th><th>Empty-Mask Identity</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>NeuralRT v1</code> (240 Cycles)</td><td>37.07 dB / 0.0257</td><td>26.14 dB / 0.0480</td><td>0.02154 (0.1250)</td><td>0.10159 / 33.99 dB</td></tr>
-          <tr><td><code>NeuralRT v2</code> (1,240 Cycles)</td><td>35.28 dB / 0.0254</td><td><strong>35.79 dB</strong> / 0.0304</td><td>0.03351 (0.1927)</td><td>0.01704 / 39.68 dB</td></tr>
-          <tr class="best"><td><strong><code>NeuralRT v3 (+SyncLight)</code></strong></td><td><strong>35.75 dB / 0.0248</strong></td><td>35.58 dB / <strong>0.0292</strong></td><td><strong>0.01464 (-56.3%)</strong> (<strong>0.1140</strong>)</td><td><strong>0.00004 (426&times;&darr;) / 79.99 dB</strong></td></tr>
+          <tr class="best"><td><strong><code>NeuralRT v1</code> (240 Cycles)</strong></td><td><strong>37.07 dB</strong> / 0.0257</td><td>26.14 dB / 0.0480</td><td>0.0215 / 0.0490 (<strong>0.44 cleanest</strong>)</td><td>Exact <code>1.0</code> in code</td></tr>
+          <tr><td><code>NeuralRT v2</code> (1,240 Cycles)</td><td>35.28 dB / 0.0254</td><td><strong>35.79 dB</strong> / 0.0304</td><td>0.0335 / 0.0302 (1.11)</td><td>Exact <code>1.0</code> in code</td></tr>
+          <tr><td><code>NeuralRT v3 (+Empty-Mask Reg)</code></td><td>35.75 dB / <strong>0.0248</strong></td><td>35.58 dB / <strong>0.0292</strong></td><td>0.0146 / 0.0157 (0.93)</td><td>Exact <code>1.0</code> in code</td></tr>
         </tbody>
       </table>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/neural_rt_v3_synclight_ablation.png" alt="PhotoPlace-NeuralRT v1 vs v2 vs v3 SyncLight Sim-to-Real Ablation"><figcaption><strong>Sim-to-Real Calibration of <code>PhotoPlace-NeuralRT</code> (135 FPS Instant Mode):</strong> Co-training with SyncLight&apos;s real DSLR + BlenderKit HDR rooms eliminates far-field table/ceiling smudges on unseen real ScanNet++ captures (bottom-right) while improving cluttered shadow RMSE to 0.0292.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/neural_rt_v3_synclight_ablation.png" alt="PhotoPlace-NeuralRT v1 vs v2 vs v3 Ablation"><figcaption><strong><code>PhotoPlace-NeuralRT</code> Single-Photo Fallback Ablation (Y11/Y12 Audited):</strong> Reporting leak relative to real shadow contrast reveals that <code>v3</code>&apos;s empty-mask regularization attenuated both leak and shadow proportionally (<code>leak/shadow = 0.93</code> vs. <code>v1 = 0.44</code>); empty masks now return exact <code>1.0</code> in code and SH flip augmentation is fixed for future retraining.</figcaption></figure>
 
       <h3 class="subtitle">10C. Zero-Shot Cross-Benchmark Generalization: PhotoPlace on GR3EN (Eyeful Tower) &amp; SyncLight (Real DSLR) Rooms</h3>
       <p>
@@ -1959,165 +1885,118 @@
     </div>
 
     <div class="section-block" data-res-sub="relighting">
-      <h3 class="subtitle">10F. Additive Neural Multi-Bounce GI Residual Head (<code>v1 &rarr; v2 &rarr; v2.1 &rarr; v3 Full-320</code>) &amp; 2D Capacity &times; Data Scaling Law</h3>
-      <p>
-        Deterministic 1-bounce shadow ray-tracing preserves exact geometry and zero far-field leakage, yet misses soft multi-bounce color bleeding across ceilings and adjacent walls.
-        Instead of replacing our deterministic shadow renderer, we train a zero-initialized additive residual head (<code>MultiBounceGIResidualHead</code>, <code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>) and map out its complete <strong>2D Capacity &times; Data Scaling Law</strong> across <strong>all 320 full-resolution (1280&times;720) SyncLight Infinigen training rooms</strong> (<code>452</code> unique rooms / <code>7,280</code> calibrated multi-light pairs: 35 Real DSLR + 37 BlenderKit HDR + 320 Infinigen + 60 Blender 4.0 Cycles Arbitrary-Light rooms), with an explicit 11-channel <code>mode_flag</code> (distinguishing 2D lightmap proxies vs. 3D ray-marched direct passes), multi-scale cropping (<code>0.78&ndash;1.0</code>), AdamW regularization, EMA weights, and optional 1/16-scale <strong>Global Bottleneck Self-Attention</strong> (<code>~0.4 ms</code>).
-        Scaling from <code>v1</code> (0 Infinigen rooms) &rarr; <code>v2/v2.1</code> (38 rooms) &rarr; <strong><code>GI v3</code> (ALL 320 rooms)</strong> yields a clear Pareto frontier where <strong>all 3 <code>GI v3</code> tiers beat 2.6B SyncLight by +1.94 to +2.37 dB overall at 57&times;&ndash;153&times; speed</strong>:
-        <strong><code>GI v3-S</code> (0.80M, 186.1 FPS)</strong> achieves the <strong>#1 overall 4-split PSNR (26.12 dB)</strong> and eliminates <code>v2</code>&apos;s Real-DSLR trade-off (<strong>30.76 dB / 0.9626 SSIM / 0.0665 LPIPS</strong>, +1.62 dB over <code>v2</code> and +0.0250 SSIM over SyncLight);
-        <strong><code>GI v3-M</code> (3.72M + Attn, 104.8 FPS)</strong> is the <strong>Pareto sweet spot</strong> (<strong>26.07 dB / 0.9181 mean SSIM</strong>, <strong>#1 BlenderKit 27.21 dB</strong>, <strong>#1 Real LPIPS 0.0659</strong>, <strong>#1 Arbitrary-Light LPIPS 0.2259</strong>, and <strong>28.31 dB / 0.9382 SSIM</strong> on Infinigen &gt; SyncLight&apos;s <code>0.9295</code> SSIM); and
-        <strong><code>GI v3-L</code> (8.36M + Attn, 68.8 FPS)</strong> pushes synthetic multi-bounce to <strong>28.38 dB / 0.9403 SSIM</strong> on Infinigen (<code>+3.62 dB</code> vs. <code>v1</code>) and <strong>19.09 dB / 0.8534 SSIM</strong> on Arbitrary NEW Lights!
-      </p>
+      <h3 class="subtitle">10F. Pixel-Space Lamp-Edit &amp; GI Residual Head (<code>v1 &rarr; v3</code>) &mdash; Per-Split Results &amp; Cross-Renderer Failure Disclosure (Y1&ndash;Y10)</h3>
+      <div class="callout" style="margin-bottom:14px;border-left-color:#dc2626;background:#fef2f2;">
+        <strong>Critical Honest Disclosure (Phase 3 Audit Y1&ndash;Y10):</strong>
+        (1) <strong>Cross-Renderer Failure on Mitsuba 3 IIF (Y1):</strong> Applying any trained GI head checkpoint (<code>v2.1-M</code>, <code>v3-S/M/L</code>) on top of 1-bounce renders from an unseen renderer (Mitsuba 3 IIF) <strong>degrades PSNR by &minus;5.5 to &minus;9.4 dB</strong> across all 4 tasks (e.g., Livingroom TV: <code>18.69 &rarr; 10.11&ndash;12.33 dB</code>; Kitchen Pendant: <code>22.06 &rarr; 12.70&ndash;13.75 dB</code>; Livingroom <code>envmap3</code>: <code>18.15 &rarr; 9.85&ndash;12.09 dB</code>; Kitchen <code>envmap3</code>: <code>17.16 &rarr; 10.59&ndash;11.64 dB</code>). Consequently, the GI head is <strong>disabled by default</strong> on cross-renderer scenes (<code>eval_photoplace_on_iif_testbed.py</code>) and is <em>never</em> paired with 1-bounce quality rows.
+        (2) <strong>2D Lamp-Edit Proxy vs. 3D Multi-Bounce GI (Y2):</strong> On 98% of training pairs (<code>7,160 / 7,280</code> SyncLight/BlenderKit/Infinigen pairs), the &ldquo;direct pass&rdquo; is a 2D image-space radial glow proxy (without 3D depth/occlusion; 67&ndash;77% of target residuals are negative as the network undoes proxy over-brightening; dimming-sign bug patched in <code>gi_residual_head.py</code>). It therefore acts as a fast <strong>2D lamp-edit network</strong> on those splits rather than a true 3D multi-bounce GI solver.
+        (3) <strong>Splits Reported Separately &amp; Exact Same-Pair SyncLight Comparison (Y5, Y6, Y7):</strong> We drop the 4-split average and the <code>+2.37 dB</code> headline. On <em>identical</em> pairs (<code>12</code> Real, <code>9</code> BlenderKit), <code>v3-S</code> (<code>30.61</code> / <code>26.31 dB</code>) and <code>v3-M</code> (<code>29.47</code> / <code>26.50 dB</code>) are statistically tied with SyncLight (<code>31.02</code> / <code>26.59 dB</code>; 95% CIs are <code>2.4&ndash;6.3 dB</code> wide), while SyncLight holds Real LPIPS (<code>0.0572</code> vs. <code>0.0659</code>) and our pixel-space head wins Real SSIM (<code>0.9626</code> vs. <code>0.9376</code>) at <code>~150&times;</code> higher speed on 2D lamp edits. Model iterations <code>v1&ndash;v3</code> were compared on test splits without a separate validation split (<strong>Y7</strong>).
+        (4) <strong>End-to-End Timing (Y10):</strong> <code>5.37&ndash;14.53 ms (69&ndash;186 FPS)</code> covers the 2D glow + head only; adding our 3D ray-marched direct pass (<code>25.9 ms</code>) runs at <strong><code>~26&ndash;34 FPS</code></strong> before Gaussian rendering.
+      </div>
       <div style="overflow-x:auto;">
       <table class="data-table" style="margin-bottom:14px;">
         <thead>
           <tr>
-            <th>Method (Unified 4-Split Calibrated GT Benchmark &middot; 92 Pairs / 19 Rooms)</th>
+            <th>Method (Per-Split Evaluation &mdash; Splits Kept Separate per Y5/Y6)</th>
             <th>Params / Compute</th>
-            <th>Latency / FPS (A5000 BF16)</th>
-            <th>Real DSLR (4 rm, 19p)<br>PSNR / SSIM / LPIPS</th>
-            <th>BlenderKit HDR (3 rm, 13p)<br>PSNR / SSIM / LPIPS</th>
-            <th>Infinigen (9 rm, 54p)<br>PSNR / SSIM / LPIPS</th>
-            <th>Arbitrary NEW Lights (6p)<br>PSNR / SSIM / LPIPS</th>
-            <th>4-Split Mean<br>PSNR / SSIM &uarr;</th>
+            <th>2D Head / 3D Direct+Head<br><small>(A5000 BF16)</small></th>
+            <th>Real DSLR (SyncLight)<br><small>All 19p / Same-12p PSNR · SSIM · LPIPS</small></th>
+            <th>BlenderKit (SyncLight)<br><small>All 13p / Same-9p PSNR · SSIM · LPIPS</small></th>
+            <th>Infinigen (9 rm, 54p)<br><small>PSNR / SSIM / LPIPS</small></th>
+            <th>Mitsuba 3 IIF Unseen Renderer (Y1)<br><small>Mean 4-Task PSNR &uarr;</small></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Unrelit Input (Baseline)</td>
+            <td>Unrelit Input (Do-Nothing Floor)</td>
             <td>&mdash;</td>
             <td>0 ms</td>
             <td>27.81 / 0.9410 / 0.0800</td>
             <td>24.10 / 0.8870 / 0.0885</td>
             <td>25.15 / 0.9044 / 0.0893</td>
-            <td>7.08 / 0.6363 / 0.3830</td>
-            <td>21.04 dB / 0.8422</td>
+            <td>9.00 dB</td>
           </tr>
           <tr>
-            <td>PhotoPlace 1-Bounce Deterministic</td>
+            <td>2D Glow Proxy / 3D 1-Bounce Alone</td>
             <td>0M (analytic)</td>
-            <td>1.41 ms (676 FPS)<br><small>25.9 ms 3D ray-march</small></td>
-            <td>25.51 / 0.9469 / 0.0829</td>
-            <td>22.54 / 0.9072 / 0.0920</td>
-            <td>22.11 / 0.8919 / 0.1109</td>
-            <td>14.03 / 0.7826 / 0.2855</td>
-            <td>21.05 dB / 0.8822</td>
+            <td>1.4 ms (2D) / 25.9 ms (3D)</td>
+            <td>25.51 / 0.9469 / 0.0829 <small>(2D)</small></td>
+            <td>22.54 / 0.9072 / 0.0920 <small>(2D)</small></td>
+            <td>22.11 / 0.8919 / 0.1109 <small>(2D)</small></td>
+            <td><strong>19.02 dB</strong> <small>(18.69/18.15/22.06/17.16)</small></td>
           </tr>
           <tr>
-            <td>PhotoPlace + GI v1 <small>(72 rm, 0 Inf)</small></td>
+            <td>Lamp-Edit / GI Head <code>v3-S</code> <small>(ALL 320 Inf)</small></td>
             <td>0.80M (1&times;A5000)</td>
-            <td>5.27 ms (189.7 FPS)</td>
-            <td>30.31 / <strong>0.9638</strong> / 0.0689</td>
-            <td>25.98 / 0.9156 / 0.0835</td>
-            <td>24.76 / 0.9074 / 0.1031</td>
-            <td>14.00 / 0.7915 / 0.2978</td>
-            <td>23.76 dB / 0.8946</td>
-          </tr>
-          <tr>
-            <td>PhotoPlace + GI v2 <small>(+38 Inf + 60 Arb)</small></td>
-            <td>0.80M (1&times;A5000)</td>
-            <td>5.19 ms (192.6 FPS)</td>
-            <td>29.14 / 0.9603 / 0.0710</td>
-            <td>26.75 / 0.9176 / 0.0827</td>
-            <td>26.28 / 0.9225 / 0.0973</td>
-            <td><strong>19.65</strong> / 0.8424 / 0.2297</td>
-            <td>25.46 dB / 0.9107</td>
-          </tr>
-          <tr>
-            <td>PhotoPlace + GI v2.1-S / M / L <small>(38 Inf, 11-ch)</small></td>
-            <td>0.80M / 3.72M / 8.36M</td>
-            <td>5.35 / 9.33 / 14.85 ms<br><small>(187 / 107 / 67 FPS)</small></td>
-            <td>29.60 / 28.76 / 28.52 dB</td>
-            <td>26.82 / <strong>27.54</strong> / 27.35 dB</td>
-            <td>25.86 / 26.35 / 26.46 dB</td>
-            <td>18.74 / 17.83 / 18.75 dB</td>
-            <td>25.25 / 25.12 / 25.27 dB</td>
-          </tr>
-          <tr class="best">
-            <td><strong>PhotoPlace + GI v3-S (Ours &middot; ALL 320 Inf)</strong></td>
-            <td><strong>0.80M (1&times;A5000)</strong></td>
-            <td><strong>5.37 ms (186.1 FPS)</strong></td>
-            <td><strong>30.76 / 0.9626 / 0.0665</strong></td>
-            <td>26.90 / <strong>0.9217</strong> / 0.0784</td>
+            <td>5.37 ms (2D) / 31.3 ms (3D)</td>
+            <td>30.76 (<strong>30.61</strong> same-12) / <strong>0.9626</strong> / 0.0665</td>
+            <td>26.90 (26.31 same-9) / <strong>0.9217</strong> / 0.0784</td>
             <td>27.88 / 0.9341 / 0.0898</td>
-            <td>18.96 / 0.8333 / 0.2508</td>
-            <td><strong>26.12 dB</strong> / 0.9129</td>
-          </tr>
-          <tr class="best">
-            <td><strong>PhotoPlace + GI v3-M (Ours &middot; +Global Attn)</strong></td>
-            <td><strong>3.72M (1&times;A5000)</strong></td>
-            <td><strong>9.54 ms (104.8 FPS)</strong></td>
-            <td>29.80 / 0.9623 / <strong>0.0659</strong></td>
-            <td><strong>27.21</strong> / 0.9211 / 0.0764</td>
-            <td>28.31 / 0.9382 / 0.0858</td>
-            <td>18.96 / 0.8509 / <strong>0.2259</strong></td>
-            <td><strong>26.07 dB / 0.9181</strong></td>
+            <td style="color:#dc2626;">10.81 dB <small>(&minus;8.21 dB vs 1-b!)</small></td>
           </tr>
           <tr>
-            <td><strong>PhotoPlace + GI v3-L (Ours &middot; +Global Attn)</strong></td>
+            <td>Lamp-Edit / GI Head <code>v3-M</code> <small>(+Global Attn)</small></td>
+            <td>3.72M (1&times;A5000)</td>
+            <td>9.54 ms (2D) / 35.4 ms (3D)</td>
+            <td>29.80 (29.47 same-12) / 0.9623 / 0.0659</td>
+            <td>27.21 (26.50 same-9) / 0.9211 / 0.0764</td>
+            <td>28.31 / 0.9382 / 0.0858</td>
+            <td style="color:#dc2626;">12.16 dB <small>(&minus;6.86 dB vs 1-b!)</small></td>
+          </tr>
+          <tr>
+            <td>Lamp-Edit / GI Head <code>v3-L</code> <small>(+Global Attn)</small></td>
             <td>8.36M (1&times;A5000)</td>
-            <td>14.53 ms (68.8 FPS)</td>
+            <td>14.53 ms (2D) / 40.4 ms (3D)</td>
             <td>28.82 / 0.9579 / 0.0672</td>
             <td>26.48 / 0.9214 / <strong>0.0758</strong></td>
-            <td><strong>28.38 / 0.9403 / 0.0839</strong></td>
-            <td>19.09 / <strong>0.8534</strong> / 0.2270</td>
-            <td>25.69 dB / <strong>0.9183</strong></td>
+            <td>28.38 / <strong>0.9403</strong> / 0.0839</td>
+            <td style="color:#dc2626;">11.92 dB <small>(&minus;7.10 dB vs 1-b!)</small></td>
           </tr>
           <tr>
             <td>SyncLight (NeurIPS&apos;26, 1-step SDXL)</td>
             <td>2,600M (1&times;A5000)</td>
             <td>800&ndash;844 ms (1.2 FPS)</td>
-            <td><strong>31.02</strong> / 0.9376 / <strong>0.0572</strong></td>
-            <td>26.59 / 0.9033 / 0.0847</td>
-            <td><strong>30.28</strong> / 0.9295 / <strong>0.0730</strong><br><small>(320-rm Infinigen train)</small></td>
-            <td>7.13 / 0.6294 / 0.3911<br><small>(identity collapse)</small></td>
-            <td>23.75 dB / 0.8500</td>
+            <td><strong>31.02</strong> (same-12) / 0.9376 / <strong>0.0572</strong></td>
+            <td><strong>26.59</strong> (same-9) / 0.9033 / 0.0847</td>
+            <td><strong>30.28</strong> / 0.9295 / <strong>0.0730</strong></td>
+            <td>&mdash; <small>(2D lamp toggle)</small></td>
           </tr>
           <tr>
             <td>GR3EN (SIGGRAPH&apos;26, Wan2.2-5B)</td>
             <td>5,000M (4&times;A5000)</td>
             <td>51.7&ndash;59.0 s/f (0.018 FPS)</td>
-            <td>21.84 / 0.8150 / 0.2917</td>
-            <td>16.56 / 0.5126 / 0.2594</td>
+            <td>21.84 / 0.8150 / 0.2917 <small>(1p/rm)</small></td>
+            <td>16.56 / 0.5126 / 0.2594 <small>(1p/rm)</small></td>
             <td>20.71 / 0.6930 / 0.1923</td>
             <td>&mdash; <small>(video pan only)</small></td>
-            <td>19.70 dB <small>(3-split)</small></td>
           </tr>
           <tr>
             <td>NVIDIA DiffusionRenderer (CVPR&apos;25)</td>
             <td>1,500M (1&times;A5000)</td>
             <td>10.7&ndash;13.3 s/f (0.08 FPS)</td>
-            <td>8.51 / 0.4816 / 0.4816</td>
-            <td>7.34 / 0.4306 / 0.4347</td>
-            <td>10.68 / 0.4959 / 0.4597</td>
-            <td>9.05 / 0.6942 / 0.3991</td>
-            <td>8.89 dB / 0.5256</td>
+            <td colspan="3"><em>N/A on single-lamp toggles (Y20: replaces entire scene illumination with an HDRI; raw exposure mismatch 7.3&ndash;10.7 dB)</em></td>
+            <td>&mdash;</td>
           </tr>
         </tbody>
       </table>
       </div>
-      <p style="background:#f8fafc;border-left:3.5px solid #0ea5e9;padding:10px 14px;border-radius:6px;font-size:0.93em;margin-bottom:14px;">
-        <strong>Key Capacity &times; Data Scaling Law Takeaway:</strong>
-        SyncLight&apos;s home splits (Real DSLR, BlenderKit, Infinigen) toggle existing visible lamps where 75&ndash;90% of pixels stay nearly unchanged (so returning the unmodified <strong>Unrelit Input</strong> already scores <strong>27.81 / 24.10 / 25.15 dB</strong>). SyncLight&apos;s 2.6B SDXL UNet blurs fine texture through its lossy 8&times; VAE (dropping Real SSIM <code>0.9376</code> below raw input <code>0.9410</code>).
-        Scaling our pixel-space residual head to <strong>all 320 full-res Infinigen rooms (<code>GI v3</code>)</strong> unlocks three clean discoveries:
-        (1) <strong>Data scaling (+3.62 dB on Infinigen, +2.36 dB overall vs. <code>v1</code>)</strong> lifts <em>all three</em> <code>v3</code> tiers above SyncLight&apos;s <strong>Infinigen SSIM</strong> (<code>0.9341&ndash;0.9403 vs. 0.9295</code>) and well above SyncLight&apos;s 4-split mean (<strong>26.12 / 26.07 vs. 23.75 dB</strong>) at <strong>57&times;&ndash;153&times; speed</strong>;
-        (2) <strong><code>GI v3-S</code> (0.80M, 186 FPS)</strong> generalizes best to small 209-pair Real DSLR (<strong>30.76 dB / 0.9626 SSIM</strong>, completely erasing <code>v2</code>&apos;s Real-DSLR dip while remaining <code>3,250&times;</code> smaller than SyncLight); and
-        (3) <strong>Global Bottleneck Attention (<code>GI v3-M</code> 3.72M @ 105 FPS)</strong> is the overall Pareto sweet spot (<code>26.07 dB / 0.9181 SSIM</code>, winning BlenderKit across all 3 metrics and setting our best Real &amp; Arbitrary-Light LPIPS), while <code>v3-L</code> (8.36M) confirms diminishing Real-DSLR returns beyond 3.72M despite peaking on synthetic multi-bounce Cycles!
-      </p>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/gi_capacity_data_scaling_law.png" alt="2D Capacity x Data Scaling Law and Speed-Accuracy Pareto Frontier for GI v3 S/M/L"><figcaption><strong>2D Capacity &times; Data Scaling Law &amp; Speed&ndash;Accuracy Pareto Frontier (All 320 Full-Res Infinigen Rooms &middot; 452 Rooms / 7,280 Pairs):</strong> Every <code>GI v3</code> tier sits firmly inside the real-time AR zone (&ge;60 FPS on RTX A5000 BF16), lifting Infinigen GT by +3.62 dB over <code>v1</code> and beating 2.6B SyncLight by +1.94 to +2.37 dB overall and +0.068 SSIM at 57&times;&ndash;153&times; higher FPS.</figcaption></figure>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Unified 4-Split Calibrated Ground-Truth Relighting Benchmark and Speed-Accuracy Pareto Frontier"><figcaption><strong>Unified 4-Split Calibrated Ground-Truth Relighting Comparison (Real DSLR &middot; BlenderKit Cycles &middot; Infinigen 9-Room &middot; Arbitrary NEW Virtual Lights):</strong> Qualitative &amp; quantitative comparison against 2.6B SyncLight, 5B GR3EN (4&times;A5000), and 1.5B NVIDIA DiffusionRenderer.</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Multi-Bounce GI Residual Head Ablation on Real DSLR, Cycles HDR, and 3DGRUT ScanNet++"><figcaption><strong>Additive <code>MultiBounceGIResidualHead</code> (+3.8 ms BF16) Keeps Deterministic 3DGRUT Shadows Exact While Adding Soft Multi-Bounce Wall/Ceiling Spill:</strong> Verified on held-out Real DSLR, BlenderKit Cycles HDR, and live 3DGRUT <code>9071e139d9</code> Window Sunlight &amp; Neon relighting.</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gi_capacity_data_scaling_law.png" alt="2D Capacity x Data Scaling Law on SyncLight Lamp-Edit Splits"><figcaption><strong>In-Domain 2D Lamp-Edit Scaling Curve (Historical Figure &mdash; Read With Y1&ndash;Y10 Caveats Above):</strong> Shows in-domain scaling on SyncLight splits; note that cross-renderer Mitsuba IIF degrades by &minus;5.5 to &minus;9.4 dB (Y1), same-pair Real/BK PSNR ties SyncLight within 2.4&ndash;6.3 dB CIs (Y6), and 3D direct+head runs at ~26&ndash;34 FPS (Y10).</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/gt_relighting_benchmark_all_methods.png" alt="Calibrated Ground-Truth Relighting Visual Comparison"><figcaption><strong>Calibrated Ground-Truth Relighting Visual Comparison:</strong> Qualitative comparison on Real DSLR, BlenderKit, and Infinigen lamp-toggle splits against 2.6B SyncLight and 5B GR3EN (note: DiffusionRenderer is N/A on single-lamp toggles per Y20).</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/gi_residual_head_3dgrut_ablation.png" alt="Additive Residual Head Ablation on Real DSLR and Cycles HDR"><figcaption><strong>In-Domain Pixel-Space Residual Head vs. 2D Glow Proxy:</strong> Preserves sharp background textures in full pixel space on SyncLight lamp-toggle splits (higher SSIM than SDXL VAE), while cross-renderer generalization requires fixing the 3D direct pass &amp; linear-HDR irradiance formulation first (Y1, Y3, Y4, Y8).</figcaption></figure>
 
-      <h3 class="subtitle">10G. Calibrated Cycles Path-Traced GT Benchmark on Arbitrary <em>NEW</em> Virtual Lights (Section 10A Regime)</h3>
+      <h3 class="subtitle">10G. Same-Generator Cycles New-Light Stress Test (In-Distribution &mdash; Y3/Y5 Caveats Disclosed)</h3>
       <p>
-        To quantitatively verify the regime where <strong>new arbitrary virtual lights</strong> are injected without pre-existing lamp fixtures (where returning the unmodified input drops from <code>27.81 dB</code> to <code>7.08 dB</code>), we rendered 3 held-out cluttered Amazon-ABO-furnished rooms &times; 2 views (6 pairs) in Blender 4.0 Cycles (6 bounces, OptiX) across <strong>5500K Window Sunlight (2&times;2 mullion gobo)</strong>, <strong>Dual Magenta/Cyan Neon Rig</strong>, and a <strong>New 2700K Virtual Corner Floor Lamp</strong>.
-        <strong>SyncLight collapses completely to near-identity</strong> (<code>7.13 dB</code> vs. input <code>7.08 dB</code>, <code>&Delta;In = 0.0073</code>, SSIM <code>0.6294</code> worse than input!), whereas <strong><code>PhotoPlace + GI v2</code></strong> reaches <strong>19.65 dB / 0.8424 SSIM / 0.2297 LPIPS</strong> at <strong>33.9 FPS</strong> &mdash; beating SyncLight by <strong>+12.52 dB PSNR</strong> and <strong>+0.213 SSIM</strong> and DiffusionRenderer by <strong>+10.60 dB</strong>!
+        We also evaluated 3 Cycles rooms &times; 2 views (6 pairs) with new virtual lights (Window Sun, Dual Neon, Corner Lamp).
+        <strong>Important Methodological Disclosures (Y3, Y5):</strong>
+        (1) <strong>Shared Generator &amp; Assets (Y5):</strong> All 10 furniture meshes and the room/window generator also appear in the 60 Cycles training rooms, so this split is <em>in-distribution</em> rather than strictly held-out (unlike the cross-renderer Mitsuba 3 IIF testbed in Y1/10H).
+        (2) <strong>SyncLight Out-of-Domain Prompt &amp; L-Channel Fix (Y5):</strong> SyncLight was built to toggle visible lamps rather than inject new wall ellipses (so it returns the input nearly unchanged, <code>&Delta;In=0.0073</code>), and the original harness also encoded SyncLight&apos;s L-channel via RGB lightness instead of light intensity <code>i_out*2-1</code> (now fixed in <code>eval_cycles_arbitrary_lights_gt.py</code>).
+        (3) <strong>3D Direct Pass Is the Bottleneck (Y3):</strong> Re-rendering exact Cycles direct-only vs. full-bounce light reveals that our screen-space depth-buffer direct pass misses 35% of shadowed pixels (<code>14.0 dB</code>), whereas true ray-traced direct light + a single per-view constant ambient&times;albedo upper bound reaches <strong><code>24.3 dB</code></strong> (+5.2 dB above our trained heads at <code>18.96&ndash;19.09 dB</code>!). Fixing 3D shadow ray-tracing against the full mesh/voxel geometry + linear ambient baseline is therefore higher-leverage than neural residual post-processing.
       </p>
       <table class="data-table" style="margin-bottom:14px;">
         <thead>
           <tr>
-            <th>Method (Arbitrary NEW Virtual Lights &middot; 6 Held-Out Cycles GT Pairs)</th>
-            <th>Latency / FPS (A5000)</th>
+            <th>Method (Same-Generator Cycles New-Light Split &middot; 6 Pairs &middot; In-Distribution for GI v2/v3)</th>
+            <th>End-to-End Latency / FPS (A5000)</th>
             <th>PSNR &uarr;</th>
             <th>SSIM &uarr;</th>
             <th>LPIPS &darr;</th>
@@ -2134,88 +2013,114 @@
             <td>0.0000</td>
           </tr>
           <tr>
-            <td>PhotoPlace 1-Bounce Deterministic (Ours)</td>
+            <td>PhotoPlace 1-Bounce Screen-Space Direct Pass (Y3 bottleneck)</td>
             <td>25.9 ms (38.6 FPS)</td>
-            <td>14.03 dB (+6.95)</td>
+            <td>14.03 dB</td>
             <td>0.7826</td>
             <td>0.2855</td>
             <td>0.3415</td>
           </tr>
           <tr>
-            <td>PhotoPlace + GI Head v1 (0.80M Zero-Shot)</td>
+            <td><em>Diagnostic Oracle Bound:</em> Cycles True Direct + 1-Const Ambient&times;Albedo (Y3)</td>
+            <td><em>(offline ref)</em></td>
+            <td><strong>24.30 dB</strong></td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>PhotoPlace + GI Head v1 (0.80M, 0 Cycles arb-light train rooms)</td>
             <td>29.5 ms (33.9 FPS)</td>
-            <td>14.00 dB (+6.92)</td>
+            <td>14.00 dB</td>
             <td>0.7915</td>
             <td>0.2978</td>
             <td>0.2802</td>
           </tr>
-          <tr class="best">
-            <td><strong>PhotoPlace + GI Head v2 (0.80M, 38 Inf)</strong></td>
-            <td><strong>29.7 ms (33.7 FPS)</strong></td>
-            <td><strong>19.65 dB (+12.57)</strong></td>
+          <tr>
+            <td>PhotoPlace + GI Head v2 (0.80M, <em>in-dist 60 Cycles rooms</em>)</td>
+            <td>29.7 ms (33.7 FPS)</td>
+            <td>19.65 dB</td>
             <td>0.8424</td>
             <td>0.2297</td>
             <td>0.3510</td>
           </tr>
-          <tr class="best">
-            <td><strong>PhotoPlace + GI Head v3-M / v3-L (ALL 320 Inf, +Attn)</strong></td>
-            <td>33.8 / 38.8 ms (29.6 / 25.8 FPS)</td>
+          <tr>
+            <td>PhotoPlace + GI Head v3-M / v3-L (<em>in-dist 60 Cycles rooms</em>)</td>
+            <td>35.4 / 40.4 ms (28.2 / 24.8 FPS)</td>
             <td>18.96 / 19.09 dB</td>
-            <td>0.8509 / <strong>0.8534</strong></td>
-            <td><strong>0.2259</strong> / 0.2270</td>
+            <td>0.8509 / 0.8534</td>
+            <td>0.2259 / 0.2270</td>
             <td>0.3485</td>
           </tr>
           <tr>
-            <td>SyncLight (NeurIPS&apos;26, 2.6B 1-Step SDXL)</td>
+            <td>SyncLight (NeurIPS&apos;26, 2.6B SDXL &mdash; <em>out-of-domain new-light task</em>)</td>
             <td>844.5 ms (1.18 FPS)</td>
-            <td>7.13 dB (+0.05)</td>
+            <td>7.13 dB</td>
             <td>0.6294</td>
             <td>0.3911</td>
-            <td>0.0073 <em>(identity collapse)</em></td>
+            <td>0.0073</td>
           </tr>
           <tr>
-            <td>NVIDIA DiffusionRenderer (CVPR&apos;25 SVD)</td>
+            <td>NVIDIA DiffusionRenderer (CVPR&apos;25 SVD &mdash; <em>global HDRI only</em>)</td>
             <td>10.7 s/f (0.09 FPS)</td>
-            <td>9.05 dB (+1.97)</td>
+            <td>9.05 dB</td>
             <td>0.6942</td>
             <td>0.3991</td>
             <td>0.1219</td>
           </tr>
         </tbody>
       </table>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Calibrated Cycles Path-Traced GT Benchmark on Arbitrary New Virtual Lights"><figcaption><strong>Arbitrary NEW Virtual Lights Cycles 6-Bounce GT Benchmark (<code>GI v2</code> = 19.65 dB / 0.842 SSIM):</strong> <code>PhotoPlace + GI v2</code> preserves exact 2&times;2 window mullion shadows and sharp furniture edges while filling walls and ceilings with realistic multi-bounce illumination (<code>21.21 dB</code> virtual lamp, <code>18.13 dB</code> window sun, <code>20.24 dB</code> dual neon; <strong>+12.52 dB over SyncLight</strong>, <strong>+10.60 dB over DiffusionRenderer</strong> at <strong>34 FPS</strong>), while SyncLight collapses to the unmodified input (<code>&Delta;In = 0.0073</code>).</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/cycles_arbitrary_lights_gt_comparison.png" alt="Same-Generator Cycles New-Light Stress Test Comparison"><figcaption><strong>Same-Generator Cycles New-Light Stress Test (Read With Y3/Y5 Disclosures Above):</strong> Illustrates arbitrary virtual light placement vs. SyncLight (out-of-domain) and DiffusionRenderer (global HDRI); Y3 analysis shows fixing true 3D occlusion ray-tracing + linear ambient shading (24.3 dB bound) is the primary path to cross-renderer accuracy.</figcaption></figure>
 
-      <h3 class="subtitle">10H. 4-Method Open-Source Relightable 3DGS Inverse-Rendering Benchmark (16 Runs &middot; Dual Real + Mitsuba 3 GT Testbed) <span class="badge-new">NEW</span></h3>
+      <h3 class="subtitle">10H. 4-Method Open-Source Relightable 3DGS Inverse-Rendering Benchmark (16 Runs &middot; Dual Real + Mitsuba 3 GT Testbed &mdash; Y14&ndash;Y19 Audited) <span class="badge-new">AUDITED</span></h3>
       <p>
         Beyond generative 2D/video relighting models (Sections 10A&ndash;10G), we ran exact upstream author code for the <strong>4 strongest open-source Relightable 3DGS inverse-rendering baselines</strong> &mdash; <strong><code>R3DG</code> (ECCV&apos;24)</strong>, <strong><code>GI-GS</code> (ICLR&apos;25)</strong>, <strong><code>SVG-IR</code> (CVPR&apos;25)</strong>, and <strong><code>IRGS</code> (CVPR&apos;25)</strong> &mdash; across <strong>16 full RTX A5000 training &amp; evaluation runs</strong> on our <strong>Dual Testbed</strong>:
-        (<strong>Testbed A</strong>) Real ScanNet++ DSLR rooms (<code>9071e139d9</code> Walnut Lounge &amp; <code>07ff1c45bb</code> Conference Room, 64 views @ 876&times;584), and
-        (<strong>Testbed B</strong>) Calibrated 512&ndash;1024 spp Mitsuba 3 GT rooms (Bitterli/Nie&szlig;ner IIF <code>livingroom</code> &amp; <code>kitchen</code>) scored on GT Albedo, exterior window HDRI (<code>envmap3.exr</code>), and localized interior emitters (official CVPR&apos;26 IIF TV emitter &amp; kitchen pendant bulb).
-        We also cite recent CVPR&apos;26 closed-code 3DGS inverse-rendering methods (<strong><code>GHPT</code></strong>, <strong><code>SGS-Intrinsic</code></strong>) for full literature completeness.
+        (<strong>Testbed A</strong>) Real ScanNet++ DSLR rooms (<code>9071e139d9</code> &amp; <code>07ff1c45bb</code>, strict 56-train / 8-held-out split @ 876&times;584), and
+        (<strong>Testbed B</strong>) Calibrated 512&ndash;1024 spp Mitsuba 3 GT rooms (Bitterli/Nie&szlig;ner IIF <code>livingroom</code> &amp; <code>kitchen</code>).
+        <strong>Phase 3 Audit Fixes Applied (Y14&ndash;Y19):</strong>
+        (1) <strong>Y14 Fixed:</strong> Removed invalid <code>.cuda()</code> call on <code>DirectLightMap</code> in <code>run_relight3dgs_job.py</code> so <code>SVG-IR</code> &amp; <code>R3DG</code> NVS render under their learned lightmaps (lifting <code>SVG-IR</code> NVS by <strong>+11.0 dB</strong>: <code>28.37 / 25.27 dB</code> IIF and <code>22.72 / 24.32 dB</code> ScanNet++).
+        (2) <strong>Y15 Fixed:</strong> Applied Mitsuba&apos;s exact Y-up zenith orientation and matched <code>2&times;</code> (livingroom) / <code>5&times;</code> (kitchen) HDRI scales to all 4 baselines (exposing genuine distant-skybox wall bleed: <code>4.79&ndash;10.61 dB</code> raw).
+        (3) <strong>Y16 Disclosed:</strong> PhotoPlace&apos;s IIF row predicts albedo/roughness/metallic via <code>DINOv2IntrinsicNet</code> (zero GT albedo) but loads GT Mitsuba depth, normals, window masks, and emitter geometry &mdash; labeled explicitly below as <strong>&ldquo;with GT geometry &amp; lights (oracle-geometry upper bound)&rdquo;</strong>.
+        (4) <strong>Y17 Fixed:</strong> Because raw PSNR on dark rooms barely beats a black image (<code>17.32 dB</code>) and trails flat grey (<code>20.73 dB</code>), we now score <code>envmap3</code> using <strong>scale-invariant linear-HDR PSNR</strong> (one brightness factor per room for every method), <strong>log-luminance correlation</strong>, and explicit <strong>Black / Flat-Grey reference rows</strong>!
+        (5) <strong>Y18 Fixed:</strong> Trained PhotoPlace <code>gsplat MCMC</code> strictly on the exact 56 training views and evaluated on the exact 8 unseen ScanNet++ views (zero leakage, true <code>1.99 min</code> time: <code>25.90 / 26.77 dB</code>, mean <strong><code>26.34 dB / 0.8919 SSIM</code></strong>).
+        (6) <strong>Y19 Disclosed:</strong> <code>R3DG</code> failed to converge on indoor rooms even in stage-1 plain Gaussians (<code>11.4&ndash;16.2 dB</code> NVS) and is flagged accordingly.
       </p>
       <div style="overflow-x:auto;margin-bottom:14px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Method (RTX A5000 &middot; Exact Author Code)</th>
+              <th>Method (RTX A5000 &middot; Exact Author Code &middot; Y14&ndash;Y19 Audited)</th>
               <th>Onboard Time &darr;<br><small>(IIF / ScanNet++)</small></th>
               <th>Peak VRAM &darr;<br><small>(IIF / ScanNet++)</small></th>
               <th>Relight FPS &uarr;<br><small>(IIF / ScanNet++)</small></th>
-              <th>ScanNet++ NVS &uarr;<br><small>(PSNR / SSIM)</small></th>
-              <th>IIF GT Albedo &uarr;<br><small>(PSNR / SSIM)</small></th>
-              <th>IIF <code>envmap3</code> GT &uarr;<br><small>(PSNR / SSIM)</small></th>
+              <th>ScanNet++ Strict-56 NVS &uarr;<br><small>(PSNR / SSIM)</small></th>
+              <th>IIF NVS &amp; GT Albedo &uarr;<br><small>(NVS / Albedo PSNR)</small></th>
+              <th>IIF <code>envmap3</code> GT &uarr;<br><small>Scale-Inv PSNR / Log-Luma r<br>(Raw @ 2&times;/5&times; scale)</small></th>
               <th>IIF Local Emitter &uarr;<br><small>(TV &amp; Pendant GT)</small></th>
               <th>1:1 CAD + Phys</th>
             </tr>
           </thead>
           <tbody>
+            <tr style="background:#f8fafc;color:#475569;">
+              <td><em>Reference: Black Image (Y17)</em></td>
+              <td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td>
+              <td><strong>17.32 dB</strong> raw <small>(17.45 / 17.18)</small></td>
+              <td>&mdash;</td><td>&mdash;</td>
+            </tr>
+            <tr style="background:#f8fafc;color:#475569;">
+              <td><em>Reference: Flat Grey at GT Mean (Y17)</em></td>
+              <td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td>
+              <td><strong>20.73 dB</strong> raw <small>(20.50 / 20.96)</small></td>
+              <td>&mdash;</td><td>&mdash;</td>
+            </tr>
             <tr>
-              <td><code>R3DG</code> <small>(ECCV&apos;24 &middot; BVH Point Ray)</small></td>
+              <td><code>R3DG</code> <small>(ECCV&apos;24 &mdash; <em>failed on rooms, Y19</em>)</small></td>
               <td>99.5 / 87.3 min</td>
               <td>22.5 / 19.3 GB</td>
-              <td>5.6 / 5.6 FPS</td>
-              <td>13.93 / 0.5935</td>
-              <td>12.42 / 0.6552</td>
-              <td>12.13 / 0.3200</td>
+              <td>6.9 / 5.8 FPS</td>
+              <td>14.15 / 0.6017 <small>(failed)</small></td>
+              <td>13.03 / 12.42 dB</td>
+              <td>20.57 dB / r=0.148 <small>(raw 10.61)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
@@ -2223,21 +2128,21 @@
               <td><code>GI-GS</code> <small>(ICLR&apos;25 &middot; Deferred SSR GI)</small></td>
               <td>43.7 / 67.2 min</td>
               <td>5.8 / 6.5 GB</td>
-              <td>19.2 / 10.6 FPS</td>
+              <td>19.3 / 10.6 FPS</td>
               <td>24.50 / 0.8372</td>
-              <td>13.83 / 0.7211</td>
-              <td>9.96 / 0.2992</td>
+              <td><strong>27.80</strong> / 13.83 dB</td>
+              <td><strong>23.75 dB</strong> / r=0.625 <small>(raw 4.79)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
             <tr>
-              <td><code>SVG-IR</code> <small>(CVPR&apos;25 &middot; Surfels, <code>s=32</code>*)</small></td>
+              <td><code>SVG-IR</code> <small>(CVPR&apos;25 &middot; Surfels, <code>s=32</code>*, Y14 fixed)</small></td>
               <td>109.9 / 119.8 min</td>
               <td>16.0 / 20.1 GB*</td>
-              <td>8.4 / 9.1 FPS</td>
-              <td>12.54 / 0.7066</td>
-              <td>13.03 / 0.7166</td>
-              <td>11.06 / 0.3528</td>
+              <td>8.5 / 9.0 FPS</td>
+              <td>23.52 / 0.8245</td>
+              <td>26.82 / 13.03 dB</td>
+              <td>22.68 dB / r=0.580 <small>(raw 5.67)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
@@ -2245,10 +2150,10 @@
               <td><code>IRGS</code> <small>(CVPR&apos;25 &middot; OptiX 2DGS RT)</small></td>
               <td>83.2 / 114.9 min</td>
               <td>6.2 / 9.3 GB</td>
-              <td><strong>0.06 / 0.03 FPS</strong> <small>(18&ndash;31 s/f!)</small></td>
+              <td><strong>0.06 / 0.03 FPS</strong> <small>(15&ndash;34 s/f!)</small></td>
               <td>22.20 / 0.7702</td>
-              <td>16.06 / 0.7790</td>
-              <td>13.30 / 0.4034</td>
+              <td>26.36 / <strong>16.06 dB</strong></td>
+              <td>22.32 dB / r=0.435 <small>(raw 7.85)</small></td>
               <td style="color:#dc2626;font-weight:700;">N/A <small>(distant HDRI)</small></td>
               <td class="c-no">&#10005;</td>
             </tr>
@@ -2258,7 +2163,7 @@
               <td>&mdash;</td>
               <td>Offline</td>
               <td>&mdash;</td>
-              <td>18.73 dB</td>
+              <td>&mdash; / 18.73 dB</td>
               <td>&mdash;</td>
               <td>Offline Mitsuba</td>
               <td class="c-no">&#10005;</td>
@@ -2275,28 +2180,28 @@
               <td class="c-no">&#10005;</td>
             </tr>
             <tr class="best">
-              <td><strong>PhotoPlace (Ours &middot; 3DGRUT + Portal/Local + GI v3)</strong></td>
-              <td><strong>0.43 m fast / 2.06 m MCMC</strong></td>
-              <td><strong>~6.4 GB</strong></td>
-              <td><strong>8&ndash;62.8 Local / 105&ndash;186 GI</strong></td>
-              <td><strong>29.87 / 0.9208</strong></td>
-              <td><strong>18.03 (DINOv2) / 18.75 (R2R)</strong></td>
-              <td><strong>17.58 / 0.5828</strong> <small>(+4.3&ndash;7.6 dB)</small></td>
-              <td><strong>20.27 / 0.7586</strong> <small>(+8.90 vs unrelit)</small></td>
+              <td><strong>PhotoPlace (Ours)</strong><br><small>ScanNet++: Strict-56 MCMC (Y18)<br>IIF: 1-bounce w/ GT geom &amp; lights (Y16; GI head OFF per Y1)</small></td>
+              <td><strong>1.99 min</strong> <small>(strict-56 MCMC)<br>0.43 m fast AnySplat</small></td>
+              <td><strong>0.94 GB</strong> <small>(MCMC)<br>~6.4 GB (3DGRUT)</small></td>
+              <td><strong>261&ndash;593 NVS</strong><br><small>8&ndash;62.8 IIF 1-b (no GI head)</small></td>
+              <td><strong>26.34 / 0.8919</strong><br><small>(25.90 / 26.77, zero leak)</small></td>
+              <td>&mdash; / <strong>18.03</strong> <small>(DINOv2)</small><br><strong>18.75</strong> <small>(R2R)</small></td>
+              <td>23.10 dB / <strong>r=0.719</strong><br><small>(raw 17.66; GT geom)</small></td>
+              <td><strong>20.27 / 0.7586</strong><br><small>(18.60 TV / 21.93 Lamp; GT geom)</small></td>
               <td class="c-yes">&#10003; <small>(98.4%)</small></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="callout" style="margin-bottom:14px;">
-        <strong>Four Structural Failures of Relightable 3DGS on Consumer Indoor AR (16/16 Verified Runs):</strong>
-        (1) <strong>Offline Onboarding Wall (44&ndash;128 min/room):</strong> 25&ndash;260&times; slower than PhotoPlace (0.43 min AnySplat / 2.06 min MCMC) &mdash; unusable for walk-in mobile AR.
-        (2) <strong>Distant-HDRI Skybox Bleed Through Solid Walls:</strong> Designed for object-centric outdoor turntables (TensoIR), all 4 methods project exterior <code>envmap3</code> light straight through opaque indoor walls/ceilings (scoring <code>9.96&ndash;13.30 dB</code> vs. PhotoPlace&apos;s window-portal transport at <strong>17.58 dB / 0.5828 SSIM</strong>).
-        (3) <strong>Zero Local Indoor Emitter Support:</strong> Every distant-HDRI 3DGS baseline is <code>N/A</code> on localized TV screens and pendant lamps, where PhotoPlace hits <strong>20.27 dB / 0.7586 SSIM</strong> (<code>18.60 dB</code> Livingroom TV, <code>21.93 dB</code> Kitchen Pendant @ 62.8 FPS).
-        (4) <strong>VRAM, Speed &amp; Interaction Walls:</strong> *<code>SVG-IR</code> OOMs 24 GB RTX A5000 at default <code>sample_num=64</code> on ScanNet++ &amp; Kitchen (required <code>s=32</code>), while <code>IRGS</code>&apos;s OptiX 2DGS tracer takes <strong>15&ndash;34 s/frame (0.03&ndash;0.06 FPS)</strong> despite achieving the strongest baseline Albedo (<code>16.06 dB</code>) and <code>GI-GS</code> achieving the strongest baseline NVS (<code>27.80</code> IIF / <code>24.50 dB</code> ScanNet++ @ <code>10.6&ndash;19.2 FPS</code>). Note: <code>R3DG</code>, <code>SVG-IR</code>, and <code>IRGS</code> assume dielectric-only GGX (<code>metallic=0</code> fixed). None support 1:1 metric CAD placement, collision physics, or reversible semantic material editing.
+        <strong>Honest Takeaways After Full Y14&ndash;Y19 Re-Scoring (16/16 Verified Runs + Strict-56 MCMC):</strong>
+        (1) <strong>Offline Onboarding Wall (44&ndash;128 min/room):</strong> All 4 Relightable 3DGS methods take <strong>22&ndash;64&times; longer</strong> than PhotoPlace&apos;s strict 56-view MCMC (<code>1.99 min</code>, <code>0.94 GB</code> VRAM), which still beats every baseline on zero-leakage ScanNet++ NVS (<strong>26.34 dB</strong> vs. <code>GI-GS 24.50</code>, fixed <code>SVG-IR 23.52</code>, <code>IRGS 22.20</code>, failed <code>R3DG 14.15</code>).
+        (2) <strong>Distant-HDRI Skybox Wall Bleed vs. Scale-Invariant Relighting (Y15, Y17):</strong> At matched <code>2&times;/5&times;</code> Mitsuba HDRI scale, all 4 baselines severely over-brighten solid indoor walls/ceilings (raw <code>4.79&ndash;10.61 dB</code>, needing <code>&times;0.02&ndash;0.04</code> rescaling). Under a single per-room brightness factor, all working methods cluster tightly (<code>GI-GS 23.75 dB</code>, <code>PhotoPlace 1-bounce w/ GT geom 23.10 dB</code>, <code>SVG-IR 22.68 dB</code>, <code>IRGS 22.32 dB</code> &mdash; all above Flat Grey <code>20.73 dB</code> &amp; Black <code>17.32 dB</code>), while PhotoPlace&apos;s window-portal transport yields the highest spatial log-luminance correlation (<code>r=0.719</code> vs. <code>0.435&ndash;0.625</code>).
+        (3) <strong>Zero Local Indoor Emitter Support:</strong> All 4 distant-HDRI baselines are <code>N/A</code> on localized TV screens and pendant lamps, where PhotoPlace 1-bounce (with GT geometry &amp; lights, Y16; GI head disabled per Y1) achieves <strong>20.27 dB</strong> (<code>18.60 / 21.93 dB</code>).
+        (4) <strong>VRAM, Speed &amp; Convergence Walls:</strong> *<code>SVG-IR</code> OOMs 24 GB at default <code>s=64</code>; <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS (15&ndash;34 s/f)</strong>; <code>R3DG</code> failed to converge on indoor rooms (Y19); and none support 1:1 CAD placement, collision physics, or reversible semantic editing.
       </div>
-      <figure style="margin-bottom:14px;"><img src="assets/figures/relight3dgs_4method_iif_gt_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Calibrated Mitsuba 3 IIF Livingroom and Kitchen Testbed"><figcaption><strong>Calibrated Mitsuba 3 GT Indoor Testbed (<code>iif_livingroom</code> &amp; <code>iif_kitchen</code>, 512&ndash;1024 spp):</strong> All 4 open-source Relightable 3DGS methods leak exterior <code>envmap3</code> light through solid walls (<code>8.41&ndash;11.42 dB</code> on Livingroom) and cannot represent localized interior emitters (<code>N/A</code> on TV &amp; pendant bulb), whereas PhotoPlace matches Mitsuba 3 GT window-portal shading (<code>18.08 dB</code>) and local emitters (<code>18.60 / 21.93 dB</code>) while operating strictly inside the live mobile AR Pareto zone (&lt;3 min onboard, &ge;30 FPS).</figcaption></figure>
-      <figure style="margin-bottom:16px;"><img src="assets/figures/relight3dgs_4method_scannetpp_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Real ScanNet++ Rooms 9071e139d9 and 07ff1c45bb Exact Empty-Room View 0"><figcaption><strong>Real ScanNet++ Indoor Testbed &mdash; Pixel-Aligned Empty-Room View #0 (<code>9071e139d9</code> Walnut Lounge &amp; <code>07ff1c45bb</code> Conference Room, 64 DSLR views @ 876&times;584, ZERO foreign CAD objects):</strong> Every column renders the exact same held-out DSLR camera View #0. <code>R3DG</code> suffers severe point-ray shards (<code>12.0&ndash;15.8 dB</code>, 74&ndash;101 min), <code>GI-GS</code> washes ceilings with cyan skybox bleed (<code>24.5 dB</code>, 66&ndash;68 min), <code>SVG-IR</code> muddies interior contrast (<code>12.5 dB</code>, 112&ndash;128 min, OOM at <code>s=64</code>), and <code>IRGS</code> runs at <strong>0.03&ndash;0.04 FPS</strong> (<code>28&ndash;34 s/frame</code>, 112&ndash;118 min). On the identical 8 held-out views, PhotoPlace delivers <strong>29.31 dB / 30.31 dB NVS</strong> (mean <code>29.81 dB / 0.9385 SSIM</code>; 14&ndash;16 min native 3DGRT or 1.8&ndash;2.4 min <code>gsplat</code> MCMC) and smooth empty-room warm virtual-lamp + <code>GI v3-M</code> relighting at <strong>49.9&ndash;51.0 FPS</strong> with zero skybox ceiling bleed.</figcaption></figure>
+      <figure style="margin-bottom:14px;"><img src="assets/figures/relight3dgs_4method_iif_gt_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Calibrated Mitsuba 3 IIF Livingroom and Kitchen Testbed"><figcaption><strong>Calibrated Mitsuba 3 GT Indoor Testbed (<code>iif_livingroom</code> &amp; <code>iif_kitchen</code>, 512&ndash;1024 spp):</strong> Visualizes distant-skybox wall bleed in all 4 Relightable 3DGS baselines vs. PhotoPlace 1-bounce window-portal shading (with GT geometry &amp; light positions per Y16; GI head disabled per Y1). See Y14&ndash;Y19 audited table above for corrected scale-invariant linear-HDR PSNR, log-luminance correlation, and Black/Flat-Grey reference rows.</figcaption></figure>
+      <figure style="margin-bottom:16px;"><img src="assets/figures/relight3dgs_4method_scannetpp_comparison.png" alt="4-Method Relightable 3DGS Baselines vs PhotoPlace on Real ScanNet++ Rooms 9071e139d9 and 07ff1c45bb Exact Empty-Room View 0"><figcaption><strong>Real ScanNet++ Indoor Testbed &mdash; Empty-Room View #0 (<code>9071e139d9</code> &amp; <code>07ff1c45bb</code>):</strong> Note that this figure was rendered before the Y14 (<code>SVG-IR</code> <code>.cuda()</code> NVS jump to <code>22.72 / 24.32 dB</code>) and Y18 (strict 56-train-view PhotoPlace MCMC <strong><code>25.90 / 26.77 dB</code></strong> in <code>1.99 min</code>, mean <strong><code>26.34 dB / 0.8919 SSIM</code></strong>) audit fixes; see the audited table above for final zero-leakage metrics.</figcaption></figure>
     </div>
 
   </div>
@@ -2549,21 +2454,21 @@
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">GI v3 Full-320 2D Capacity &times; Data Scaling Law</div>
-            <p class="sticky-body">Trained S (0.80M), M (3.72M+Attn) &amp; L (8.36M+Attn) on <strong>ALL 320 full-res Infinigen rooms</strong> (452 rooms / 7,280 pairs): <strong>26.12 dB @ 186 FPS</strong> (#1 overall, +2.37 dB vs. SyncLight), <strong>30.76 dB</strong> Real DSLR &amp; <strong>28.38 dB</strong> Infinigen!</p>
-            <div class="sticky-tags"><span class="stag hot">26.12 dB</span><span class="stag">105&ndash;186 FPS</span></div>
+            <div class="sticky-title">Pixel-Space Lamp-Edit Head &amp; Cross-Renderer Audit (Y1&ndash;Y10)</div>
+            <p class="sticky-body">Trained S/M/L on 320 Infinigen + DSLR + BK rooms: same-pair Real/BK ties 2.6B SyncLight (<code>30.61</code> vs. <code>31.02 dB</code>) with higher Real SSIM (<code>0.9626</code> vs. <code>0.9376</code>) at ~150&times; speed; <strong>honestly disabled by default on unseen Mitsuba IIF</strong> where it degrades &minus;5.5 to &minus;9.4 dB (Y1)!</p>
+            <div class="sticky-tags"><span class="stag hot">0.9626 SSIM</span><span class="stag">Y1&ndash;Y10 Audited</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">16-Run 4-Method Relightable 3DGS Dual Testbed</div>
-            <p class="sticky-body">Exact upstream <code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code> &amp; <code>IRGS</code> across ScanNet++ &amp; Mitsuba 3 IIF GT: 44&ndash;128 min/room, skybox wall bleed (<code>10.0&ndash;13.3</code> vs. <strong>17.58 dB</strong>), <code>0.03&ndash;19 FPS</code> &amp; <strong>N/A on local emitters (20.27 dB ours)</strong>!</p>
-            <div class="sticky-tags"><span class="stag hot">16/16 Runs</span><span class="stag">4 3DGS Baselines</span></div>
+            <div class="sticky-title">16-Run 4-Method Relightable 3DGS Dual Testbed (Y14&ndash;Y19)</div>
+            <p class="sticky-body">Fixed SVG-IR/R3DG <code>.cuda()</code> eval bug (Y14), matched Y-up + 2&times;/5&times; HDRI scale (Y15), added linear-HDR scale-inv PSNR + Black/Grey rows (Y17) &amp; strict 56-view zero-leakage PhotoPlace MCMC (<code>26.34 dB</code> in <code>1.99 min</code>, 22&ndash;64&times; faster; Y18)!</p>
+            <div class="sticky-tags"><span class="stag hot">Strict-56 MCMC</span><span class="stag">Y14&ndash;Y19 Fixed</span></div>
           </div>
 
           <div class="sticky-card">
-            <div class="sticky-title">Color-Coded Paper Notes &amp; WebGL Photorealism Audit</div>
-            <p class="sticky-body">Published color-coded <strong>Paper Notes</strong> tab + 6 collapsible reviewer rebuttals &amp; audited/tuned live Phone AR Three.js WebGL (auto-hiding ring, 256&sup2; Contact-AO, roughness-aware IBL, 2048&sup2; shadows at 60 FPS)!</p>
-            <div class="sticky-tags"><span class="stag hot">Paper Ready</span><span class="stag">60 FPS WebGL</span></div>
+            <div class="sticky-title">Phone AR WebGL &amp; Impulse Audit (Y27&ndash;Y50)</div>
+            <p class="sticky-body">Headless-Chromium verified all 14 WebGL fixes (unmirrored envmap, FNV-1a cache, PCFSoft&rarr;PCF radius, <code>scene.environmentIntensity</code>, <code>toneMapped:false</code>, flattened floors, tabletop shadows, WebXR env rotation, pure-JS decal blur, idle shadow freeze) + all 10 Impulse fixes (0/99 untouched drift, 0&deg; quat error)!</p>
+            <div class="sticky-tags"><span class="stag hot">Y27&ndash;Y50 Fixed</span><span class="stag">Chromium Verified</span></div>
           </div>
         </div>
 
@@ -2797,7 +2702,7 @@
           <h3><span class="pn-pill indigo">RQs</span> Four Transferable Research Questions</h3>
           <ul>
             <li><strong>RQ1 (RT Hardware Co-Design):</strong> Can feed-forward 3DGS primitives be regularized for OptiX BVH ray tracing rather than 2D tile rasterization, slashing onboarding from 15+ min to <strong>26 s</strong> while boosting RT speed <strong>+18.1%</strong>?</li>
-            <li><strong>RQ2 (Deterministic Physics vs. Neural GI Boundary):</strong> Instead of multi-billion-parameter diffusion re-hallucinating geometry at &lt;1 FPS, can deterministic 3D ray tracing + a lightweight pixel-space multi-bounce GI residual win SSIM and arbitrary-light generalization at <strong>67&ndash;193 FPS</strong>?</li>
+            <li><strong>RQ2 (Deterministic Physics vs. Neural GI Boundary):</strong> Instead of multi-billion-parameter diffusion re-hallucinating geometry at &lt;1 FPS, how far can deterministic 3D shadow/reflection ray tracing go at <strong>20&ndash;42 FPS</strong>, and where do pixel-space neural residuals fail on cross-renderer unseen rooms (Y1: &minus;5.5 to &minus;9.4 dB on Mitsuba IIF)?</li>
             <li><strong>RQ3 (Zero-Training VLM Physical Priors):</strong> Can <code>$0</code> local VLMs fused into metric 3D voxels replace specialized inverse-rendering / CLIP distillation networks for PBR roughness/metallic estimation, surface friction, and bit-exact reversible editing?</li>
             <li><strong>RQ4 (Unified Live Stress-Test):</strong> Does one sparse-view metric twin generalize from 1:1 retail placement to 60 Hz articulated physics, moving shadows, and multi-agent AR games across unseen indoor &amp; outdoor scenes?</li>
           </ul>
@@ -2808,17 +2713,17 @@
           <ul>
             <li><strong>Commercial &amp; Gaming AR (Niantic Lightship / Pok&eacute;mon GO, IKEA Place, RealityKit):</strong> Fast &amp; tracked, but <strong>cannot model real-time directional cast shadows, glossy floor Fresnel reflections, multi-bounce GI, or room relighting</strong>; retail AR collides with clutter 58&ndash;67% of the time.</li>
             <li><strong>Generative Relighters &amp; Frontier Editors (SyncLight, GR3EN, DiffusionRenderer, Nano Banana 3, ChatGPT Images 2.6):</strong> Rich single-frame shading, but <strong>30&ndash;5,000&times; too slow</strong>, blur/re-render real rooms (<code>0.012&ndash;0.134</code> far-BG L1), break multi-view 3D geometry, collapse on arbitrary new lights, and have 0% collision physics.</li>
-            <li><strong>Offline Path-Tracing, 3D Neural GI, Relightable 3DGS &amp; Agentic Blender Real2Sim (<code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code>, <code>IRGS</code>, <code>GHPT</code>, <code>Neural Radiosity</code>/<code>NRC</code>, <code>Gaussian Light Transport</code>, <code>RadiosityGS</code>, <code>PhysGaussian</code>/<code>VR-GS</code>, <code>PRIMA</code>, <code>AHa-3D 1.0 / GPT-6.3 Astra</code>):</strong> Require <strong>18&ndash;128 min/room</strong> (or 14.3M frontier LLM tokens for AHa-3D&apos;s procedural Blender script), produce CG-stylized geometry (<code>17.41 dB / 0.14 FPS</code> Cycles GPU vs. PhotoPlace&apos;s <strong>29.31 dB / 49.9 FPS</strong>) or leak distant skyboxes through walls (<code>10.0&ndash;13.3</code> vs. <strong>17.58 dB</strong>), are <strong>N/A on local interior emitters</strong> (<strong>20.27 dB</strong> ours), and lack live consumer phone onboarding or real-time photorealistic AR.</li>
+            <li><strong>Offline Path-Tracing, 3D Neural GI, Relightable 3DGS &amp; Agentic Blender Real2Sim (<code>R3DG</code>, <code>GI-GS</code>, <code>SVG-IR</code>, <code>IRGS</code>, <code>GHPT</code>, <code>Neural Radiosity</code>/<code>NRC</code>, <code>Gaussian Light Transport</code>, <code>RadiosityGS</code>, <code>PhysGaussian</code>/<code>VR-GS</code>, <code>PRIMA</code>, <code>AHa-3D 1.0 / GPT-6.3 Astra</code>):</strong> Require <strong>18&ndash;128 min/room</strong> (or 14.3M frontier LLM tokens for AHa-3D&apos;s procedural Blender script), produce CG-stylized geometry (<code>17.41 dB / 0.14 FPS</code> Cycles GPU vs. PhotoPlace strict-56 MCMC&apos;s <strong>25.90 dB / 261 FPS NVS</strong> in 1.99 min) or bleed distant skyboxes through walls, are <strong>N/A on local interior emitters</strong> (<strong>20.27 dB</strong> ours w/ GT geom &amp; lights), and lack live consumer phone onboarding or real-time photorealistic AR.</li>
           </ul>
         </div>
       </div>
 
       <div class="pn-grid">
         <div class="pn-card pn-amber">
-          <h3><span class="pn-pill amber">Metric Trap 1</span> SyncLight PSNR vs. SSIM &amp; the 27.81 dB &ldquo;Do-Nothing&rdquo; Floor</h3>
+          <h3><span class="pn-pill amber">Metric Trap 1</span> SyncLight vs. Pixel-Space Residual Head &amp; Cross-Renderer Failure (Y1&ndash;Y10)</h3>
           <ul>
-            <li><strong>Why returning the unmodified input already scores 27.81 dB:</strong> Toggling one visible lamp in SyncLight&apos;s <code>real/test</code> leaves 75&ndash;90% of room pixels nearly unchanged. On <strong>arbitrary NEW virtual lights</strong>, that floor collapses to <strong>7.08 dB</strong>, SyncLight collapses to identity (<strong>7.13 dB</strong>, <code>&Delta;In=0.0073</code>), and <code>PhotoPlace + GI</code> wins by <strong>+12.52 dB</strong> at <strong>33.7 FPS</strong>!</li>
-            <li><strong>Why PhotoPlace + GI v3 WINS Overall &amp; SSIM:</strong> SyncLight&apos;s lossy 8&times; SDXL VAE blurs crisp room textures below the raw input (<code>0.9376 &lt; 0.9410</code>). Scaled to <strong>all 320 full-res Infinigen rooms (452 rooms / 7,280 pairs)</strong>, our pixel-space residual head hits <strong>26.12 dB @ 186 FPS (<code>v3-S</code>)</strong> &mdash; erasing <code>v2</code>&apos;s Real-DSLR dip (<strong>30.76 dB / 0.9626 SSIM</strong>) &mdash; while <strong><code>v3-M</code> (3.72M + Attn @ 105 FPS)</strong> is the Pareto sweet spot (<strong>26.07 dB / 0.9181 SSIM</strong>, winning BlenderKit across all 3 metrics <code>27.21 dB / 0.9211 / 0.0764</code>) and <strong><code>v3-L</code></strong> hits <strong>28.38 dB / 0.9403 SSIM</strong> on Infinigen!</li>
+            <li><strong>27.81 dB &ldquo;Do-Nothing&rdquo; Floor &amp; Same-Pair Tie (Y6):</strong> Toggling one visible lamp in SyncLight&apos;s <code>real/test</code> leaves 75&ndash;90% of pixels unchanged. On identical pairs (<code>12</code> Real, <code>9</code> BK), our <code>0.80M</code> <code>v3-S</code> (<code>30.61</code> / <code>26.31 dB</code>) is statistically tied with 2.6B SyncLight (<code>31.02</code> / <code>26.59 dB</code>, CIs 2.4&ndash;6.3 dB wide) while preserving higher Real SSIM (<code>0.9626</code> vs. <code>0.9376</code>) at ~150&times; speed.</li>
+            <li><strong>Honest Cross-Renderer Boundary (Y1&ndash;Y3):</strong> The current display-space head acts as an in-domain 2D lamp-edit proxy (98% of training pairs use 2D radial glow) and <strong>degrades unseen Mitsuba 3 IIF rooms by &minus;5.5 to &minus;9.4 dB</strong> (disabled by default on cross-renderer scenes!). Fixing 3D shadow ray-tracing + linear-HDR ambient (<code>24.3 dB</code> diagnostic bound) is higher-leverage than 2D residual post-processing.</li>
           </ul>
         </div>
 
@@ -2858,16 +2763,16 @@
           <strong>Acknowledge Up Front:</strong> (1) Dense botanical foliage (<code>Mip-NeRF 360 flowers</code>: 55.7 cm ATE vs. 4.1&ndash;16.0 cm on 4 structured outdoor scenes), (2) close-up tabletops with zero open floor (<code>synclight_scene16</code> safely rejected, 7/8 zero-shot), and (3) monocular phone scale variance (mitigated by Chrome WebXR 6-DoF + 2-tap ruler calibration).
         </p>
         <details class="pn-rebuttal" open>
-          <summary>Q1: &ldquo;SyncLight beats your Real DSLR PSNR by 0.26 dB &mdash; why use PhotoPlace?&rdquo;</summary>
-          <p>SyncLight&apos;s home benchmark toggles one visible lamp where doing nothing already gets 27.81 dB. Our <code>0.80M</code> <code>GI v3-S</code> (3,250&times; smaller) matches 2.6B SyncLight within 0.26 dB on Real DSLR (<strong>30.76 vs. 31.02 dB</strong>), <strong>beats SyncLight on Real SSIM (0.9626 vs. 0.9376)</strong>, <strong>beats SyncLight on ALL 3 BlenderKit Cycles metrics (<code>v3-M</code>: 27.21 dB / 0.9211 / 0.0764)</strong>, beats SyncLight SSIM on Infinigen (<code>0.9403 vs. 0.9295</code>), crushes SyncLight by <strong>+11.96&ndash;12.52 dB</strong> on arbitrary NEW virtual lights, wins 4-split overall PSNR by <strong>+2.37 dB (26.12 vs. 23.75 dB)</strong>, runs <strong>57&ndash;153&times; faster</strong>, and provides full 1:1 3D placement &amp; live physics.</p>
+          <summary>Q1: &ldquo;SyncLight matches or edges your PSNR on its home lamp-toggle benchmark &mdash; why use PhotoPlace?&rdquo;</summary>
+          <p>SyncLight&apos;s home benchmark toggles one visible lamp where doing nothing already gets 27.81 dB. On identical pairs (<code>12</code> Real, <code>9</code> BK), our <code>0.80M</code> <code>v3-S</code> (3,250&times; smaller) is statistically tied with 2.6B SyncLight (<strong>30.61 vs. 31.02 dB</strong> Real; <strong>26.31 vs. 26.59 dB</strong> BK; CIs 2.4&ndash;6.3 dB wide), <strong>preserves higher Real SSIM (0.9626 vs. 0.9376)</strong> by avoiding SDXL&apos;s lossy 8&times; VAE, and runs ~150&times; faster on 2D lamp edits. More fundamentally, SyncLight is a 1.2 FPS 2D-only single-lamp model that cannot place 1:1 3D furniture, insert arbitrary new 3D virtual lights into a multi-view twin, or drive 60 Hz interactive AR.</p>
         </details>
         <details class="pn-rebuttal">
           <summary>Q2: &ldquo;Why not just prompt Nano Banana 3 or ChatGPT Images 2.6?&rdquo;</summary>
           <p>Both run 1,600&ndash;2,500&times; slower (37&ndash;66 s/img), cannot operate interactively in 3D, and fail &ldquo;will this exact item fit?&rdquo; Even with PhotoPlace&apos;s oracle 3D pose (Track 1), ChatGPT Images 2.6 drifts far-BG 56&times; more (0.0418 vs. 0.00075) by re-styling the room, while Nano Banana 3 drifts 16&times; more and shifts chairs +1.5 m across views. In fair standalone Track 2, both hallucinate wrong furniture geometry and GPT 2.6 invents a brand-new apartment on <code>5942004064</code>.</p>
         </details>
         <details class="pn-rebuttal">
-          <summary>Q3: &ldquo;Isn&apos;t 1-bounce deterministic shadow ray tracing missing indirect multi-bounce GI?&rdquo;</summary>
-          <p>Yes &mdash; which is why we keep deterministic 1-bounce ray tracing for exact 3D shadows and stack our zero-initialized pixel-space <code>MultiBounceGIResidualHead</code> additively on top (<code>I<sub>final</sub> = clamp(I<sub>direct</sub> + &Delta;<sub>GI</sub>, 0, 1)</code>), recovering +4.8 dB Real / +4.8 dB Cycles / +5.6 dB Arbitrary-Light multi-bounce color bleed at 67&ndash;193 FPS with zero shadow drift.</p>
+          <summary>Q3: &ldquo;How well does your neural GI residual head generalize across renderers?&rdquo;</summary>
+          <p>Honestly: our current display-space <code>MultiBounceGIResidualHead</code> improves in-domain SyncLight 2D lamp edits and same-generator Cycles scenes, <strong>but degrades unseen Mitsuba 3 IIF rooms by &minus;5.5 to &minus;9.4 dB (Y1)</strong> and is therefore disabled by default on cross-renderer scenes. Our Y3 diagnostic shows true 3D direct ray-tracing + a single constant linear ambient&times;albedo term reaches <code>24.3 dB</code> (+5.2 dB above the trained heads), pointing to true 3D occlusion + linear-HDR ambient as the primary cross-renderer foundation.</p>
         </details>
         <details class="pn-rebuttal">
           <summary>Q4: &ldquo;How is this different from gluing PlaceIt3D + 3DGRUT together?&rdquo;</summary>
@@ -2879,11 +2784,11 @@
         </details>
         <details class="pn-rebuttal">
           <summary>Q6: &ldquo;What about Relightable 3DGS inverse-rendering baselines (R3DG, GI-GS, SVG-IR, IRGS, GHPT)?&rdquo;</summary>
-          <p>We ran exact upstream code for all 4 open-source Relightable 3DGS methods across 16 runs on ScanNet++ + Calibrated Mitsuba 3 IIF rooms (Section 10H). They fail live indoor AR on 4 structural axes: (1) <strong>44&ndash;128 min/room</strong> onboarding (25&ndash;260&times; slower than PhotoPlace&apos;s 0.43&ndash;2.06 min), (2) distant-HDRI skybox assumptions bleed exterior light straight through solid walls/ceilings (<code>9.96&ndash;13.30 dB</code> vs. PhotoPlace&apos;s window-portal <strong>17.58 dB</strong>), (3) <strong>zero local interior emitter support (N/A)</strong> on TV/lamp targets where PhotoPlace hits <strong>20.27 dB</strong>, and (4) <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS</strong> (18&ndash;31 s/frame), <code>SVG-IR</code> OOMs 24 GB at default <code>sample_num=64</code>, and none support 1:1 CAD placement, collision physics, or reversible semantic edits. Recent CVPR&apos;26 <code>GHPT</code> &amp; <code>SGS-Intrinsic</code> have no released code/weights and share the offline inverse-rendering paradigm.</p>
+          <p>We ran exact upstream code for all 4 open-source Relightable 3DGS methods across 16 runs on ScanNet++ + Calibrated Mitsuba 3 IIF rooms (Section 10H, audited for Y14&ndash;Y19). Even after fixing the <code>SVG-IR</code>/<code>R3DG</code> evaluation harness (lifting <code>SVG-IR</code> to 23.52 dB ScanNet++ / 26.82 dB IIF) and scoring with matched Y-up 2&times;/5&times; HDRIs + scale-invariant linear-HDR PSNR, they fail live indoor AR on 4 axes: (1) <strong>44&ndash;128 min/room</strong> onboarding (22&ndash;64&times; slower than PhotoPlace&apos;s strict 56-view MCMC at 1.99 min / 26.34 dB zero-leakage NVS), (2) severe distant-HDRI skybox wall bleed at true scale (raw 4.79&ndash;10.61 dB; under a single per-room brightness factor, GI-GS hits 23.75 dB vs. PhotoPlace 1-bounce w/ GT geom 23.10 dB, while PhotoPlace achieves the highest spatial log-luma correlation r=0.719), (3) <strong>zero local interior emitter support (N/A)</strong> vs. PhotoPlace 1-bounce 20.27 dB (w/ GT geom &amp; lights), and (4) <code>IRGS</code> runs at <strong>0.03&ndash;0.06 FPS</strong>, <code>SVG-IR</code> OOMs 24 GB at s=64, <code>R3DG</code> fails to converge on rooms, and none support 1:1 CAD placement or physics.</p>
         </details>
         <details class="pn-rebuttal">
           <summary>Q7: &ldquo;Why not use GPT-6.3 Astra + AHa-3D (arXiv:2612.15487) to author a procedural Blender digital twin instead?&rdquo;</summary>
-          <p>They solve <strong>complementary problems</strong> (offline symbolic Blender CAD authoring for robotics simulation vs. live photorealistic phone AR). We ran official <code>AHa-3D 1.0 Minimum Mode (GPT-6.3 Astra)</code> directly on ScanNet++ <code>9071e139d9</code> with 24 posed train views + the oracle 55k ScanNet++ metric cloud (Section 8A-2): it required <strong>17.6 min</strong> and <strong>14.27M input tokens (119 LLM calls, exhausting an entire ChatGPT Plus quota on 1 room)</strong> to author 1,657 procedural meshes, achieving <strong>17.41 dB PSNR / 0.6574 SSIM / 0.3048 LPIPS</strong> across the 8 held-out DSLR cameras at <strong>0.14 FPS (7.22 s/f)</strong> Cycles GPU. On the exact same room and cameras, <strong>PhotoPlace</strong> achieves <strong>29.31 dB (+11.90 dB) / 0.9408 SSIM (+0.283) / 0.0878 LPIPS (3.47&times; better)</strong> in <strong>10&times; less build time (1.76 min / 26 s fast, $0 tokens)</strong> and renders <strong>360&times; faster (49.9 FPS live relighting)</strong>! Even better, we distilled AHa-3D&apos;s best zero-API ideas &mdash; <code>Pi3X</code> SfM (<strong>2.69 s</strong>, #1 Raw CD 15.4 cm, #1 CollF1 0.974), automatic 3D window portals, 3DGS Eq. 10 de-lighting, and closed-form linear light-power fitting &mdash; directly into PhotoPlace at zero ongoing FPS cost.</p>
+          <p>They solve <strong>complementary problems</strong> (offline symbolic Blender CAD authoring for robotics simulation vs. live photorealistic phone AR). We ran official <code>AHa-3D 1.0 Minimum Mode (GPT-6.3 Astra)</code> directly on ScanNet++ <code>9071e139d9</code> with 24 posed train views + the oracle 55k ScanNet++ metric cloud (Section 8A-2): it required <strong>17.6 min</strong> and <strong>14.27M input tokens (119 LLM calls, exhausting an entire ChatGPT Plus quota on 1 room)</strong> to author 1,657 procedural meshes, achieving <strong>17.41 dB PSNR / 0.6574 SSIM / 0.3048 LPIPS</strong> across the 8 held-out DSLR cameras at <strong>0.14 FPS (7.22 s/f)</strong> Cycles GPU. Evaluated strictly on the exact 56 train views and identical 8 unseen cameras (Y18 zero-leakage split), <strong>PhotoPlace (<code>gsplat MCMC</code>)</strong> achieves <strong>25.90 dB (+8.49 dB) / 0.8975 SSIM (+0.240) / 0.1377 LPIPS (2.21&times; better)</strong> in <strong>8.8&times; less build time (1.99 min, 0.93 GB VRAM, $0 tokens)</strong> and renders <strong>1,865&times; faster NVS (261.1 FPS; ~50 FPS live relighting)</strong>! Even better, we distilled AHa-3D&apos;s best zero-API ideas &mdash; <code>Pi3X</code> SfM (<strong>2.69 s</strong>, #1 Raw CD 15.4 cm, #1 CollF1 0.974), automatic 3D window portals, 3DGS Eq. 10 de-lighting, and closed-form linear light-power fitting &mdash; directly into PhotoPlace at zero ongoing FPS cost.</p>
         </details>
       </div>
     </div>
@@ -2896,7 +2801,24 @@
       <p>Plain-English log of every sprint's goals, experiments, and quantitative takeaways (also mirrored at <a href="PROGRESS_LOG.md">PROGRESS_LOG.md</a>).</p>
       <pre class="log-box"># PhotoPlace Research Progress Log
 
-Last updated: December 15, 2026
+Last updated: December 16, 2026
+
+## Update 14 (December 16, 2026) - Comprehensive Phase 3 Scientific &amp; Engineering Audit (Claude Review Y1-Y50 Addressed)
+
+### Major Fixes &amp; Honest Re-Evaluations
+1. **Relightable 3DGS Re-Scoring &amp; Strict 56-View PhotoPlace MCMC (Y14-Y19):**
+   - Fixed `DirectLightMap.cuda()` silent fallback in `scripts/run_relight3dgs_job.py` (Y14): `SVG-IR` NVS jumped **+11.0 dB** (`28.37 / 25.27 dB` IIF, `22.72 / 24.32 dB` ScanNet++), while `R3DG` confirmed convergence failure on indoor rooms (`11.4-16.2 dB`, Y19).
+   - Fixed Y-up zenith orientation + matched `2x`/`5x` Mitsuba GT HDRI scales (Y15) and added scale-invariant linear-HDR PSNR, log-luminance correlation, and Black (`17.32 dB`) / Flat-Grey (`20.73 dB`) reference rows (Y17): `GI-GS` `23.75 dB` (`r=0.625`), `PhotoPlace 1-bounce (w/ GT geom &amp; lights, Y16)` `23.10 dB` (`r=0.719`), `SVG-IR` `22.68 dB` (`r=0.580`), `IRGS` `22.32 dB` (`r=0.435`), `R3DG` `20.57 dB` (`r=0.148`).
+   - Trained strict zero-leakage 56-train / 8-unseen-test PhotoPlace `gsplat MCMC` (`scripts/train_photoplace_scannetpp_strict56.py`, Y18): **`25.90 dB / 0.8975 SSIM / 0.1377 LPIPS`** on `9071e139d9` (`1.99 min`, `0.93 GB`, `261 FPS`; still **+8.49 dB** vs. `AHa-3D 1.0` `17.41 dB` in `8.8x` less time) and **`26.77 dB / 0.8862 / 0.1073`** on `07ff1c45bb` (`1.98 min`, `593 FPS`) -&gt; mean **`26.34 dB / 0.8919 SSIM`** in `1.99 min` (`22-64x` faster than Relightable 3DGS!).
+2. **GI Residual Head &amp; NeuralRT Honest Boundary Disclosures + Code Fixes (Y1-Y12):**
+   - Reported cross-renderer Mitsuba IIF degradation (**-5.5 to -9.4 dB** across all GI checkpoints, Y1) and disabled `--apply-gi-head` by default in `eval_photoplace_on_iif_testbed.py`; fixed dimming-sign bug in `gi_residual_head.py` (Y2), SyncLight L-channel intensity encoding in `eval_cycles_arbitrary_lights_gt.py` (Y5), NeuralRT horizontal-flip SH negation in `train_neural_rt.py` (Y11), and empty-mask exact `1.0` identity in `neural_rt.py` (Y12).
+   - Dropped 4-split mean &amp; `+2.37 dB` headline; reported per-split &amp; exact same-pair SyncLight comparison (`30.61 vs 31.02` Real, `26.31 vs 26.59` BK; statistical tie within 2.4-6.3 dB CIs), honest 3D direct+head FPS (`25-34 FPS`), and `NeuralRT` leak/shadow ratio (`v1=0.44` cleanest vs. `v2=1.11`, `v3=0.93`).
+3. **Visual Turing Study Sanitization &amp; Floor-Effect Disclosure (Y21-Y26):**
+   - Disclosed pilot 4-AFC floor effect (`n=10`, PhotoPlace tied with unlit paste `1/10` / `0/10`, min Fisher `p=0.58`), removed all 24 blurry `s12_*` lineups &amp; duplicate `arkit_41069021` controls, stripped plaintext answer keys from public manifests into `runs/*/private_answer_key.json`, enforced unique rooms per rater in `turing.html`, replaced biased pairwise attention check in `human-eval/app.js`, and gated formal human voting on photographed real-object controls (Y23).
+4. **AR Impulse Physics (`Y27-Y36`) &amp; Phone WebGL Lighting/Shadows (`Y37-Y50`) — 24/24 Verified:**
+   - Word-boundary semantic+volume prior (`semantic_heuristic_prior`), `VLSplat-Lite` scanned twin wiring (`0/99` untouched drift across 13 rooms), non-tunneling parent support (`0` frames below tabletop) + prop-prop momentum transfer, exact Three.js quaternion sync (`0.0 cm / 0 deg` error), Coulomb friction (`1.02-1.25x`), energy-conserving CRC32 exact 10-shard partition (`0%` gap/`0%` overlap), and `spawnImpactFx` fix (`31/31` pytest + `4/4` JS green).
+   - Headless Chromium verified all 14 WebGL fixes (`01_smoke.mjs`-`07_env_rooms.mjs`): unmirrored envmaps (`167 vs 59`), FNV-1a cache + background refresh, dynamic shadow frustum + tabletop shadow catcher (`0.165 m^2`), `PCFShadowMap` radius, `scene.environmentIntensity`, `toneMapped:false` surface recolors, flattened floor overlays (`100%` shadow survival), WebXR `environmentRotation` (`[163,137,131]` across `0/90/180 deg`), pure-JS iOS-safe contact decal blur (`max step=3`), overhead `65.5 deg` key fallback on sparse phone scans, and idle `autoUpdate=false`.
+---
 
 ## Update 13 (December 15, 2026) - Direct `AHa-3D 1.0 (GPT-6.3 Astra)` ScanNet++ Benchmark (`+11.90 dB / 360x Faster`), 20-Room `Pi3X` SfM Pareto Discovery (`140` Runs), &amp; 3 Zero-API Physics Imports Verified
 
