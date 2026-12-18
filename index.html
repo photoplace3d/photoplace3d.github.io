@@ -952,9 +952,13 @@
     </div>
     
       <div class="section-block">
-        <h3 class="subtitle">Model I/O #4 &mdash; OptiX 3DGRT Glass &amp; Water Refraction + GPU Snell Caustics</h3>
-        <div class="callout-info" style="padding:12px 16px;border-radius:8px;background:#eff6ff;border-left:4px solid #2563eb;color:#1e3a8a;">
-          <strong>GPU Render In Flight:</strong> Real ScanNet++ OptiX 3DGRT glass/water renders (<code>9071e139d9</code> &amp; <code>acd69a1746</code>) are currently executing on RTX 6000 Ada; this panel auto-populates upon completion.
+        <h3 class="subtitle">Model I/O #4 &mdash; OptiX 3DGRT Glass &amp; Water Refraction + GPU Snell Caustics (Real ScanNet++ 3DGS)</h3>
+        <p style="font-size:0.93rem;color:#334155;margin-bottom:10px;">
+          Hardware-accelerated OptiX secondary rays (<code>OptixPrimitiveTypes.GLASS</code>, <code>IOR=1.52</code> crown glass &amp; <code>IOR=1.333</code> rippled water) trace exact Snell refraction directly into reconstructed real ScanNet++ 3D Gaussians (<strong>155.7 ms / 6.4 FPS</strong> glass; <strong>151.7 ms / 6.6 FPS</strong> water on RTX 6000 Ada), paired with our GPU <code>TransmissiveShadowField</code> (Fresnel-attenuated dielectric shadow + forward Snell photon-splatting floor caustics).
+        </p>
+        <div class="fig-card">
+          <img src="assets/data_io/optix_3dgrt_refract_9071e139d9.png" alt="OptiX 3DGRT Glass and Water on ScanNet++ 9071e139d9" style="width:100%;border-radius:8px;">
+          <div class="fig-cap"><strong>Real ScanNet++ <code>9071e139d9</code>:</strong> Empty 3DGRT room &rarr; Opaque proxy (no refraction, dark shadow) &rarr; Optical glass coffee table, crystal vase &amp; orb (<code>IOR 1.52&ndash;1.62</code>) with Snell caustics &rarr; Rippled water basin (<code>IOR 1.333</code>) &amp; glass vase. Bottom row zooms on bent background Gaussians &amp; floor caustics.</div>
         </div>
       </div>
     
@@ -1315,7 +1319,20 @@
             <tr><td><code>Pi3X + ARKit (10v, Fast Metric)</code></td><td>1.17 s</td><td>9.7 GB</td><td>20.3 cm</td><td>18.2 cm <small style='color:#6b7280'>[11.4, 25.9]</small></td><td>6.50 cm</td><td>0.530 <small style='color:#6b7280'>[0.44, 0.62]</small></td><td>0.93&deg;</td><td>4.37 cm</td><td>0.967</td></tr>
             <tr class="best"><td><strong><code>Pi3X + ARKit (20v) [New Pareto Champion]</code></strong></td><td><strong>2.69 s</strong></td><td>11.6 GB</td><td><strong>15.4 cm</strong></td><td><strong>13.3 cm</strong> <small style='color:#6b7280'>[7.2, 21.0]</small></td><td>6.67 cm</td><td><strong>0.676</strong> <small style='color:#6b7280'>[0.59, 0.75]</small></td><td>0.78&deg;</td><td>3.75 cm</td><td><strong>0.974</strong></td></tr>
             <tr><td><code>Meta LoopMap (10v) + ARKit 7-DoF Sim(3)</code></td><td>3.79 s</td><td>11.5 GB</td><td><span style='color:#b91c1c'>71.9 cm</span></td><td>21.4 cm <small style='color:#6b7280'>[12.6, 32.0]</small></td><td>8.45 cm</td><td>0.521 <small style='color:#6b7280'>[0.41, 0.62]</small></td><td>3.83&deg;</td><td>4.54 cm</td><td>0.940</td></tr>
-            <tr><td><code>Meta LoopMap (20v) + ARKit 7-DoF Sim(3) [Max Completeness]</code></td><td>8.53 s</td><td>11.8 GB</td><td><span style='color:#b91c1c'>65.6 cm</span></td><td><strong>12.3 cm</strong> <small style='color:#6b7280'>[6.6, 19.6]</small></td><td>6.71 cm</td><td><strong>0.693</strong> <small style='color:#6b7280'>[0.60, 0.77]</small></td><td>1.15&deg;</td><td><strong>1.48 cm</strong></td><td>0.948</td></tr>
+            <tr><td><code>Meta LoopMap Old (20v, 6425aa2) + ARKit Sim(3)</code></td><td>8.53 s</td><td>11.8 GB</td><td><span style='color:#b91c1c'>65.6 cm</span></td><td>12.3 cm</td><td>6.71 cm</td><td>0.693</td><td>1.15&deg;</td><td>1.48 cm</td><td>0.948</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong><code>Meta LoopMap Latest auto (20v, 6db89ea W8A16+Triton) + Sim(3)</code></strong></td><td>5.90 s</td><td><strong>3.25 GB</strong></td><td><span style='color:#b91c1c'>65.5 cm</span></td><td>12.27 cm</td><td>6.68 cm</td><td><strong>0.694</strong></td><td>1.15&deg;</td><td>1.54 cm</td><td>0.964</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong><code>Meta LoopMap Latest auto_fix4 (20v, K=4, W8A16+Triton) + Sim(3)</code></strong></td><td><strong>2.30 s</strong></td><td><strong>3.25 GB</strong></td><td><span style='color:#b91c1c'>66.2 cm</span></td><td><strong>12.08 cm</strong></td><td>6.66 cm</td><td>0.690</td><td>1.12&deg;</td><td><strong>1.33 cm</strong></td><td>0.963</td></tr>
+            <tr><td><code>OpenVGL v1.0 (20v, Open-Data Only) + ARKit Sim(3)</code></td><td><strong>2.05 s</strong></td><td>8.44 GB</td><td><span style='color:#b91c1c'>50.7 cm</span></td><td>14.73 cm</td><td>7.52 cm</td><td>0.647</td><td>3.23&deg;</td><td>3.23 cm</td><td>0.971</td></tr>
+          </tbody>
+        </table>
+        <table style="margin-top:10px;">
+          <thead><tr><th>Outdoor 5-Scene Mip-NeRF 360 (8v Unposed, Isolated RTX A5000)</th><th>Warm Time &darr;</th><th>VRAM &darr;</th><th>Sim(3) ATE &darr;</th><th>Pose Rot &darr;</th><th>Trimmed CD &darr;</th><th>F1@10cm &uarr;</th><th>Scale Ratio</th></tr></thead>
+          <tbody>
+            <tr><td><code>MapAnything (metric)</code></td><td>1.84 s</td><td>7.69 GB</td><td>18.94 cm</td><td>1.77&deg;</td><td>22.35 cm</td><td>0.466</td><td><strong>1.005 &plusmn; 0.48</strong></td></tr>
+            <tr><td><code>Pi3X (metric)</code></td><td>0.83 s</td><td>8.57 GB</td><td>10.90 cm</td><td>1.10&deg;</td><td>19.62 cm</td><td>0.517</td><td>1.907 &plusmn; 0.89</td></tr>
+            <tr class="best"><td><strong><code>LoopMap Latest auto_fix4 (6db89ea, K=4, W8A16+Triton)</code></strong></td><td><strong>0.66 s</strong></td><td><strong>2.76 GB</strong></td><td>2.85 cm</td><td>0.31&deg;</td><td><strong>17.15 cm</strong></td><td>0.561</td><td>3.805 &plusmn; 2.63</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong><code>LoopMap Latest auto (6db89ea, K&le;12, W8A16+Triton)</code></strong></td><td>1.16 s</td><td><strong>2.76 GB</strong></td><td><strong>2.48 cm</strong></td><td><strong>0.28&deg;</strong></td><td>17.23 cm</td><td>0.562</td><td>3.886 &plusmn; 2.68</td></tr>
+            <tr><td><code>OpenVGL v1.0 (conf&ge;0.5+edge, relative)</code></td><td><strong>0.65 s</strong></td><td>7.11 GB</td><td>17.45 cm</td><td>3.33&deg;</td><td>17.79 cm</td><td><strong>0.569</strong></td><td>2.978 &plusmn; 2.30</td></tr>
           </tbody>
         </table>
       </details>
