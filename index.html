@@ -470,6 +470,7 @@
     <div class="tabs-list" role="tablist">
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
       <button class="tab-btn" data-tab="methodology" onclick="switchTab('methodology')">Methodology</button>
+      <button class="tab-btn" data-tab="data-io" onclick="switchTab('data-io')">Data &amp; Model I/O</button>
       <button class="tab-btn" data-tab="results" onclick="switchTab('results')">Results</button>
       <button class="tab-btn" data-tab="failures" onclick="switchTab('failures')">Failure Cases</button>
       <button class="tab-btn" data-tab="ideas" onclick="switchTab('ideas')">Scrum Board</button>
@@ -872,6 +873,93 @@
       </div>
     </div>
   </div>
+
+  <!-- BEGIN_DATA_MODEL_IO_TAB -->
+  <div id="tab-data-io" class="tab-panel">
+    <div class="abstract-box">
+      <h2 class="title" style="text-align:left;font-size:1.30rem;margin-bottom:8px;">Training &amp; Evaluation Datasets + Visual Model Input &rarr; Output Explorer</h2>
+      <p>
+        Every learned component in PhotoPlace is trained on strictly verified, physically grounded data with zero test-scene leakage.
+        Below we host representative real frames from <strong>every dataset family</strong> (external real captures, open-source synthetic lighting benchmarks, our procedural Blender 4.2 Cycles OptiX linear-HDR datasets, and 100% unseen Mitsuba 3 evaluation rooms), followed by concrete <strong>Input &rarr; Model &rarr; Output</strong> channel breakdowns showing exactly what enters and exits each neural module.
+      </p>
+    </div>
+
+    <div class="section-block">
+      <h3 class="subtitle">1. Dataset Inventory &amp; Strict Train / Zero-Shot Eval Separation</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+          <thead>
+            <tr style="background:#f1f5f9;text-align:left;">
+              <th style="padding:8px;">Dataset Family</th>
+              <th style="padding:8px;">Source / Engine</th>
+              <th style="padding:8px;">Role &amp; Split</th>
+              <th style="padding:8px;">Supervision / Modalities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:8px;"><strong>ScanNet++</strong></td><td style="padding:8px;">Real DSLR + Laser Scan</td><td style="padding:8px;">Eval (20 rooms)</td><td style="padding:8px;">Metric 3D mesh, 3DGS NVS, 3DGRUT relighting, placement, Turing test</td></tr>
+            <tr style="background:#f8fafc;"><td style="padding:8px;"><strong>ARKitScenes</strong></td><td style="padding:8px;">Real iPhone LiDAR + RGB</td><td style="padding:8px;">Eval (7 val / 60 train)</td><td style="padding:8px;">Cross-dataset metric scale &amp; mobile reconstruction generalization</td></tr>
+            <tr><td style="padding:8px;"><strong>Mip-NeRF 360</strong></td><td style="padding:8px;">Real Outdoor 360&deg;</td><td style="padding:8px;">Eval (5 scenes)</td><td style="padding:8px;">Outdoor 3D reconstruction (<code>Pi3X</code>/LoopMap/OpenVGL) &amp; weather/night moods</td></tr>
+            <tr style="background:#f8fafc;"><td style="padding:8px;"><strong>InteriorVerse</strong></td><td style="padding:8px;">Open-Source PBR Synthetic</td><td style="padding:8px;">Train + Test</td><td style="padding:8px;">Linear Albedo, Roughness, Metallic &rarr; trains <code>DINOv2IntrinsicNet</code></td></tr>
+            <tr><td style="padding:8px;"><strong>SyncLight (DSLR / BK / Infinigen)</strong></td><td style="padding:8px;">Real Light-Stage + Blender</td><td style="padding:8px;">Eval + Prior 2D GI</td><td style="padding:8px;">Per-light room toggle pairs (Real DSLR, BlenderKit, 320 Infinigen rooms)</td></tr>
+            <tr style="background:#f8fafc;"><td style="padding:8px;"><strong>Cycles Insertion Pairs (<code>v2</code>)</strong></td><td style="padding:8px;">Procedural Blender Cycles</td><td style="padding:8px;">Train + Val</td><td style="padding:8px;">Amazon ABO assets in rooms &rarr; trains Track A <code>NeuralRT</code> harmonizer</td></tr>
+            <tr><td style="padding:8px;"><strong>Cycles 3D-GI Linear-HDR (Opaque)</strong></td><td style="padding:8px;">Procedural Cycles OptiX (48 spp)</td><td style="padding:8px;"><strong>360 Train / 16 Val (1,504v)</strong></td><td style="padding:8px;">Exact 18-ch 3D G-buffer + 1-bounce vs. 8-bounce HDR across 4 lighting regimes &rarr; trains <code>NeuralGI3D</code></td></tr>
+            <tr style="background:#f8fafc;"><td style="padding:8px;"><strong>Cycles 3D-GI Refractive (Glass/Water)</strong></td><td style="padding:8px;">2-Pass Cycles OptiX (64 spp)</td><td style="padding:8px;"><strong>112 Train / 16 Val (512v)</strong></td><td style="padding:8px;">Exact Snell-1B vs. 10-bounce GT + <code>T</code>/<code>IOR</code> AOVs + caustics &rarr; trains unified <code>NeuralGI3D-Refract</code></td></tr>
+            <tr><td style="padding:8px;"><strong>Mitsuba 3 IIF (<code>livingroom</code>, <code>kitchen</code>)</strong></td><td style="padding:8px;">Mitsuba 3 Path Tracer</td><td style="padding:8px;"><strong>100% Unseen Zero-Shot</strong></td><td style="padding:8px;">Exact 1-bounce vs. 8-bounce GT under bay-window HDRI &amp; local TV/lamp emitters</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3 class="subtitle">2. Visual Gallery &mdash; External Real &amp; Open-Source Datasets</h3>
+      <div class="fig-card">
+        <img src="assets/data_io/dataset_gallery_real_external.png" alt="External Real and Open-Source Datasets Gallery" style="width:100%;border-radius:8px;">
+        <div class="fig-cap">Representative real captures and open-source benchmark scenes used across 3D reconstruction, intrinsic decomposition, placement, and relighting evaluation.</div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3 class="subtitle">3. Visual Gallery &mdash; Procedural Blender Cycles Regimes &amp; Unseen Mitsuba 3 Evaluation</h3>
+      <div class="fig-card">
+        <img src="assets/data_io/dataset_gallery_procedural.png" alt="Procedural Blender Cycles and Unseen Mitsuba 3 Gallery" style="width:100%;border-radius:8px;">
+        <div class="fig-cap">All procedural Blender Cycles datasets built for PhotoPlace (object insertion, arbitrary virtual lights, 4 opaque 3D-GI illumination regimes, and refractive glass/water with caustics) alongside our 100% unseen Mitsuba 3 cross-renderer evaluation rooms.</div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3 class="subtitle">4. Inside Each Model: Exact Inputs &rarr; Network &rarr; Outputs</h3>
+
+      <div class="fig-card" style="margin-bottom:18px;">
+        <img src="assets/data_io/model_io_neural_gi_3d_opaque.png" alt="Inside NeuralGI3D Opaque Model I/O" style="width:100%;border-radius:8px;">
+        <div class="fig-cap"><strong>Model I/O #1 &mdash; <code>NeuralGI3D</code> (3D-Grounded Multi-Bounce GI, 18-ch Linear-HDR):</strong> Top row shows every 3D G-buffer input channel (scale-normalized 1-bounce direct HDR, diffuse albedo <code>a</code>, roughness AOV <code>r</code>, canonical OpenCV camera normals <code>n_cam</code>, metric 3D depth <code>z</code> &amp; valid mask). Bottom row shows the predicted strictly non-negative multi-bounce indirect GI (<code>a&middot;E_ind + (1&minus;r)&sup2;&middot;L_spec</code>) and full linear-HDR render vs. 8-bounce Cycles GT.</div>
+      </div>
+
+      <div class="fig-card" style="margin-bottom:18px;">
+        <img src="assets/data_io/model_io_neural_gi_3d_refract.png" alt="Inside NeuralGI3D-Refract Unified Glass and Water Model I/O" style="width:100%;border-radius:8px;">
+        <div class="fig-cap"><strong>Model I/O #2 &mdash; <code>NeuralGI3D-Refract</code> (Unified 23-ch Opaque + Dielectric Glass &amp; Water):</strong> Top row shows the deterministic OptiX 1-bounce + Snell refraction input, exact Transmission AOV <code>T(x)</code>, IOR AOV <code>&eta;(x)</code> (<code>1.333</code> water / <code>1.52&ndash;1.68</code> glass), and Snell <code>TransDirect</code> pass. Bottom row shows the exact global multi-bounce residual missing from 1-bounce OptiX under room relighting: diffuse GI + floor caustics (<code>DiffInd</code>) and multi-bounce indirect room GI seen <em>through</em> glass &amp; water (<code>TransInd</code>).</div>
+      </div>
+
+      <div class="fig-card" style="margin-bottom:18px;">
+        <img src="assets/data_io/model_io_neuralrt_insertion.png" alt="Inside NeuralRT Track A Model I/O" style="width:100%;border-radius:8px;">
+        <div class="fig-cap"><strong>Model I/O #3 &mdash; <code>NeuralRT</code> (Track A 135 FPS Single-Photo Object Insertion):</strong> Takes empty room background, unlit inserted CAD composite, object mask, foreground normals, and SV-HDR probe; outputs harmonized room-lit object + cast soft floor shadows matching Cycles path-traced GT.</div>
+      </div>
+
+      <div class="fig-card" style="margin-bottom:18px;">
+        <img src="assets/data_io/model_io_dinov2_intrinsics.png" alt="Inside DINOv2IntrinsicNet Model I/O" style="width:100%;border-radius:8px;">
+        <div class="fig-cap"><strong>Model I/O #4 &mdash; <code>DINOv2IntrinsicNet</code> (Single-Pass Inverse Rendering):</strong> Maps an input RGB frame directly to per-pixel linear Albedo, Roughness, and Metallic maps (3.4&times; lower metallic RMSE than IIF) used to condition both 3DGRUT floor reflections and <code>NeuralGI3D</code>.</div>
+      </div>
+    </div>
+    
+      <div class="section-block">
+        <h3 class="subtitle">Model I/O #4 &mdash; OptiX 3DGRT Glass &amp; Water Refraction + GPU Snell Caustics</h3>
+        <div class="callout-info" style="padding:12px 16px;border-radius:8px;background:#eff6ff;border-left:4px solid #2563eb;color:#1e3a8a;">
+          <strong>GPU Render In Flight:</strong> Real ScanNet++ OptiX 3DGRT glass/water renders (<code>9071e139d9</code> &amp; <code>acd69a1746</code>) are currently executing on RTX 6000 Ada; this panel auto-populates upon completion.
+        </div>
+      </div>
+    
+  </div>
+<!-- END_DATA_MODEL_IO_TAB -->
 
   <!-- ==================== TAB 3: RESULTS ==================== -->
   <div id="tab-results" class="tab-panel">
@@ -2670,6 +2758,16 @@
 
   <!-- ==================== TAB 7: COLOR-CODED PAPER WRITING NOTES ==================== -->
   <div id="tab-paper-notes" class="tab-panel">
+<!-- BEGIN_REFRACT_PHYSICS_NOTE -->
+    <div class="section-block" style="border-left:4px solid #0284c7;background:#f0f9ff;padding:14px 18px;border-radius:10px;margin-bottom:18px;">
+      <h3 style="margin:0 0 8px 0;color:#0369a1;">13. Refractive Optics vs. Thin-Film Iridescence &amp; When <code>NeuralGI3D-Refract</code> Matters (Dec 18, 2026)</h3>
+      <ul style="margin:0;padding-left:18px;font-size:0.92rem;color:#0f172a;line-height:1.55;">
+        <li><strong>Where Analytic / Deterministic Optics Are Enough:</strong> Thin-film iridescence (soap bubbles, oily water) is purely local 1-point interference (&Delta;&phi; = 4&pi;n<sub>2</sub>d cos&theta;<sub>t</sub>/&lambda;) solved in 10 lines of shader math. Primary Snell refraction (glass IOR 1.52, water IOR 1.333), Fresnel reflection, Beer-Lambert tinting, and direct-light floor caustics are solved deterministically by OptiX <code>3DGRT</code> + GPU Snell photon splatting.</li>
+        <li><strong>Where <code>NeuralGI3D-Refract</code> Residual Adds Real Photorealism:</strong> Global &ge;3-bounce transport missing from 1-bounce OptiX: (i) multi-bounce indirect room GI refracted <em>through</em> glass/water (<code>T&middot;L_trans_ind</code>), (ii) secondary caustic bounce &amp; soft shadow fill (<code>a&middot;E_ind</code>), and (iii) internal bounce fill in curved/frosted glass.</li>
+        <li><strong>Decisive Validation Regime:</strong> Simply inserting a glass vase into a <em>fixed-lighting</em> ScanNet++ 3DGS room already sees baked multi-bounce GI in the background Gaussians (OptiX 3DGRT + Snell caustics covers ~95%). The true test of <code>NeuralGI3D-Refract</code> is <strong>simultaneously relighting a room containing glass or water</strong>, where both <code>TransInd</code> inside glass and <code>DiffInd</code> caustics/bounce around it must adapt dynamically.</li>
+      </ul>
+    </div>
+    <!-- END_REFRACT_PHYSICS_NOTE -->
     <div class="section-block">
       <div class="pn-hero">
         <h2 class="title" style="text-align:left;margin-bottom:8px;">Paper Writing Notes, Narrative Motivation &amp; Rebuttal Playbook</h2>
