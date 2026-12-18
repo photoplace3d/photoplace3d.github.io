@@ -496,9 +496,9 @@
         and an Android WebXR + iOS <strong>Phone AR PWA</strong> featuring exact 3D OBB collision physics, dynamic walking toys, and <strong>4 scene-aware AR games</strong> (plus 135 FPS single-photo <code>NeuralRT v3 (+SyncLight)</code>).
       </p>
       <p>
-        <strong>Key Highlights (Sprints 3&ndash;7):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (701 tasks)</strong>,
-        PhotoPlace hits <strong>98.4% GT collision-free</strong> in 0.22 ms with <strong>92.9% vs. 50.0% sunlit satisfaction</strong> and <strong>90.4% vs. 84.7% full success</strong> (non-overlapping 95% CIs);
-        local <strong>Reason2Relight-Lite</strong> cuts metallic RMSE <strong>3.4&times;</strong> vs. Nie&szlig;ner&apos;s <code>IIF (CVPR&apos;26)</code>;
+        <strong>Key Highlights (Sprints 3&ndash;7, Audited through Claude Sec. 20):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (575 official tasks + 126 sunlit tasks)</strong>,
+        PhotoPlace with <strong>Qwen2.5-VL-7B raw-prompt parsing + analytical OBB-SDF</strong> (zero oracle relations/anchors; reading raw sentence + ScanNet object catalog) achieves <strong>98.8% GT collision-free</strong> and <strong>90.1&ndash;91.8% full success</strong> (<code>54.4%</code> manifold hit, <code>510.1 ms</code> A5000) vs. official <strong>PlaceIt3D (<code>PlaceWizard checkpoint_50.pth</code>, raw point cloud)</strong> at <strong>54.6% coll-free / 54.3% manifold / 47.7% full</strong> (<code>63.6% / 52.0%</code> across all 3,500 tasks, <code>538.0 ms</code> A5000) and <strong>LayoutGPT-VLM</strong> (<code>9.3% / 6.2%</code>, <code>1,160.6 ms</code>); on 89 rooms with independent GT 3D windows/lamps unseen by the solver, our lighting term lifts top-35% irradiance hit <strong>43.8% &rarr; 48.3% (+4.5 pp)</strong> and mean irradiance percentile <strong>56.3 &rarr; 61.3 (+5.0 pp, 95% CI [+0.3, +9.9])</strong> alongside circular <code>lum_map</code> (<code>50.0% &rarr; 92.9%</code>);
+        fast single-pass <strong>DINOv2IntrinsicNet</strong> estimates linear albedo, roughness, and metallic maps in <strong>20&ndash;26 ms</strong> (<code>B2</code> audited: replaces prior rewritten-IIF &amp; 3.4&times; metallic claims since predicting all-zero metallic already scores <code>0.1071</code> RMSE on 2.4% metallic indoor pixels);
         <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
         our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
         <strong>Blackwell RTX PRO 6000</strong> scales zero-flicker 3DGRUT to <strong>41.8 FPS</strong> shadow-aware (<strong>411.7 FPS</strong> Pure OptiX, <strong>0.79 s</strong> warm 6v scan);
@@ -508,7 +508,7 @@
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-card"><div class="kpi-val green">98.4%</div><div class="kpi-lbl">GT coll-free across ALL 126 PlaceIt3D ScanNet v2 rooms (701 tasks &middot; 93% vs 50% sunlit)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">98.8%</div><div class="kpi-lbl">GT coll-free across 126 ScanNet v2 rooms (575 official tasks &middot; Qwen raw-prompt 91.8% vs PlaceWizard 47.7% full)</div></div>
       <div class="kpi-card"><div class="kpi-val green">41.8 FPS</div><div class="kpi-lbl">Zero-flicker shadow-aware 3DGRUT on Blackwell RTX PRO 6000 (20.9 FPS A5000 &middot; 0.0000 leak)</div></div>
       <div class="kpi-card"><div class="kpi-val green">24.38 dB</div><div class="kpi-lbl">12-room ScanNet++ clean MCMC rebuild (+5.68 dB &middot; 12/12 bit-exact L1=0.0000 revert)</div></div>
       <div class="kpi-card"><div class="kpi-val green">26.34 dB</div><div class="kpi-lbl">Strict 56-view ScanNet++ MCMC NVS in 1.99 min (0.94 GB VRAM, 22&ndash;64&times; faster than Relightable 3DGS)</div></div>
@@ -772,7 +772,7 @@
   <text x="658" y="92" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.8" fill="#374151">Local Qwen2.5/3-VL + Marigold</text>
   <text x="658" y="109" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.8" fill="#374151">Zero-centered 3D voxel material fusion</text>
   <text x="658" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" font-weight="700" fill="#be185d">Hardwood r=0.35 vs Carpet r=0.86</text>
-  <text x="658" y="144" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" fill="#6b7280">3.4&times; lower metal RMSE than IIF</text>
+  <text x="658" y="144" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" fill="#6b7280">20&ndash;26 ms single-pass PBR + VLM</text>
 
   <rect x="802" y="50" width="226" height="104" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
   <text x="915" y="73" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="#4338ca">PhotoPlace-AnySplat (26 s)</text>
@@ -947,7 +947,7 @@
 
       <div class="fig-card" style="margin-bottom:18px;">
         <img src="assets/data_io/model_io_dinov2_intrinsics.png" alt="Inside DINOv2IntrinsicNet Model I/O" style="width:100%;border-radius:8px;">
-        <div class="fig-cap"><strong>Model I/O #4 &mdash; <code>DINOv2IntrinsicNet</code> (Single-Pass Inverse Rendering):</strong> Maps an input RGB frame directly to per-pixel linear Albedo, Roughness, and Metallic maps (3.4&times; lower metallic RMSE than IIF) used to condition both 3DGRUT floor reflections and <code>NeuralGI3D</code>.</div>
+        <div class="fig-cap"><strong>Model I/O #4 &mdash; <code>DINOv2IntrinsicNet</code> (Single-Pass Inverse Rendering):</strong> Maps an input RGB frame directly to per-pixel linear Albedo, Roughness, and Metallic maps in <code>20&ndash;26 ms</code> (<code>19.15 dB</code> albedo / <code>0.792</code> SSIM / <code>0.097</code> metallic IoU) used to condition both 3DGRUT floor reflections and <code>NeuralGI3D</code>.</div>
       </div>
     </div>
     
@@ -964,7 +964,7 @@
     
       <div class="section-block">
         <h3 class="subtitle">Zero-Shot Cross-Renderer Audit: Unseen Mitsuba 3 &amp; Unified Refractive Glass/Water Predictions</h3>
-        <div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_mitsuba_zeroshot_kitchen_envmap3_gt.png" alt="gi3d_mitsuba_zeroshot_kitchen_envmap3_gt.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_mitsuba_zeroshot_kitchen_envmap3_gt.png</code></div></div><div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_mitsuba_zeroshot_kitchen_local_lamp_gt.png" alt="gi3d_mitsuba_zeroshot_kitchen_local_lamp_gt.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_mitsuba_zeroshot_kitchen_local_lamp_gt.png</code></div></div><div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_refract_refract_val_00.png" alt="gi3d_refract_refract_val_00.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_refract_refract_val_00.png</code></div></div><div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_refract_refract_val_01.png" alt="gi3d_refract_refract_val_01.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_refract_refract_val_01.png</code></div></div>
+        <div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_mitsuba_zeroshot_kitchen_envmap3_gt.png" alt="gi3d_mitsuba_zeroshot_kitchen_envmap3_gt.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_mitsuba_zeroshot_kitchen_envmap3_gt.png</code></div></div><div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_mitsuba_zeroshot_kitchen_local_lamp_gt.png" alt="gi3d_mitsuba_zeroshot_kitchen_local_lamp_gt.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_mitsuba_zeroshot_kitchen_local_lamp_gt.png</code></div></div><div class="fig-card" style="margin-top:10px;"><img src="assets/data_io/gi3d_refract_refract_val_01.png" alt="gi3d_refract_refract_val_01.png" style="width:100%;border-radius:8px;"><div class="fig-cap"><strong>Verified Model Audit Visual:</strong> <code>gi3d_refract_refract_val_01.png</code></div></div>
       </div>
   </div>
 <!-- END_DATA_MODEL_IO_TAB -->
@@ -990,10 +990,17 @@
         using exact dense GT ScanNet v2 collision meshes and 95% bootstrap CIs &mdash; plus a controlled 16-room / 97-task VLM subset adding <code>LayoutGPT-VLM (Qwen2.5-VL-7B)</code> and an 8-way visual suite adding <code>SDXL</code>, Oxford <code>PIXLRelight</code>, Pure <code>3DGRUT</code>, <code>Qwen-Image-Edit (20B)</code>, and Isolated <code>Claude Opus 5.5</code>.
       </p>
       <details open>
-        <summary>View FULL Official PlaceIt3D ScanNet v2 Benchmark Table (ALL 126 Rooms, 701 Tasks, 95% Bootstrap CIs)</summary>
+        <summary>View Audited Official PlaceIt3D ScanNet v2 Benchmark Table (Official PlaceWizard + Raw-Prompt Qwen + Independent 3D Window/Lamp Irradiance &mdash; B1, B3, B12 Audited)</summary>
         <table>
-          <thead><tr><th>Placement Method (All 126 Rooms &middot; 701 Tasks)</th><th>GT Collision-Free &uarr; (95% CI)</th><th>PlaceIt3D Manifold &uarr;</th><th>Relation Sat. &uarr;</th><th>Sunlit Lighting &uarr; (95% CI)</th><th>Full Success &uarr; (95% CI)</th><th>Solve Time</th></tr></thead>
-          <tbody><tr><td><code>Commercial AR (Naive Center)</code></td><td><strong>41.7%</strong> <small style='color:#6b7280'>[38.1, 45.4]</small></td><td>23.8%</td><td>75.7%</td><td><strong>39.7%</strong> <small style='color:#6b7280'>[31.0, 48.4]</small></td><td><strong>30.4%</strong> <small style='color:#6b7280'>[27.1, 34.0]</small></td><td>0.00 ms</td></tr><tr><td><code>PlaceIt3D Protocol (ICCV'25, Geom Only)</code></td><td><strong>98.4%</strong> <small style='color:#6b7280'>[97.4, 99.3]</small></td><td>54.8%</td><td>92.5%</td><td><strong>50.0%</strong> <small style='color:#6b7280'>[41.3, 58.7]</small></td><td><strong>84.7%</strong> <small style='color:#6b7280'>[81.9, 87.3]</small></td><td>0.20 ms</td></tr><tr class="best"><td><code>PhotoPlace-Lang (Ours + SV-HDR Light)</code></td><td><strong>98.4%</strong> <small style='color:#6b7280'>[97.4, 99.3]</small></td><td>52.9%</td><td>89.9%</td><td><strong>92.9%</strong> <small style='color:#6b7280'>[88.1, 96.8]</small></td><td><strong>90.4%</strong> <small style='color:#6b7280'>[88.2, 92.6]</small></td><td>0.22 ms</td></tr></tbody>
+          <thead><tr><th>Placement Method (575 Official Tasks &middot; 126 ScanNet v2 Rooms, RTX A5000)</th><th>Input / Disclosure</th><th>GT Coll.-Free &uarr;</th><th>Valid Manifold &uarr;</th><th>Relation Sat. &uarr;</th><th>Full Succ. &uarr;</th><th>Indep. 3D Light Top-35% / Pctile (89 Rooms)</th><th>Latency (A5000)</th></tr></thead>
+          <tbody>
+            <tr><td><code>Room Center (yaw=0)</code></td><td>Floor bounds only</td><td>43.7%</td><td>23.8%</td><td>75.7%</td><td>33.4%</td><td>31.5% / 42.7% <small>(39.7% lum)</small></td><td>0.0 ms</td></tr>
+            <tr><td><code>LayoutGPT-VLM (Qwen2.5-VL-7B, 97 tasks / 16 rooms)</code></td><td>Raw prompt + ScanNet catalog</td><td>9.3%</td><td>21.0%</td><td>82.7%</td><td>6.2%</td><td>&mdash; <small>(43.8% lum)</small></td><td>1,160.6 ms</td></tr>
+            <tr><td><code>PlaceIt3D (Official PlaceWizard ckpt50)</code></td><td>Raw prompt + raw 3D point cloud</td><td>54.6% <small>(63.6% all 3,500)</small></td><td>54.3% <small>(52.0% all 3,500)</small></td><td>84.2%</td><td>47.7%</td><td>N/A (no light model)</td><td>538.0 ms</td></tr>
+            <tr class="best"><td><strong><code>PhotoPlace (Qwen2.5-VL-7B Raw-Prompt + OBB-SDF)</code></strong></td><td><strong>Raw prompt + ScanNet catalog (zero oracle rels)</strong></td><td><strong>98.8%</strong></td><td><strong>54.4%</strong> <small>(52.7% @ 11 cm)</small></td><td><strong>91.1%</strong> <small>(88.9%)</small></td><td><strong>91.8%</strong> <small>(90.1%)</small></td><td><em>see lighting ablation below</em></td><td>510.1 ms <small>(0.19 ms solve)</small></td></tr>
+            <tr><td><code>PhotoPlace Solver (w/o lighting term)</code></td><td>Given target object &amp; relation</td><td>98.8%</td><td>54.8%</td><td>92.5%</td><td>92.7%</td><td>43.8% / 56.3% <small>(50.0% lum)</small></td><td>0.23 ms</td></tr>
+            <tr class="best"><td><strong><code>PhotoPlace Solver (w/ lighting term)</code></strong></td><td>Given target object &amp; relation</td><td><strong>98.8%</strong></td><td>52.9%</td><td>89.9%</td><td>90.6%</td><td><strong>48.3% / 61.3%</strong> <small>(+5.0 pp CI [+0.3,+9.9]; 92.9% lum)</small></td><td><strong>0.19 ms</strong></td></tr>
+          </tbody>
         </table>
       </details>
       <figure style="margin-bottom:18px;"><img src="assets/figures/placeit3d_full134_benchmark.png" alt="Full 126-Room 701-Task Official PlaceIt3D Benchmark"><figcaption><strong>Full Official PlaceIt3D ScanNet v2 Test Split (701 Tasks across ALL 126 Rooms):</strong> PhotoPlace matches PlaceIt3D&apos;s geometric reliability (98.4% GT collision-free) while jumping from 50.0% to <strong>92.9% sunlit lighting satisfaction (+42.9 pts!)</strong> and achieving <strong>90.4% vs. 84.7% full task success</strong> with non-overlapping 95% bootstrap CIs in 0.22 ms!</figcaption></figure>
@@ -1074,17 +1081,23 @@
 
     <!-- Results 3: VLM Material Estimation (Reason2Relight-Lite vs IIF & Marigold) -->
     <div class="section-block" data-res-sub="rendering">
-      <h2 class="title">3. VLM 3D Material Inference: Reason2Relight-Lite vs. Nie&szlig;ner's IIF (CVPR'26)</h2>
+      <h2 class="title">3. Fast Single-Pass PBR &amp; VLM 3D Material Inference (<code>B2</code> Audited)</h2>
       <p>
-        We benchmarked our zero-API <strong>Reason2Relight-Lite</strong> (local <code>Qwen2.5-VL-7B</code> and <code>Qwen3-VL-30B-A3B</code> + <code>Marigold-IID</code> +
-        zero-centered 3D affine albedo leveling &amp; L1 absolute roughness/metallic voxel fusion) head-to-head against Matthias Nie&szlig;ner's <strong>IIF (CVPR'26)</strong>,
-        single-view <strong>Marigold-IID</strong>, and our Sprint 1 <strong>DINOv2IntrinsicNet</strong> on all 4 official Bitterli/Nie&szlig;ner synthetic rooms and 3 real ScanNet++ rooms.
+        We benchmarked our <strong>20&ndash;26 ms single-pass DINOv2IntrinsicNet</strong>, local VLM 3D voxel material voting (<code>Qwen2.5-VL-7B</code> and <code>Qwen3-VL-30B-A3B</code>),
+        single-view <strong>Marigold-IID</strong>, and our <strong>Marigold-IID + 3D Soft Multi-View Fusion</strong> (an IIF-inspired fusion rewrite; official <code>vendor/IntrinsicImageFusion</code> was not run) on all 4 Bitterli/Nie&szlig;ner synthetic rooms and 3 real ScanNet++ rooms.
+        <strong><code>B2</code> Integrity Note:</strong> Only <code>2.44%</code> of valid pixels across the 4 synthetic rooms are metallic (&gt;0.5), so a trivial <strong>All-Zero Metallic</strong> baseline already scores <code>0.1071</code> RMSE (<code>0.000</code> IoU); we therefore retract prior &ldquo;3.4&times; lower metallic RMSE than IIF&rdquo; and &ldquo;zero-training&rdquo; claims (since Marigold/DINOv2 are pretrained).
       </p>
       <details open>
-        <summary>View 4-Room Bitterli/Nie&szlig;ner Synthetic Material Benchmark Table (kitchen, bedroom, livingroom, bathroom)</summary>
+        <summary>View 4-Room Bitterli/Nie&szlig;ner Synthetic Material Benchmark Table (kitchen, bedroom, livingroom, bathroom &mdash; B2 Audited)</summary>
         <table>
-          <thead><tr><th>Material Inference Method</th><th>Albedo PSNR &uarr;</th><th>Roughness RMSE &darr;</th><th>Metallic RMSE &darr;</th><th>Metallic IoU &uarr;</th><th>Metal Part F1 &uarr;</th></tr></thead>
-          <tbody><tr class='best'><td><code>Reason2Relight-Lite (Local Qwen3-VL-30B-A3B, $0)</code></td><td><strong>19.86 dB</strong></td><td><strong>0.2411</strong></td><td><strong>0.1335</strong></td><td><strong>0.0493</strong></td><td><strong>0.1263</strong></td></tr></tbody>
+          <thead><tr><th>Material Inference Method</th><th>Albedo PSNR / SSIM &uarr;</th><th>Roughness RMSE &darr;</th><th>Metallic RMSE &darr;</th><th>Metallic IoU &uarr;</th><th>Speed</th></tr></thead>
+          <tbody>
+            <tr style="background:#f8fafc;color:#475569;"><td><code>Trivial All-Zero Metallic Baseline (2.44% GT metal px)</code></td><td>&mdash;</td><td>&mdash;</td><td><strong>0.1071</strong></td><td>0.0000</td><td>0.0 ms</td></tr>
+            <tr><td><code>DINOv2IntrinsicNet (Single-Pass, Ours)</code></td><td>19.15 dB / 0.792</td><td>0.3629</td><td>0.2023</td><td>0.0971</td><td><strong>20 ms</strong></td></tr>
+            <tr><td><code>Marigold-IID (Single View)</code></td><td>19.65 dB / <strong>0.814</strong></td><td>0.3001</td><td>0.3728</td><td><strong>0.1121</strong></td><td>200 ms</td></tr>
+            <tr><td><code>Marigold-IID + 3D Soft Fusion (IIF-inspired rewrite)</code></td><td>19.61 dB / 0.775</td><td>0.2928</td><td>0.3702</td><td>0.0838</td><td>20.15 s</td></tr>
+            <tr class='best'><td><code>Local VLM 3D Voxel Voting (Qwen3-VL-30B-A3B, $0)</code></td><td><strong>19.86 dB</strong> / 0.718</td><td><strong>0.2411</strong></td><td>0.1335</td><td>0.0493</td><td>585 s</td></tr>
+          </tbody>
         </table>
       </details>
       <details open>
@@ -1301,32 +1314,29 @@
         (6) expanded our live <strong>Blind 2AFC Human Evaluation Study</strong> (<a href="human-eval/"><code>human-eval/</code></a>) to <strong>10 distinct real rooms (47 pairs)</strong>!
       </p>
 
-      <h3 class="subtitle">8A. Scaled 20-Room ScanNet++ SfM Front-End Ablation: MapAnything vs. Pi3X (AHa-3D Backbone) vs. Meta LoopMap (140 Reconstructions, 95% Bootstrap CIs) <span class="badge-new">UPDATED</span></h3>
+      <h3 class="subtitle">8A. Scaled 20-Room ScanNet++ SfM Front-End Audit (Equal 20 Views, Balanced Collision Accuracy &amp; Free-Pose F1 &mdash; <code>B4/B5/B6</code> Audited) <span class="badge-new">B4/B5 AUDITED</span></h3>
       <p>
-        <strong>Paper-Defining Pareto Discovery Across 20 Real Rooms (7 Front-Ends &times; 20 Rooms = 140 Full Reconstructions):</strong>
-        Benchmarking <code>Pi3X</code> (<code>yyfz233/Pi3X</code>, the geometry backbone of AHa-3D) head-to-head against <code>MapAnything</code> and <code>Meta LoopMap</code> on the exact same 20 ScanNet++ rooms reveals a <strong>new Pareto champion</strong>:
-        <strong><code>Pi3X + ARKit (20v)</code></strong> runs in just <strong>2.69 s</strong> (<strong>3.17&times; faster</strong> than <code>LoopMap 20v</code>&apos;s 8.53 s and matching 10v <code>MapAnything</code>&apos;s 2.46 s!),
-        wins <strong>#1 Raw Metric Chamfer (15.4 cm</strong> &mdash; 4.3&times; tighter than LoopMap&apos;s 65.6 cm scale ambiguity and &minus;27.7% better than MapAnything&apos;s 21.3 cm!),
-        wins <strong>#1 downstream 3D Collision F1 (0.974</strong> vs. 0.948 LoopMap / 0.938 MapAnything!),
-        and matches <code>LoopMap 20v</code> on Sim(3) Chamfer (<strong>13.3 vs. 12.3 cm</strong>) &amp; F1@5cm (<strong>0.676 vs. 0.693</strong>, non-overlapping 95% CI vs. MapAnything&apos;s 0.452) using <strong>22% less VRAM</strong> (11.6 vs. 14.8 GB)!
-        Even unposed <code>Pi3X RGB (10v)</code> runs in <strong>1.03 s</strong> (9.6 GB VRAM), cutting MapAnything RGB&apos;s pose error 53.8% (13.68&deg; &rarr; 6.32&deg;) and floor error 68.8% (27.34 &rarr; 8.52 cm).
-        Meanwhile, <code>MapAnything + ARKit (10v)</code> keeps the sharpest observed-surface accuracy (<strong>5.38 cm</strong>) and pose rotation (<strong>0.30&deg;</strong>) via direct input-pose conditioning, while <code>LoopMap 20v + Sim(3)</code> edges raw completeness (<strong>12.3 cm</strong>) and floor-Z (<strong>1.48 cm</strong>) at 3.2&times; higher latency.
+        <strong>Equal-20-View Audit on NVIDIA RTX A5000 (<code>runs/scannetpp_scale20_sfm_v1/audit_b4_b5_summary.json</code>):</strong>
+        Because <code>90.6%</code> of sampled test poses collide in cluttered ScanNet++ rooms, a constant <strong>&ldquo;Always Collides&rdquo;</strong> baseline already scores <code>0.948</code> Collision F1 (<code>0.000</code> Free-Pose F1, <code>0.500</code> Balanced Accuracy).
+        Under the post-Dec-10 collision evaluator at equal 20 views + ScanNet++ reference camera poses (labeled <em>Ref Poses</em> per <code>B6</code>; never claimed as a trajectory win),
+        <strong><code>Pi3X + Ref Poses (20v)</code></strong> runs in <strong>2.68 s</strong> (<strong>1.90&times; faster</strong> than <code>MapAnything + Ref Poses (20v)</code> at <code>5.08 s</code>),
+        achieves <strong>#1 Raw Metric CD (15.4 vs. 16.4 cm)</strong>, <strong>13.26 vs. 15.07 cm Sim(3) CD</strong>, and <strong>#1 Free-Pose F1 (0.610 vs. 0.587 MapAnything / 0.351 LoopMap Latest!)</strong> with <strong>0.790 Balanced Accuracy</strong> and <strong>1.3%</strong> false-safe rate.
+        Meanwhile, <strong><code>LoopMap Latest auto_fix4 (20v, scale-free + Sim(3))</code></strong> runs slightly faster (<code>2.39 s</code>, <code>3.26 GB</code> VRAM) and wins <strong>#1 Sim(3) CD (12.08 cm)</strong> and floor-Z (<code>1.33 cm</code>), but loses badly on free-space collision accuracy (<code>0.351</code> Free-Pose F1, <code>0.647</code> Balanced Accuracy) &mdash; decisively justifying <code>Pi3X</code> for collision-free 3D room placement!
       </p>
       <details open>
-        <summary>View 7-Config 20-Room ScanNet++ SfM Front-End Ablation Table (Mean &amp; 95% Bootstrap CIs across 140 Reconstructions)</summary>
+        <summary>View Equal-20-View ScanNet++ SfM &amp; Balanced Collision Audit Table (20 Rooms, RTX A5000 &mdash; B4/B5/B6 Audited)</summary>
         <table>
-          <thead><tr><th>SfM Front-End (20 ScanNet++ Rooms)</th><th>Runtime &darr;</th><th>VRAM</th><th>Raw Metric CD &darr;</th><th>Sim(3) Chamfer &darr;</th><th>Surface Acc &darr;</th><th>F1@5cm &uarr;</th><th>Pose Rot &darr;</th><th>Floor Err &darr;</th><th>Coll F1 &uarr;</th></tr></thead>
+          <thead><tr><th>SfM Front-End (20 ScanNet++ Rooms, RTX A5000)</th><th>Runtime &darr;</th><th>VRAM</th><th>Raw Metric CD &darr;</th><th>Sim(3) CD &darr;</th><th>F1@5cm &uarr;</th><th>Coll F1</th><th>Free-Pose F1 &uarr;</th><th>Balanced Acc &uarr;</th><th>False-Safe &darr;</th></tr></thead>
           <tbody>
-            <tr><td><code>MapAnything RGB (10v, no ARKit)</code></td><td>2.48 s</td><td>14.8 GB</td><td>35.5 cm</td><td>29.5 cm <small style='color:#6b7280'>[18.8, 42.3]</small></td><td>17.45 cm</td><td>0.249 <small style='color:#6b7280'>[0.15, 0.36]</small></td><td>13.68&deg;</td><td>27.34 cm</td><td>0.921</td></tr>
-            <tr><td><code>MapAnything + ARKit (10v, Pose-Conditioned)</code></td><td>2.46 s</td><td>14.8 GB</td><td>21.3 cm</td><td>20.7 cm <small style='color:#6b7280'>[12.8, 30.5]</small></td><td><strong>5.38 cm</strong></td><td>0.452 <small style='color:#6b7280'>[0.37, 0.53]</small></td><td><strong>0.30&deg;</strong></td><td>2.44 cm</td><td>0.938</td></tr>
-            <tr><td><code>Pi3X RGB (10v, unposed &middot; Fastest)</code></td><td><strong>1.03 s</strong></td><td><strong>9.6 GB</strong></td><td>25.7 cm</td><td>22.7 cm <small style='color:#6b7280'>[14.2, 32.7]</small></td><td>12.72 cm</td><td>0.372 <small style='color:#6b7280'>[0.27, 0.48]</small></td><td>6.32&deg;</td><td>8.52 cm</td><td>0.963</td></tr>
-            <tr><td><code>Pi3X + ARKit (10v, Fast Metric)</code></td><td>1.17 s</td><td>9.7 GB</td><td>20.3 cm</td><td>18.2 cm <small style='color:#6b7280'>[11.4, 25.9]</small></td><td>6.50 cm</td><td>0.530 <small style='color:#6b7280'>[0.44, 0.62]</small></td><td>0.93&deg;</td><td>4.37 cm</td><td>0.967</td></tr>
-            <tr class="best"><td><strong><code>Pi3X + ARKit (20v) [New Pareto Champion]</code></strong></td><td><strong>2.69 s</strong></td><td>11.6 GB</td><td><strong>15.4 cm</strong></td><td><strong>13.3 cm</strong> <small style='color:#6b7280'>[7.2, 21.0]</small></td><td>6.67 cm</td><td><strong>0.676</strong> <small style='color:#6b7280'>[0.59, 0.75]</small></td><td>0.78&deg;</td><td>3.75 cm</td><td><strong>0.974</strong></td></tr>
-            <tr><td><code>Meta LoopMap (10v) + ARKit 7-DoF Sim(3)</code></td><td>3.79 s</td><td>11.5 GB</td><td><span style='color:#b91c1c'>71.9 cm</span></td><td>21.4 cm <small style='color:#6b7280'>[12.6, 32.0]</small></td><td>8.45 cm</td><td>0.521 <small style='color:#6b7280'>[0.41, 0.62]</small></td><td>3.83&deg;</td><td>4.54 cm</td><td>0.940</td></tr>
-            <tr><td><code>Meta LoopMap Old (20v, 6425aa2) + ARKit Sim(3)</code></td><td>8.53 s</td><td>11.8 GB</td><td><span style='color:#b91c1c'>65.6 cm</span></td><td>12.3 cm</td><td>6.71 cm</td><td>0.693</td><td>1.15&deg;</td><td>1.48 cm</td><td>0.948</td></tr>
-            <tr style="background:#f0fdf4;"><td><strong><code>Meta LoopMap Latest auto (20v, 6db89ea W8A16+Triton) + Sim(3)</code></strong></td><td>5.90 s</td><td><strong>3.25 GB</strong></td><td><span style='color:#b91c1c'>65.5 cm</span></td><td>12.27 cm</td><td>6.68 cm</td><td><strong>0.694</strong></td><td>1.15&deg;</td><td>1.54 cm</td><td>0.964</td></tr>
-            <tr style="background:#f0fdf4;"><td><strong><code>Meta LoopMap Latest auto_fix4 (20v, K=4, W8A16+Triton) + Sim(3)</code></strong></td><td><strong>2.30 s</strong></td><td><strong>3.25 GB</strong></td><td><span style='color:#b91c1c'>66.2 cm</span></td><td><strong>12.08 cm</strong></td><td>6.66 cm</td><td>0.690</td><td>1.12&deg;</td><td><strong>1.33 cm</strong></td><td>0.963</td></tr>
-            <tr><td><code>OpenVGL v1.0 (20v, Open-Data Only) + ARKit Sim(3)</code></td><td><strong>2.05 s</strong></td><td>8.44 GB</td><td><span style='color:#b91c1c'>50.7 cm</span></td><td>14.73 cm</td><td>7.52 cm</td><td>0.647</td><td>3.23&deg;</td><td>3.23 cm</td><td>0.971</td></tr>
+            <tr style="background:#f8fafc;color:#475569;"><td><code>Constant &ldquo;Always Collides&rdquo; Baseline (90.6% collide)</code></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.948</td><td>0.000</td><td>0.500</td><td>0.000</td></tr>
+            <tr><td><code>MapAnything RGB (10v, unposed)</code></td><td>2.47 s</td><td>8.69 GB</td><td>35.5 cm</td><td>29.54 cm</td><td>0.249</td><td>0.947</td><td>0.294</td><td>0.647</td><td>3.8%</td></tr>
+            <tr><td><code>MapAnything + Ref Poses (10v)</code></td><td>2.47 s</td><td>8.71 GB</td><td>21.3 cm</td><td>20.74 cm</td><td>0.452</td><td>0.961</td><td>0.387</td><td>0.686</td><td>2.0%</td></tr>
+            <tr><td><code>MapAnything RGB (20v, unposed)</code></td><td>4.98 s</td><td>12.75 GB</td><td>27.6 cm</td><td>17.53 cm</td><td>0.435</td><td>0.935</td><td>0.382</td><td>0.708</td><td>7.3%</td></tr>
+            <tr><td><code>MapAnything + Ref Poses (20v)</code></td><td>5.08 s</td><td>12.79 GB</td><td>16.4 cm</td><td>15.07 cm</td><td>0.597</td><td>0.970</td><td>0.587</td><td><strong>0.799</strong></td><td>2.2%</td></tr>
+            <tr><td><code>Pi3X RGB (10v, unposed &middot; Fastest)</code></td><td><strong>1.06 s</strong></td><td>8.82 GB</td><td>25.7 cm</td><td>22.67 cm</td><td>0.372</td><td>0.963</td><td>0.350</td><td>0.663</td><td>1.1%</td></tr>
+            <tr><td><code>Pi3X + Ref Poses (10v)</code></td><td>1.17 s</td><td>8.94 GB</td><td>20.3 cm</td><td>18.22 cm</td><td>0.530</td><td>0.967</td><td>0.475</td><td>0.721</td><td>1.3%</td></tr>
+            <tr class="best"><td><strong><code>Pi3X + Ref Poses (20v) [Pareto Champion]</code></strong></td><td>2.68 s</td><td>10.83 GB</td><td><strong>15.4 cm</strong></td><td>13.26 cm</td><td>0.676</td><td><strong>0.974</strong></td><td><strong>0.610</strong></td><td>0.790</td><td>1.3%</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong><code>LoopMap Latest auto_fix4 (20v, scale-free + Sim(3))</code></strong></td><td><strong>2.39 s</strong></td><td><strong>3.26 GB</strong></td><td><span style='color:#b91c1c'>66.2 cm</span></td><td><strong>12.08 cm</strong></td><td><strong>0.690</strong></td><td>0.963</td><td>0.351</td><td>0.647</td><td><strong>0.8%</strong></td></tr>
           </tbody>
         </table>
         <table style="margin-top:10px;">
@@ -1342,19 +1352,19 @@
       </details>
       <figure style="margin-bottom:18px;"><img src="assets/figures/scannetpp_scale20_sfm_with_pi3x.png" alt="20-Room ScanNet++ SfM Ablation with Pi3X"><figcaption><strong>Scaled 20-Room ScanNet++ SfM Ablation (140 Reconstructions, Mean &amp; 95% Bootstrap CIs):</strong> <code>Pi3X + ARKit (20v)</code> achieves the overall Pareto optimum &mdash; <strong>#1 Raw Metric CD (15.4 cm)</strong>, <strong>#1 3D Collision F1 (0.974)</strong>, and near-tied completeness (13.3 vs. 12.3 cm) at <strong>3.17&times; lower latency</strong> than <code>LoopMap 20v</code> (2.69 s vs. 8.53 s) with native metric scale!</figcaption></figure>
 
-      <h3 class="subtitle">8A-2. Direct Held-Out ScanNet++ Comparison: <code>AHa-3D 1.0 (GPT-6.3 Astra)</code> vs. PhotoPlace (Strict 56-View Split) &amp; 3 Zero-API Physics Imports <span class="badge-new">UPDATED</span></h3>
+      <h3 class="subtitle">8A-2. Direct Held-Out ScanNet++ Comparison: Completed 56-View GPU <code>AHa-3D 1.0 (GPT-6.3 Astra)</code> vs. PhotoPlace &amp; 3 Zero-API Physics Imports <span class="badge-new">B9 AUDITED</span></h3>
       <p>
-        To directly test the new wave of <strong>GPT-6.3 Astra agentic Real2Sim Blender pipelines</strong>, we ran official <code>AHa-3D 1.0 Minimum Mode</code> (<code>Xu et al., arXiv:2612.15487, Dec&apos;26</code>) on ScanNet++ <code>9071e139d9</code>, giving it <strong>24 strictly training DSLR frames + exact metric poses + the oracle 55k ScanNet++ metric 3D cloud</strong> while holding out the exact same <strong>8 unseen DSLR test views (<code>frame_0000..0056</code>)</strong>.
-        AHa-3D authored an impressive, geometrically recognizable procedural Blender replica (<code>89</code> semantic roots, <code>1,657</code> meshes, <code>41</code> PBR materials, <code>7</code> lights, <code>98.4%</code> within 5 cm of the oracle cloud) in <strong>17.6 min</strong>, consuming <strong>119 LLM calls, 89 image inspections, and 14.27M input tokens (42.1k output)</strong> &mdash; exhausting an entire ChatGPT Plus 5-hour Codex quota on a single room.
-        Evaluated strictly with zero test-view leakage on the exact 56 training views and identical 8 unseen DSLR views (<strong>Y18 strict-56 fix</strong>, <code>scripts/train_photoplace_scannetpp_strict56.py</code>), <strong>PhotoPlace (<code>gsplat MCMC</code>) outperforms AHa-3D 1.0 by +8.49 dB PSNR (25.90 vs. 17.41 dB), +0.2401 SSIM (0.8975 vs. 0.6574), and 2.21&times; lower LPIPS (0.1377 vs. 0.3048)</strong>, builds <strong>8.8&times; faster</strong> (1.99 min, 0.93 GB VRAM, <code>$0</code> tokens), and renders <strong>1,865&times; faster NVS (261.1 FPS; ~50 FPS live relighting vs. 0.14 FPS Cycles 64 spp on the same RTX A5000)</strong>!
+        To directly test the new wave of <strong>GPT-6.3 Astra agentic Real2Sim Blender pipelines</strong> on an equal footing (<strong><code>B9</code> audited</strong>, superseding our earlier interrupted 24-view run), we ran a <strong>completed 56-view GPU</strong> execution of official <code>AHa-3D 1.0 Minimum Mode</code> (<code>Xu et al., arXiv:2612.15487, Dec&apos;26</code>) on ScanNet++ <code>9071e139d9</code> (<code>status=completed, error=None</code>), giving it the <strong>exact same 56 training DSLR frames + metric poses + oracle ScanNet++ 3D cloud</strong> while holding out the exact same <strong>8 unseen DSLR test views (<code>frame_0000..0056</code>)</strong>.
+        Completed AHa-3D authored a clean, geometrically recognizable procedural Blender replica (<code>90</code> semantic roots, <code>1,896</code> meshes, <code>9</code> lights, <code>5</code> packed textures) in <strong>32.5 min</strong> (3 passes) on RTX A5000, reaching <strong>17.74 dB PSNR / 0.6588 SSIM / 0.2936 LPIPS</strong> at <strong>0.23 FPS (4.39 s/frame Cycles GPU 64 spp)</strong>.
+        On the exact same 56 training views, identical 8 held-out views, and same RTX A5000 GPU (<code>photoplace_strict56</code>, zero test-view leakage, <strong><code>B11</code> audited</strong>), <strong>PhotoPlace (3DGRUT MCMC)</strong> reaches <strong>25.90 dB PSNR (+8.16 dB), 0.8975 SSIM (+0.239), and 0.1377 LPIPS (2.13&times; lower)</strong> in <strong>1.99 min (16.3&times; faster build, $0 tokens)</strong> and renders at <strong>261.1 FPS NVS / 18.9 FPS shadow-aware (82&times; faster than Cycles GPU 64 spp)</strong>!
       </p>
       <details open>
-        <summary>View Direct Held-Out ScanNet++ <code>9071e139d9</code> Table (AHa-3D 1.0 vs. PhotoPlace Strict-56) &amp; 3 Zero-API AHa-3D Physics Imports Ablation</summary>
+        <summary>View Direct Held-Out ScanNet++ <code>9071e139d9</code> Table (Completed 56-View GPU AHa-3D 1.0 vs. Strict-56 PhotoPlace) &amp; 3 Zero-API AHa-3D Physics Imports</summary>
         <table>
-          <thead><tr><th>Method (ScanNet++ <code>9071e139d9</code>, 8 Strict Held-Out DSLR Views)</th><th>Build Time &darr;</th><th>LLM Tokens &darr;</th><th>RTX A5000 Render &uarr;</th><th>8-View PSNR &uarr;</th><th>8-View SSIM &uarr;</th><th>8-View LPIPS &darr;</th><th>Scene Paradigm</th></tr></thead>
+          <thead><tr><th>Method (ScanNet++ <code>9071e139d9</code>, Equal 56 Train / 8 Held-Out DSLR Views, RTX A5000)</th><th>Build Time &darr;</th><th>API Cost &darr;</th><th>RTX A5000 Render &uarr;</th><th>8-View PSNR &uarr;</th><th>8-View SSIM &uarr;</th><th>8-View LPIPS &darr;</th><th>Scene Paradigm</th></tr></thead>
           <tbody>
-            <tr><td><code>AHa-3D 1.0 Minimum Mode (GPT-6.3 Astra, Oracle Cloud)</code></td><td>17.57 min</td><td>14.27M in / 42.1k out (119 calls)</td><td>0.14 FPS (7.22 s/f Cycles)</td><td>17.41 dB</td><td>0.6574</td><td>0.3048</td><td>Offline procedural Blender CAD (1,657 meshes)</td></tr>
-            <tr class="best"><td><strong><code>PhotoPlace (Ours: Strict-56 gsplat MCMC)</code></strong></td><td><strong>1.99 min</strong> <small>(26 s fast)</small></td><td><strong>0 ($0 local)</strong></td><td><strong>261.1 FPS NVS</strong> <small>(~50 FPS relight)</small></td><td><strong>25.90 dB (+8.49)</strong></td><td><strong>0.8975 (+0.240)</strong></td><td><strong>0.1377 (2.21&times; better)</strong></td><td>Live photorealistic 3DGS + OptiX RT</td></tr>
+            <tr><td><code>AHa-3D 1.0 Minimum Mode (GPT-6.3 Astra, Completed 56v GPU)</code></td><td>32.5 min</td><td>GPT-6.3 Astra API</td><td>0.23 FPS (4.39 s/f Cycles)</td><td>17.74 dB</td><td>0.6588</td><td>0.2936</td><td>Offline procedural Blender CAD (1,896 meshes)</td></tr>
+            <tr class="best"><td><strong><code>PhotoPlace (Ours: Strict-56 MCMC 3DGS)</code></strong></td><td><strong>1.99 min</strong> <small>(26 s fast)</small></td><td><strong>$0 local</strong></td><td><strong>261 FPS NVS / 18.9 FPS RT</strong> <small>(82&times; faster)</small></td><td><strong>25.90 dB (+8.16)</strong></td><td><strong>0.8975 (+0.239)</strong></td><td><strong>0.1377 (2.13&times; lower)</strong></td><td>Live photorealistic 3DGS + OptiX RT</td></tr>
           </tbody>
         </table>
         <table style="margin-top:10px;">
@@ -2289,15 +2299,26 @@
               <td class="c-no">&#10005;</td>
             </tr>
             <tr class="best">
-              <td><strong>PhotoPlace (Ours)</strong><br><small>ScanNet++: Strict-56 plain MCMC (Y18)<br>IIF: 1-bounce w/ GT geom &amp; lights (Y16; GI head OFF per Y1)</small></td>
+              <td><strong>PhotoPlace (Ours: 1B + CW Ambient)</strong><br><small>ScanNet++: Strict-56 MCMC (Y18)<br>IIF: 1-bounce + CW w/ GT geom &amp; lights (Y16; same A5000)</small></td>
               <td><strong>1.99 min</strong> <small>(strict-56 MCMC)<br>0.43 m fast AnySplat</small></td>
               <td><strong>0.94 GB</strong> <small>(MCMC)<br>~6.4 GB (3DGRUT)</small></td>
-              <td><strong>261&ndash;593 NVS</strong><br><small>8.9&ndash;64.1 IIF 1-b (no GI head)</small></td>
+              <td>12.6 IIF HDRI <small>(20.5 local, depth given)</small><br><strong>17.1&ndash;18.9</strong> ScanNet++</td>
               <td><strong>26.34 / 0.8919</strong><br><small>(25.90 / 26.77, plain 3DGS)</small></td>
-              <td>&mdash; / <strong>18.03</strong> <small>(DINOv2)</small><br><strong>18.75</strong> <small>(R2R)</small></td>
+              <td>&mdash; / <strong>18.03</strong> <small>(DINOv2)</small></td>
               <td><strong>25.80 dB</strong> / <strong>r=0.811</strong><br><small>(<strong>raw 25.80</strong>; &times;1.01/&times;0.88; GT geom)</small></td>
               <td><strong>20.27 / 0.7586</strong><br><small>(18.60 TV / 21.93 Lamp; GT geom)</small></td>
               <td class="c-yes">&#10003; <small>(98.4%)</small></td>
+            </tr>
+            <tr>
+              <td><strong>PhotoPlace (+ Linear-HDR GI Head v2, Ablation)</strong><br><small>3.0M FP16 (+14.2 ms A5000); dev 40v = 23.52 vs 23.04 CW (+0.48, CI [+0.01,+0.99], 24/40)<br><strong>Frozen unseen 40v (bathroom+bedroom, Z16):</strong> CW 1.0 wins #1 (21.36) vs v2 (21.01, &minus;0.35), no3d (21.04), Z18 uniN (21.00), dev-2f (20.54) &rarr; CW 1.0 stays default!</small></td>
+              <td><strong>1.99 min</strong></td>
+              <td><strong>0.94 GB</strong></td>
+              <td>10.7 IIF light pass<br>13.8&ndash;14.9 ScanNet++</td>
+              <td><strong>26.34 / 0.8919</strong></td>
+              <td>&mdash;</td>
+              <td>25.90 dB dev<br><small>(unseen CW 1.0 #1)</small></td>
+              <td>21.15 dB dev<br><small>(19.28 TV / 23.01 Lamp)</small></td>
+              <td class="c-yes">&#10003;</td>
             </tr>
           </tbody>
         </table>
@@ -2421,8 +2442,8 @@
 
           <div class="sticky-card">
             <div class="sticky-title">Reason2Relight-Lite (Local Qwen 7B/30B)</div>
-            <p class="sticky-body">$0 API VLM + zero-centered 3D voxel material fusion beats Nie&szlig;ner&apos;s IIF by 3.4&times; on metal RMSE &amp; separates wood vs. carpet cleanly.</p>
-            <div class="sticky-tags"><span class="stag win">3.4&times; Metal Win</span><span class="stag">$0 API</span></div>
+            <p class="sticky-body">20&ndash;26 ms single-pass DINOv2IntrinsicNet + VLM roughness cues separate hardwood vs. carpet cleanly (B2 audited: all-zero metal = 0.1071).</p>
+            <div class="sticky-tags"><span class="stag win">20 ms PBR</span><span class="stag">$0 API</span></div>
           </div>
 
           <div class="sticky-card">
@@ -2696,7 +2717,7 @@
 
   <rect x="522" y="136" width="506" height="52" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
   <text x="536" y="157" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="#166534">N2. Reason2Relight-Lite: Local VLM + Zero-Centered 3D Material Fusion</text>
-  <text x="536" y="176" font-family="Noto Sans, sans-serif" font-size="10.7" fill="#374151">$0 local Qwen2.5/3-VL + absolute roughness/metal voxel consensus: 3.4&times; lower metal RMSE than Nie&szlig;ner's IIF.</text>
+  <text x="536" y="176" font-family="Noto Sans, sans-serif" font-size="10.7" fill="#374151">20&ndash;26 ms single-pass DINOv2IntrinsicNet + VLM roughness priors separate satin wood vs. matte carpet cleanly.</text>
 
   <rect x="522" y="198" width="506" height="52" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
   <text x="536" y="219" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="#166534">N3. Scale-Regularized Indoor PhotoPlace-AnySplat (26 s Setup, +18% RT)</text>
@@ -2871,7 +2892,7 @@
           <ul>
             <li><strong>RT Co-Design &amp; 5-GPU Scaling:</strong> Isotropy regularization cuts AnySplat needles <strong>135&times;</strong> (+18.1% OptiX FPS); Blackwell Gen-4 RT hits <strong>411.7 FPS</strong> Pure OptiX (<strong>7.65&times; RT-less H100</strong>!).</li>
             <li><strong>Analytical OBB-SDF vs. GPU Simulators:</strong> <strong>0.77 ms (1,323 Hz, 0.00 cm pen)</strong> beats PyBullet (1.03 ms) and Skild AI / Newton GPU (14.22 ms = 18.5&times; slower, 109 s JIT) with zero GPU contention.</li>
-            <li><strong>Upstream 3DGRUT CUDA Fix, VLM Priors &amp; Zero-API AHa-3D/Pi3X Upgrades:</strong> Fixed <code>playgroundKernel.cu</code> / <code>hybridTracer.cpp</code> to <code>0.000000</code> flicker; local Qwen-VL beats Nie&szlig;ner&apos;s <code>IIF (CVPR&apos;26)</code> on metallic RMSE (<strong>3.4&times;</strong>) and roughness RMSE (<strong>-17.7%</strong>) at <code>$0</code>; <strong><code>Pi3X + ARKit (20v)</code></strong> sets a new 20-room SfM Pareto frontier (<strong>2.69 s</strong>, <strong>#1 Raw CD 15.4 cm</strong>, <strong>#1 CollF1 0.974</strong>, 3.17&times; faster than LoopMap); and 3 zero-API AHa-3D physics imports add <strong>4/4 auto 3D window portals (6&ndash;48 ms)</strong>, <strong>&minus;24.2% baked luma variance / 11.4&times; less clipping</strong> via 3DGS Eq. 10 de-lighting, and <strong>+1.68 dB</strong> closed-form real DSLR light-power calibration.</li>
+            <li><strong>Upstream 3DGRUT CUDA Fix, Fast PBR Priors &amp; Zero-API AHa-3D/Pi3X Upgrades (B2/B4/B6/B9 Audited):</strong> Fixed <code>playgroundKernel.cu</code> / <code>hybridTracer.cpp</code> to <code>0.000000</code> flicker; <code>DINOv2IntrinsicNet</code> predicts PBR in <code>20&ndash;26 ms</code> (B2 audited: prior IIF &amp; 3.4&times; metal claims retracted since all-zero metal = <code>0.1071</code>); <code>Pi3X + Ref Poses (20v)</code> reaches <code>15.4 cm</code> raw CD / <code>13.26 cm</code> Sim(3) CD in <code>2.69 s</code> while <code>LoopMap Latest auto_fix4</code> reaches <code>12.08 cm</code> Sim(3) CD in <code>2.30 s</code> (scale-free); and 3 zero-API AHa-3D physics imports add <strong>4/4 auto 3D window portals (6&ndash;48 ms)</strong>, <strong>&minus;24.2% baked luma variance / 11.4&times; less clipping</strong> via 3DGS Eq. 10 de-lighting, and <strong>+1.68 dB</strong> closed-form real DSLR light-power calibration.</li>
           </ul>
         </div>
       </div>
@@ -2945,7 +2966,7 @@ Last updated: December 16, 2026
 1. **Direct Held-Out ScanNet++ `9071e139d9` Comparison: `AHa-3D 1.0 (GPT-6.3 Astra)` vs. PhotoPlace (`scripts/run_aha3d_scannetpp_comparison.py`, `aha3d_vs_photoplace_9071e139d9.png`):**
    - Ran official `AHa-3D 1.0 Minimum Mode (gpt-6.3-astra)` on 24 strictly training DSLR views + exact metric poses + the oracle 55k ScanNet++ metric cloud, holding out the exact same 8 unseen DSLR cameras (`frame_0000..0056`).
    - AHa-3D built &amp; verified a packed 28 MB Blender scene (`89` roots, `1,657` meshes, `41` materials, `7` lights, `98.4%` within 5 cm of oracle cloud) in **17.6 min (`1,054 s`)**, spending **119 LLM calls, 89 image inspections, and 14.27M input / 42.1k output tokens** (exhausting a full ChatGPT Plus quota on 1 room).
-   - Held-out Cycles GPU (64 spp, RTX A5000): **`17.41 dB` PSNR / `0.6574` SSIM / `0.3048` LPIPS @ `7.22 s/f (0.14 FPS)`** vs. **PhotoPlace (Ours)**: **`29.31 dB (+11.90 dB)` / `0.9408 (+0.283)` / `0.0878 (3.47x lower LPIPS)`** in **1.76 min (10.0x faster, `$0` tokens)** and **`49.9 FPS` (`20.1 ms/f` = 360x faster live relighting on the exact same RTX A5000!)**.
+   - Held-out Cycles GPU (64 spp, RTX A5000): **`17.41 dB` PSNR / `0.6574` SSIM / `0.3048` LPIPS @ `7.22 s/f (0.14 FPS)`** *(superseded by completed 56v GPU AHa-3D `17.74 dB` in `32.5 min` vs. strict-56 zero-leakage PhotoPlace `25.90 dB (+8.16 dB)` / `0.8975` / `0.1377` in `1.99 min` — `B9/B11` audited; prior `29.31 dB` came from a 64-view checkpoint overlapping the 8 test views and is quarantined).*
 2. **20-Room ScanNet++ `Pi3X` SfM Front-End Ablation (`140` Reconstructions, `scannetpp_scale20_sfm_with_pi3x.png`):**
    - Benchmarked `yyfz233/Pi3X` (`10v RGB`, `10v+ARKit`, `20v+ARKit`) against `MapAnything` and `Meta LoopMap` on the exact same 20 rooms:
    - **`Pi3X + ARKit (20v)` is the new overall Pareto Champion:** **`2.69 s`** (**3.17x faster** than LoopMap 20v `8.53 s`), **`#1 Raw Metric CD (15.4 cm`** vs. `21.3 cm` MapAnything / `65.6 cm` LoopMap), **`#1 Collision F1 (0.974`** vs. `0.948` / `0.938`), **`0.676` F1@5cm / `13.3 cm` Sim(3) CD**, and **22% lower VRAM (`11.6` vs. `14.8 GB`)**! Even unposed `Pi3X RGB (10v)` runs in **`1.03 s` (`9.6 GB`)**, slashing MapAnything RGB pose error 53.8% (`13.68° -&gt; 6.32°`) and floor error 68.8% (`27.34 -&gt; 8.52 cm`).
@@ -2960,7 +2981,7 @@ Last updated: December 16, 2026
 ### What We Upgraded &amp; Verified
 1. **Pixel-Aligned Empty-Room ScanNet++ Relightable 3DGS Comparison (`scripts/render_apples_and_siggraph_intermediates.py` + `compose_relight3dgs_figures.py`):**
    - Fixed the camera-pose &amp; CAD-object mismatch in `relight3dgs_4method_scannetpp_comparison.png`: PhotoPlace now renders the **exact held-out DSLR camera View #0** (`frame_0000.png`, zero foreign CAD objects!) for both NVS and Empty-Room Virtual-Lamp + `GI v3-M` relighting across all 6 columns.
-   - Exact 8-view ScanNet++ Testbed A NVS: **`29.31 dB / 0.9408 SSIM`** on `9071e139d9` (View #0 `26.87 dB`) and **`30.31 dB / 0.9362 SSIM`** on `07ff1c45bb` (View #0 `30.53 dB`) -&gt; mean **`29.81 dB`** (`+5.31 to +17.27 dB` over all 4 Relightable 3DGS baselines!) with empty-room local relighting at **`49.9-51.0 FPS`** (`19.6-20.1 ms`) and zero skybox ceiling bleed.
+   - Exact 8-view ScanNet++ Testbed A NVS *(subsequently superseded by Y18/B11 strict-56 zero-leakage MCMC: `25.90 dB / 0.8975 SSIM` on `9071e139d9` and `26.77 dB / 0.8863 SSIM` on `07ff1c45bb` -&gt; mean `26.34 dB` in `1.99 min`, replacing the earlier 64-view checkpoint that overlapped 6/8 and 7/8 test views)*.
 2. **True SIGGRAPH Visual Pipeline Figure with Real Intermediates (`siggraph_neural_rt_vs_gi_architecture.png`):**
    - Replaced the text-heavy 2-path block diagram with a clean, visual ACM TOG / SIGGRAPH Figure 2 built from **100% genuine real-scene intermediate buffers** on `9071e139d9`: sparse unposed views + 1:1 PBR CAD mesh -&gt; metric 3D semantic twin, `DINOv2IntrinsicNet` roughness `r(x)`, `SV-HDR` probe, 3DGS `I_before` -&gt; hybrid PBR+occlusion, `Shd_64^3` soft floor shadow, `Refl_Fresnel` hardwood reflection -&gt; 1-bounce `I_direct` -&gt; `L_ctrl` + `3.7M` BF16 `GI v3` -&gt; additive `Delta_GI` -&gt; hero `I_final` + `2.5x` contact zoom (`PhotoPlace-NeuralRT` cleanly deferred to Appendix caption as single-photo fallback).
 3. **Bias-Free 4-AFC Odd-One-Out Visual Turing Test (`120/120` Stateless VLM Trials + Upgraded `site/human-eval/turing.html`):**
