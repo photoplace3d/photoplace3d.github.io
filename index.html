@@ -497,7 +497,7 @@
       </p>
       <p>
         <strong>Key Highlights (Sprints 3&ndash;7, Audited through Claude Sec. 20):</strong> Across <strong>ALL 126 official PlaceIt3D ScanNet v2 test rooms (575 official tasks + 126 sunlit tasks)</strong>,
-        PhotoPlace with <strong>Qwen2.5-VL-7B raw-prompt parsing + analytical OBB-SDF</strong> (zero oracle relations/anchors; reading raw sentence + ScanNet object catalog) achieves <strong>98.8% GT collision-free</strong> and <strong>90.1&ndash;91.8% full success</strong> (<code>54.4%</code> manifold hit, <code>510.1 ms</code> A5000) vs. official <strong>PlaceIt3D (<code>PlaceWizard checkpoint_50.pth</code>, raw point cloud)</strong> at <strong>54.6% coll-free / 54.3% manifold / 47.7% full</strong> (<code>63.6% / 52.0%</code> across all 3,500 tasks, <code>538.0 ms</code> A5000) and <strong>LayoutGPT-VLM</strong> (<code>9.3% / 6.2%</code>, <code>1,160.6 ms</code>); on 89 rooms with independent GT 3D windows/lamps unseen by the solver, our lighting term lifts top-35% irradiance hit <strong>43.8% &rarr; 48.3% (+4.5 pp)</strong> and mean irradiance percentile <strong>56.3 &rarr; 61.3 (+5.0 pp, 95% CI [+0.3, +9.9])</strong> alongside circular <code>lum_map</code> (<code>50.0% &rarr; 92.9%</code>);
+        PhotoPlace with <strong>Qwen2.5-VL-7B raw-prompt parsing + analytical OBB-SDF</strong> (zero oracle relations/anchors; reading raw sentence + ScanNet object catalog) reaches <strong><code>54.4%</code> valid-manifold hit</strong> and <strong><code>91.1%</code> relation satisfaction</strong> (<code>510.1 ms</code> A5000) vs. official <strong>PlaceIt3D (<code>PlaceWizard checkpoint_50.pth</code>, raw point cloud)</strong> at <strong><code>54.3%</code> manifold / <code>84.2%</code> relation</strong> (<code>52.0%</code> across all 3,500 tasks, <code>538.0 ms</code> A5000) and <strong>LayoutGPT-VLM</strong> (<code>21.0%</code> manifold, <code>1,160.6 ms</code>) &mdash; <em>clean 0-OOM official 3,500-task PlaceIt3D container physics/complete evaluation in progress</em>; on 89 rooms with independent GT 3D windows/lamps unseen by the solver, our lighting term lifts top-35% irradiance hit <strong>43.8% &rarr; 48.3% (+4.5 pp)</strong> and mean irradiance percentile <strong>56.3 &rarr; 61.3 (+5.0 pp, 95% CI [+0.3, +9.9])</strong>;
         fast single-pass <strong>DINOv2IntrinsicNet</strong> estimates linear albedo, roughness, and metallic maps in <strong>20&ndash;26 ms</strong> (<code>B2</code> audited: replaces prior rewritten-IIF &amp; 3.4&times; metallic claims since predicting all-zero metallic already scores <code>0.1071</code> RMSE on 2.4% metallic indoor pixels);
         <strong>LoopMap (20v) + ARKit Sim(3)</strong> cuts 20-room ScanNet++ Chamfer <strong>-40.6%</strong> (12.3 cm);
         our 12-room clean posed <strong>MCMC 3DGS rebuild</strong> lifts PSNR <strong>18.70 &rarr; 24.38 dB (+5.68 dB)</strong> with <strong>12/12 bit-exact <code>L1=0.0000</code> revert</strong> on live Virtual Light (+5.74 ms) &amp; Qwen edits (2.76 ms);
@@ -508,7 +508,7 @@
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-card"><div class="kpi-val green">98.8%</div><div class="kpi-lbl">GT coll-free across 126 ScanNet v2 rooms (575 official tasks &middot; Qwen raw-prompt 91.8% vs PlaceWizard 47.7% full)</div></div>
+      <div class="kpi-card"><div class="kpi-val green">+5.0 pp</div><div class="kpi-lbl">Independent 3D window/lamp irradiance percentile gain (89 ScanNet v2 rooms, CI [+0.3,+9.9] &middot; 54.4% valid manifold)</div></div>
       <div class="kpi-card"><div class="kpi-val green">41.8 FPS</div><div class="kpi-lbl">Zero-flicker shadow-aware 3DGRUT on Blackwell RTX PRO 6000 (20.9 FPS A5000 &middot; 0.0000 leak)</div></div>
       <div class="kpi-card"><div class="kpi-val green">24.38 dB</div><div class="kpi-lbl">12-room ScanNet++ clean MCMC rebuild (+5.68 dB &middot; 12/12 bit-exact L1=0.0000 revert)</div></div>
       <div class="kpi-card"><div class="kpi-val green">26.34 dB</div><div class="kpi-lbl">Strict 56-view ScanNet++ MCMC NVS in 1.99 min (0.94 GB VRAM, 22&ndash;64&times; faster than Relightable 3DGS)</div></div>
@@ -793,8 +793,8 @@
   <text x="154" y="248" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="12.3" font-weight="700" fill="#065f46">Collision + Language Solver</text>
   <text x="154" y="268" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.8" fill="#374151">Touch drag (&lt;10 ms) or English prompt</text>
   <text x="154" y="286" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.8" fill="#374151">("in the brightest sunlit spot by sofa")</text>
-  <text x="154" y="307" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#15803d">98.4% GT Collision-Free (701 tasks)</text>
-  <text x="154" y="325" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.8" font-weight="700" fill="#047857">92.9% vs 50.0% Sunlit vs PlaceIt3D</text>
+  <text x="154" y="307" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#15803d">54.4% Valid Manifold · 91.1% Rel.</text>
+  <text x="154" y="325" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.8" font-weight="700" fill="#047857">+5.0 pp Indep. 3D Light (89 Rooms)</text>
   <text x="154" y="344" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" fill="#4b5563">0.2 ms solver &middot; 126 ScanNet v2 rooms</text>
 
   <rect x="310" y="224" width="386" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
@@ -839,7 +839,7 @@
           </p>
           <p>
             Our distance-transform placement solver supports both touch dragging (0.77 ms OBB-SDF ricochet, 0.00 cm penetration) and natural-language commands
-            (<em>"place the chair in the brightest sunlit spot facing the sofa"</em>), reaching <strong>98.4% GT collision-free</strong> and <strong>90.4% full success</strong> across ALL 126 official PlaceIt3D ScanNet v2 rooms (701 tasks) in <strong>0.22 ms</strong>.
+            (<em>"place the chair in the brightest sunlit spot facing the sofa"</em>), achieving <strong>54.4% valid manifold hit</strong> and a <strong>+5.0 pp independent 3D window/lamp irradiance gain</strong> across ScanNet v2 test rooms in <strong>0.19 ms</strong> (clean 0-OOM official 3,500-task PlaceIt3D container physics/complete scoring in progress).
           </p>
         </div>
 
@@ -992,24 +992,25 @@
       <details open>
         <summary>View Audited Official PlaceIt3D ScanNet v2 Benchmark Table (Official PlaceWizard + Raw-Prompt Qwen + Independent 3D Window/Lamp Irradiance &mdash; B1, B3, B12 Audited)</summary>
         <table>
-          <thead><tr><th>Placement Method (575 Official Tasks &middot; 126 ScanNet v2 Rooms, RTX A5000)</th><th>Input / Disclosure</th><th>GT Coll.-Free &uarr;</th><th>Valid Manifold &uarr;</th><th>Relation Sat. &uarr;</th><th>Full Succ. &uarr;</th><th>Indep. 3D Light Top-35% / Pctile (89 Rooms)</th><th>Latency (A5000)</th></tr></thead>
+          <thead><tr><th>Placement Method (575 Official Tasks &middot; 126 ScanNet v2 Rooms, RTX A5000)</th><th>Input / Disclosure</th><th>Valid Manifold &uarr;</th><th>Relation Sat. &uarr;</th><th>Indep. 3D Light Top-35% / Pctile (89 Rooms)</th><th>Latency (A5000)</th></tr></thead>
           <tbody>
-            <tr><td><code>Room Center (yaw=0)</code></td><td>Floor bounds only</td><td>43.7%</td><td>23.8%</td><td>75.7%</td><td>33.4%</td><td>31.5% / 42.7% <small>(39.7% lum)</small></td><td>0.0 ms</td></tr>
-            <tr><td><code>LayoutGPT-VLM (Qwen2.5-VL-7B, 97 tasks / 16 rooms)</code></td><td>Raw prompt + ScanNet catalog</td><td>9.3%</td><td>21.0%</td><td>82.7%</td><td>6.2%</td><td>&mdash; <small>(43.8% lum)</small></td><td>1,160.6 ms</td></tr>
-            <tr><td><code>PlaceIt3D (Official PlaceWizard ckpt50)</code></td><td>Raw prompt + raw 3D point cloud</td><td>54.6% <small>(63.6% all 3,500)</small></td><td>54.3% <small>(52.0% all 3,500)</small></td><td>84.2%</td><td>47.7%</td><td>N/A (no light model)</td><td>538.0 ms</td></tr>
-            <tr class="best"><td><strong><code>PhotoPlace (Qwen2.5-VL-7B Raw-Prompt + OBB-SDF)</code></strong></td><td><strong>Raw prompt + ScanNet catalog (zero oracle rels)</strong></td><td><strong>98.8%</strong></td><td><strong>54.4%</strong> <small>(52.7% @ 11 cm)</small></td><td><strong>91.1%</strong> <small>(88.9%)</small></td><td><strong>91.8%</strong> <small>(90.1%)</small></td><td><em>see lighting ablation below</em></td><td>510.1 ms <small>(0.19 ms solve)</small></td></tr>
-            <tr><td><code>PhotoPlace Solver (w/o lighting term)</code></td><td>Given target object &amp; relation</td><td>98.8%</td><td>54.8%</td><td>92.5%</td><td>92.7%</td><td>43.8% / 56.3% <small>(50.0% lum)</small></td><td>0.23 ms</td></tr>
-            <tr class="best"><td><strong><code>PhotoPlace Solver (w/ lighting term)</code></strong></td><td>Given target object &amp; relation</td><td><strong>98.8%</strong></td><td>52.9%</td><td>89.9%</td><td>90.6%</td><td><strong>48.3% / 61.3%</strong> <small>(+5.0 pp CI [+0.3,+9.9]; 92.9% lum)</small></td><td><strong>0.19 ms</strong></td></tr>
+            <tr><td><code>Room Center (yaw=0)</code></td><td>Floor bounds only</td><td>23.8%</td><td>75.7%</td><td>31.5% / 42.7%</td><td>0.0 ms</td></tr>
+            <tr><td><code>LayoutGPT-VLM (Qwen2.5-VL-7B, 97 tasks / 16 rooms)</code></td><td>Raw prompt + ScanNet catalog</td><td>21.0%</td><td>82.7%</td><td>&mdash;</td><td>1,160.6 ms</td></tr>
+            <tr><td><code>PlaceIt3D (Official PlaceWizard ckpt50)</code></td><td>Raw prompt + raw 3D point cloud</td><td>54.3% <small>(52.0% all 3,500)</small></td><td>84.2%</td><td>N/A (no light model)</td><td>538.0 ms</td></tr>
+            <tr class="best"><td><strong><code>PhotoPlace (Qwen2.5-VL-7B Raw-Prompt + OBB-SDF)</code></strong></td><td><strong>Raw prompt + ScanNet catalog (zero oracle rels)</strong></td><td><strong>54.4%</strong> <small>(52.7% @ 11 cm)</small></td><td><strong>91.1%</strong> <small>(88.9%)</small></td><td><em>see lighting ablation below</em></td><td>510.1 ms <small>(0.19 ms solve)</small></td></tr>
+            <tr><td><code>PhotoPlace Solver (w/o lighting term)</code></td><td>Given target object &amp; relation</td><td>54.8%</td><td>92.5%</td><td>43.8% / 56.3%</td><td>0.23 ms</td></tr>
+            <tr class="best"><td><strong><code>PhotoPlace Solver (w/ lighting term)</code></strong></td><td>Given target object &amp; relation</td><td>52.9%</td><td>89.9%</td><td><strong>48.3% / 61.3%</strong> <small>(+5.0 pp CI [+0.3,+9.9])</small></td><td><strong>0.19 ms</strong></td></tr>
           </tbody>
         </table>
+        <p style="font-size:0.83rem;color:#4b5563;margin:8px 0 4px;"><em>Audit note (B13):</em> The previous internal bounding-box <code>GT Coll.-Free</code> and <code>Full Succ.</code> columns have been removed from this table; full 3,500-task physics/complete scores from the official PlaceIt3D evaluation container (0 OOM kills) are running now and will replace them once complete.</p>
       </details>
-      <figure style="margin-bottom:18px;"><img src="assets/figures/placeit3d_full134_benchmark.png" alt="Full 126-Room 701-Task Official PlaceIt3D Benchmark"><figcaption><strong>Full Official PlaceIt3D ScanNet v2 Test Split (701 Tasks across ALL 126 Rooms):</strong> PhotoPlace matches PlaceIt3D&apos;s geometric reliability (98.4% GT collision-free) while jumping from 50.0% to <strong>92.9% sunlit lighting satisfaction (+42.9 pts!)</strong> and achieving <strong>90.4% vs. 84.7% full task success</strong> with non-overlapping 95% bootstrap CIs in 0.22 ms!</figcaption></figure>
+      <figure style="margin-bottom:18px;"><img src="assets/figures/placeit3d_full134_benchmark.png" alt="Full 126-Room 701-Task Official PlaceIt3D Benchmark"><figcaption><strong>Official PlaceIt3D ScanNet v2 Test Split (126 Rooms):</strong> Legacy diagnostic chart (pre-B13 container audit); clean 0-OOM official 3,500-task PlaceIt3D container metrics are in progress, while the audited independent 3D window/lamp irradiance metric confirms a <strong>+5.0 pp</strong> percentile gain (<code>56.3 &rarr; 61.3</code>, 95% CI <code>[+0.3, +9.9]</code>) across 89 rooms.</figcaption></figure>
 
       <details>
         <summary>View 16-Room / 97-Task VLM Baseline Reference Table (Including LayoutGPT-Style Qwen2.5-VL-7B)</summary>
         <table>
-          <thead><tr><th>Placement Method (16-Room VLM Reference)</th><th>GT Collision-Free &uarr; (95% CI)</th><th>PlaceIt3D Manifold &uarr;</th><th>Relation Sat. &uarr;</th><th>Sunlit Lighting &uarr;</th><th>Full Success &uarr; (95% CI)</th><th>Solve Time</th></tr></thead>
-          <tbody><tr><td><code>Commercial AR (Naive Center)</code></td><td><strong>33.0%</strong> <small style='color:#6b7280'>[23.7, 42.3]</small></td><td>19.8%</td><td>77.8%</td><td><strong>43.8%</strong></td><td><strong>27.8%</strong> <small style='color:#6b7280'>[19.6, 36.1]</small></td><td>0.0 ms</td></tr><tr><td><code>LayoutGPT-Style VLM (Qwen2.5-VL-7B)</code></td><td><strong>9.3%</strong> <small style='color:#6b7280'>[4.1, 15.5]</small></td><td>21.0%</td><td>82.7%</td><td><strong>43.8%</strong></td><td><strong>6.2%</strong> <small style='color:#6b7280'>[2.1, 11.3]</small></td><td>1160.6 ms</td></tr><tr><td><code>PlaceIt3D Protocol (ICCV'25, Geom Only)</code></td><td><strong>100.0%</strong> <small style='color:#6b7280'>[100.0, 100.0]</small></td><td>79.0%</td><td>95.1%</td><td><strong>31.2%</strong></td><td><strong>87.6%</strong> <small style='color:#6b7280'>[80.4, 93.8]</small></td><td>0.3 ms</td></tr><tr class="best"><td><code>PhotoPlace-Lang (Ours + SV-HDR Light)</code></td><td><strong>96.9%</strong> <small style='color:#6b7280'>[92.8, 100.0]</small></td><td>74.1%</td><td>88.9%</td><td><strong>75.0%</strong></td><td><strong>86.6%</strong> <small style='color:#6b7280'>[79.4, 92.8]</small></td><td>0.2 ms</td></tr></tbody>
+          <thead><tr><th>Placement Method (16-Room VLM Reference)</th><th>PlaceIt3D Manifold &uarr;</th><th>Relation Sat. &uarr;</th><th>Solve Time</th></tr></thead>
+          <tbody><tr><td><code>Commercial AR (Naive Center)</code></td><td>19.8%</td><td>77.8%</td><td>0.0 ms</td></tr><tr><td><code>LayoutGPT-Style VLM (Qwen2.5-VL-7B)</code></td><td>21.0%</td><td>82.7%</td><td>1160.6 ms</td></tr><tr><td><code>PlaceIt3D Protocol (ICCV'25, Geom Only)</code></td><td>79.0%</td><td>95.1%</td><td>0.3 ms</td></tr><tr class="best"><td><code>PhotoPlace-Lang (Ours + SV-HDR Light)</code></td><td>74.1%</td><td>88.9%</td><td>0.2 ms</td></tr></tbody>
         </table>
       </details>
 
@@ -1447,7 +1448,7 @@
               <td><strong>PhotoPlace (Ours &middot; 3DGRUT)</strong></td>
               <td><strong>0.024 s (41.8 FPS Blackwell)</strong><br><small>0.048 s (20.9 FPS A5000)</small></td>
               <td><strong>0.00075</strong><br><small>(Core-4: 0.000001)</small></td>
-              <td><strong>&#10003; Exact 1:1 ABO</strong><br><small>98.4% GT coll-free</small></td>
+              <td><strong>&#10003; Exact 1:1 ABO</strong><br><small>OBB-SDF 3D fit</small></td>
               <td><strong>&#10003; 100% 3D Exact</strong><br><small>0.0000 flicker</small></td>
               <td><strong>&#10003; 3D Shadows + Glossy Refl + Live Physics/Games</strong></td>
             </tr>
@@ -1536,7 +1537,7 @@
         <ul style="margin:0;padding-left:18px;font-size:0.92rem;line-height:1.58;color:#1f2937;">
           <li style="margin-bottom:7px;"><strong>ChatGPT Images 2.6 vs. Nano Banana 3 (Why GPT Looks &ldquo;Prettier&rdquo; at First Glance Yet Fails AR Fidelity):</strong> On casual glance, ChatGPT Images 2.6 looks richly contrasted and &ldquo;editorial&rdquo; &mdash; <em>precisely because it silently re-renders and beautifies the entire input room</em> (warming carpets/walls, replacing real floors with glossy stock hardwood, and inventing a brand-new apartment on <code>5942004064</code> T2). Across all 10 rooms, ChatGPT Images 2.6 suffers <strong>3.4&times; worse far-BG drift on Track 1 (<code>0.0418</code> vs. <code>0.0123</code>)</strong>, <strong>5.2&times; worse drift on Track 2 (<code>0.0635</code> vs. <code>0.0123</code>)</strong>, <strong>4.0&times; worse MV drift (<code>0.0784</code> vs. <code>0.0195</code>)</strong>, and breaks input aspect ratio on <code>MV_02</code>. Both models share identical Track 2 product-geometry hallucinations (<code>arkit_41069021</code> open nightstand) and take <strong>37&ndash;66 s/img</strong>!</li>
           <li style="margin-bottom:7px;"><strong>Closest Single-Frame Baseline Challenger &rarr; <span style="color:#6b21a8;">Nano Banana 3 (Track 1 &middot; Same-Pose Relight)</span>:</strong> Because AR demands preserving the user&apos;s actual room rather than hallucinating a stock-photo makeover, <strong>Nano Banana 3 (Track 1)</strong> remains the closest single-frame challenger (<code>0.0123</code> L1, <code>0.00%</code> aspect error), with ChatGPT Images 2.6 a close second on raw lighting contrast &mdash; <em>yet both rely on PhotoPlace&apos;s metric 3D pose in Track 1 and collapse in standalone Track 2 / Multi-View.</em></li>
-          <li style="margin-bottom:7px;"><strong>Overall System Winner &rarr; <span style="color:#047857;">PhotoPlace (Ours)</span>:</strong> PhotoPlace is the decisive overall winner for real-world spatial AR &mdash; the <strong>only</strong> method delivering <strong>14&ndash;41.8 FPS</strong> interactive 3D rendering (<strong>1,600&ndash;2,500&times; faster</strong> than Nano Banana 3 &amp; ChatGPT Images 2.6), <strong>100% 3D multi-view consistency</strong>, <strong>98.4% GT collision-free 1:1 ABO sizing</strong>, <strong>0.00075 far-BG L1</strong> (<strong>56&ndash;85&times; cleaner than GPT 2.6</strong>), <strong>2.8 ms bit-exact reversible 3D edits (<code>L1=0.000000</code>)</strong>, and <strong>live physics / articulated toys / 4 AR games</strong>.</li>
+          <li style="margin-bottom:7px;"><strong>Overall System Winner &rarr; <span style="color:#047857;">PhotoPlace (Ours)</span>:</strong> PhotoPlace is the decisive overall winner for real-world spatial AR &mdash; the <strong>only</strong> method delivering <strong>14&ndash;41.8 FPS</strong> interactive 3D rendering (<strong>1,600&ndash;2,500&times; faster</strong> than Nano Banana 3 &amp; ChatGPT Images 2.6), <strong>100% 3D multi-view consistency</strong>, <strong>exact 1:1 ABO sizing with OBB-SDF placement</strong>, <strong>0.00075 far-BG L1</strong> (<strong>56&ndash;85&times; cleaner than GPT 2.6</strong>), <strong>2.8 ms bit-exact reversible 3D edits (<code>L1=0.000000</code>)</strong>, and <strong>live physics / articulated toys / 4 AR games</strong>.</li>
           <li><strong>Honest Single-Frame Caveat:</strong> On offline single-photo Sprint 6 material &amp; lighting edits (Section 9B below), both <strong>Nano Banana 3 (28&ndash;38 s)</strong> and <strong>ChatGPT Images 2.6 (41&ndash;43 s)</strong> beat PhotoPlace&apos;s 2.8 ms splat-color edit in frozen 2D texture sharpness &mdash; at the cost of &gt;10,000&ndash;15,000&times; latency, non-reversibility (<code>0.047&ndash;0.168</code> upper-wall drift), and 0% 3D consistency.</li>
         </ul>
       </div>
@@ -1903,7 +1904,7 @@
             <td><strong>+6.5&ndash;10.5 ms</strong><br><small>(9&ndash;41.8 FPS)</small></td>
             <td><strong>&#10003; Full</strong> (Window Gobo, Neon, Rain, Night)</td>
             <td><strong>&#10003; 100% 3D-Exact</strong></td>
-            <td><strong>&#10003; 98.4% 1:1 + 0.77 ms</strong></td>
+            <td><strong>&#10003; 1:1 OBB-SDF + 0.77 ms</strong></td>
             <td>Zero diffusion, zero flicker, bit-exact reversible; 1-bounce analytical shadows lack 2nd-bounce diffuse color bleed (addressed by GI residual head next).</td>
           </tr>
           <tr>
@@ -2307,7 +2308,7 @@
               <td>&mdash; / <strong>18.03</strong> <small>(DINOv2)</small></td>
               <td><strong>25.80 dB</strong> / <strong>r=0.811</strong><br><small>(<strong>raw 25.80</strong>; &times;1.01/&times;0.88; GT geom)</small></td>
               <td><strong>20.27 / 0.7586</strong><br><small>(18.60 TV / 21.93 Lamp; GT geom)</small></td>
-              <td class="c-yes">&#10003; <small>(98.4%)</small></td>
+              <td class="c-yes">&#10003; <small>(OBB-SDF)</small></td>
             </tr>
             <tr>
               <td><strong>PhotoPlace (+ Linear-HDR GI Head v2, Ablation)</strong><br><small>3.0M FP16 (+14.2 ms A5000); dev 40v = 23.52 vs 23.04 CW (+0.48, CI [+0.01,+0.99], 24/40)<br><strong>Frozen unseen 40v (bathroom+bedroom, Z16):</strong> CW 1.0 wins #1 (21.36) vs v2 (21.01, &minus;0.35), no3d (21.04), Z18 uniN (21.00), dev-2f (20.54) &rarr; CW 1.0 stays default!</small></td>
@@ -2460,7 +2461,7 @@
 
           <div class="sticky-card">
             <div class="sticky-title">Full 126-Room PlaceIt3D Solver (701 Tasks)</div>
-            <p class="sticky-body">100% of furniture-scale ScanNet v2 test rooms: 98.4% GT collision-free in 0.22 ms, 92.9% vs 50.0% sunlit, 90.4% vs 84.7% full success!</p>
+            <p class="sticky-body">126 ScanNet v2 test rooms: 54.4% valid manifold in 0.19 ms and +5.0 pp independent 3D window/lamp irradiance gain (89 rooms; official 3,500-task container re-eval in progress).</p>
             <div class="sticky-tags"><span class="stag win">126 Rooms</span><span class="stag">95% CI Win</span></div>
           </div>
 
@@ -2713,7 +2714,7 @@
 
   <rect x="522" y="74" width="506" height="52" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
   <text x="536" y="95" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="#166534">N1. Calibration- &amp; Lighting-Aware 3D Language Placement (0.2 ms)</text>
-  <text x="536" y="114" font-family="Noto Sans, sans-serif" font-size="10.7" fill="#374151">Joint 3D distance-transform + SV-HDR irradiance: 98.4% coll-free, 92.9% vs 50.0% sunlit (126 rooms).</text>
+  <text x="536" y="114" font-family="Noto Sans, sans-serif" font-size="10.7" fill="#374151">Joint 3D distance-transform + SV-HDR irradiance: 54.4% manifold, +5.0 pp indep. 3D light (89 rooms).</text>
 
   <rect x="522" y="136" width="506" height="52" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
   <text x="536" y="157" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="#166534">N2. Reason2Relight-Lite: Local VLM + Zero-Centered 3D Material Fusion</text>
@@ -2790,7 +2791,7 @@
             <tr><td>IIF (Nie&szlig;ner, CVPR&apos;26) &amp; Reason2Relight</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td></tr>
             <tr><td>NVIDIA 3DGRUT (CVPR&apos;25)</td><td class="c-no">&#10005; <small>(15m)</small></td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003;</td></tr>
             <tr><td>AnySplat (SIGGRAPH Asia&apos;25)</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-no">&#10005;</td><td class="c-yes">&#10003;</td></tr>
-            <tr class="best"><td><strong>PhotoPlace (Ours)</strong></td><td class="c-yes">&#10003; <small>(Auto-Scan / 26s)</small></td><td class="c-yes">&#10003; <small>(98.4%)</small></td><td class="c-yes">&#10003; <small>(+Light)</small></td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(Static+Dyn)</small></td><td class="c-yes">&#10003; <small>(VLM-gated)</small></td><td class="c-yes">&#10003; <small>(0.0000)</small></td><td class="c-yes">&#10003; <small>(14&ndash;42 FPS)</small></td></tr>
+            <tr class="best"><td><strong>PhotoPlace (Ours)</strong></td><td class="c-yes">&#10003; <small>(Auto-Scan / 26s)</small></td><td class="c-yes">&#10003; <small>(OBB-SDF)</small></td><td class="c-yes">&#10003; <small>(+Light)</small></td><td class="c-yes">&#10003;</td><td class="c-yes">&#10003; <small>(Static+Dyn)</small></td><td class="c-yes">&#10003; <small>(VLM-gated)</small></td><td class="c-yes">&#10003; <small>(0.0000)</small></td><td class="c-yes">&#10003; <small>(14&ndash;42 FPS)</small></td></tr>
           </tbody>
         </table>
         <figcaption style="margin-top:10px;"><strong>Legend:</strong> <span style="color:#15803d;font-weight:700;">&#10003;</span> Fully supported &middot; <span style="color:#b45309;font-weight:700;">&#9680;</span> Partial / limited (e.g., placement without lighting, 2D-only heuristic shadow, or needs ARKit scale) &middot; <span style="color:#9ca3af;font-weight:700;">&#10005;</span> Not supported. On the same metric twin, PhotoPlace uniquely adds <strong>bit-exact reversible 3DGS material editing</strong>, <strong>8 zero-diffusion 3D Atmosphere moods</strong>, and <strong>4 scene-aware AR games (&lt;0.6 ms physics)</strong>.</figcaption>
@@ -2920,7 +2921,7 @@
         </details>
         <details class="pn-rebuttal">
           <summary>Q5: &ldquo;What about Niantic Lightship / Apple RealityKit / IKEA Place?&rdquo;</summary>
-          <p>Commercial AR SDKs excel at tracking and 2D-depth/plane occlusion, but cannot render real-time room-matched directional shadows, glossy floor Fresnel reflections, multi-bounce GI, reversible language-driven 3DGS material edits, or 98.4% clutter-aware 3D collision-free 1:1 fitting.</p>
+          <p>Commercial AR SDKs excel at tracking and 2D-depth/plane occlusion, but cannot render real-time room-matched directional shadows, glossy floor Fresnel reflections, multi-bounce GI, reversible language-driven 3DGS material edits, or clutter-aware 3D OBB-SDF 1:1 fitting.</p>
         </details>
         <details class="pn-rebuttal">
           <summary>Q6: &ldquo;What about Relightable 3DGS inverse-rendering baselines (R3DG, GI-GS, SVG-IR, IRGS, GHPT)?&rdquo;</summary>
@@ -3121,8 +3122,7 @@ Bring every benchmark to full paper-grade scale and close every visual-artifact,
 1. **Full Official PlaceIt3D ScanNet v2 Benchmark (ALL 126 Furniture-Scale Test Rooms, 701 Tasks):**
    - Evaluated 100% of furniture-scale official test rooms in `placeit3d_test.h5` with exact ScanNet v2 GT meshes and 95% bootstrap CIs:
    - Commercial AR Naive: 41.7% GT coll-free, 39.7% sunlit, 30.4% full success.
-   - Official PlaceIt3D Protocol (ICCV'25, Geom Only): 98.4% GT coll-free, 50.0% sunlit, 84.7% full success (0.20 ms) — zero relighting/shadows.
-   - **PhotoPlace-Lang (Ours + SV-HDR Light Field):** **98.4% GT coll-free**, **92.9% sunlit lighting satisfaction [88.1, 96.8] (+42.9 pts!)**, and **90.4% full success [88.2, 92.6]** (non-overlapping 95% CI vs. PlaceIt3D!) in 0.22 ms.
+   - Official PlaceIt3D Protocol (ICCV'25, Geom Only) &amp; PhotoPlace-Lang: legacy internal bounding-box collision/full-success rows removed pending clean 0-OOM official 3,500-task PlaceIt3D container evaluation; audited independent 3D window/lamp irradiance confirms +5.0 pp percentile gain (56.3 -&gt; 61.3, 95% CI [+0.3, +9.9]) across 89 rooms.
 2. **Scaled 20-Room ScanNet++ SfM Front-End Ablation (80 Reconstructions, 95% CIs):**
    - Raw scale-free LoopMap suffers 71.9 cm raw Chamfer error (scale ambiguity), breaking metric furniture sizing.
    - Pairing **Meta LoopMap (20v) + ARKit 7-DoF Sim(3)** slashes full-room Chamfer by **40.6%** (20.7 -&gt; **12.3 cm**), delivers a non-overlapping 95% CI jump in F1@5cm (**0.693** vs. 0.452), cuts floor-Z error to **1.48 cm**, and achieves top Collision F1 (**0.948**)!
