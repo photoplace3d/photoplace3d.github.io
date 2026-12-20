@@ -472,6 +472,7 @@
       <button class="tab-btn" data-tab="methodology" onclick="switchTab('methodology')">Methodology</button>
       <button class="tab-btn" data-tab="data-io" onclick="switchTab('data-io')">Data &amp; Model I/O</button>
       <button class="tab-btn" data-tab="results" onclick="switchTab('results')">Results</button>
+      <button class="tab-btn" data-tab="playroom" onclick="switchTab('playroom')">Playroom</button>
       <button class="tab-btn" data-tab="appendix" onclick="switchTab('appendix')">Design Journey / Appendix</button>
       <button class="tab-btn" data-tab="failures" onclick="switchTab('failures')">Failure Cases</button>
       <button class="tab-btn" data-tab="ideas" onclick="switchTab('ideas')">Scrum Board</button>
@@ -3006,6 +3007,239 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
     </div>
   </div>
 
+  <!-- BEGIN_PLAYROOM_TAB (written by playroom/docs/publish.py) -->
+  <div id="tab-playroom" class="tab-panel">
+    <link rel="stylesheet" href="assets/playroom/playroom.css">
+    <div class="pr">
+
+    <div class="section-block">
+      <h2 class="title">Playroom: how a room becomes a game</h2>
+      <p>
+        The Playroom is a game in the browser. You walk through a room, switch its lamps, pick up and throw what stands in it, repaint floors and walls, and play
+        mini golf or a robot fight between the furniture. There is no server behind it. The browser loads 6 to 10&nbsp;MB per room and computes everything else itself.
+        This page shows how a photographed room gets there. All pictures are made from the rooms&apos; own files, most of them by the game. The game itself is not online yet.
+      </p>
+
+      <figure>
+        <div class="pr-layers" data-pr-layers>
+          <div><img src="assets/playroom/lobby_photo.webp" alt="Photo of the lobby: yellow armchair, chest of drawers, blue sofa"><button type="button"><b>Photo</b><span>one of those the room was made from</span></button></div>
+          <div><img src="assets/playroom/lobby_mesh.webp" loading="lazy" alt="The same view as a net of triangles"><button type="button"><b>Triangles</b><span>397,000 for the room, the things have their own</span></button></div>
+          <div><img src="assets/playroom/lobby_light.webp" loading="lazy" alt="The same view in grey: how much light the photo contains"><button type="button"><b>Light in the photo</b><span>estimated once, then divided out</span></button></div>
+          <div><img src="assets/playroom/lobby_colour.webp" loading="lazy" alt="The same view with evenly lit colours"><button type="button"><b>Surface colour</b><span>what is left without that light</span></button></div>
+          <div><img src="assets/playroom/lobby_solid.webp" loading="lazy" alt="The same view as coloured blocks and large triangles"><button type="button"><b>What stops you</b><span>a simpler copy for the physics</span></button></div>
+          <div><img src="assets/playroom/lobby_violet.webp" loading="lazy" alt="The same view at night in violet light"><button type="button"><b>In the game</b><span>at night, hanging lamps turned violet</span></button></div>
+        </div>
+        <figcaption><strong>One view of the lobby, six layers.</strong> Point at a layer, or tap it, to see all of it. The other five are drawn from the place where the photo was taken.</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-block">
+      <h2 class="title">1. The room</h2>
+      <p>
+        The lobby comes from Meta&apos;s Eyeful Tower data set, which includes a mesh computed from the photos: 1.96&nbsp;million triangles that wear one large picture.
+        In that mesh everything is one piece, down to the cushion that is stuck to the armchair. Three steps turn it into a room you can use.
+      </p>
+      <div class="pr-three">
+        <figure><img src="assets/playroom/scan_marked.webp" loading="lazy" alt="Corner of the lobby with armchairs, cushions, table and plant marked in colours"><figcaption><strong>Mark the loose things.</strong> Two armchairs, three cushions, a side table and a plant. Their places are entered by hand, the outlines are refined in the photos.</figcaption></figure>
+        <figure><img src="assets/playroom/scan_holes.webp" loading="lazy" alt="The same corner without these things, with white gaps in the carpet"><figcaption><strong>Cut them out.</strong> White gaps remain where feet stood on the carpet. No photo shows what is under them.</figcaption></figure>
+        <figure><img src="assets/playroom/scan_closed.webp" loading="lazy" alt="The same corner, empty and closed"><figcaption><strong>Close, level, slim.</strong> Flat patches fill the gaps. The real floor rises by 7&nbsp;cm over the room, so it is made level, or golf balls would roll away.</figcaption></figure>
+      </div>
+      <figure class="pr-gap">
+        <div class="compare-box" data-compare>
+          <img class="base-img" src="assets/playroom/wires_slim.webp" loading="lazy" alt="Edge of the chest of drawers with few triangles">
+          <div class="compare-overlay"><img src="assets/playroom/wires_raw.webp" loading="lazy" alt="Edge of the chest of drawers with very many triangles"></div>
+          <div class="compare-divider"></div><div class="compare-knob">&#8646;</div>
+          <span class="compare-label left">Scan: 1,960,000 triangles</span><span class="compare-label right">Game: 397,000</span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the triangles of the scan and of the game">
+        </div>
+        <figcaption><strong>The same corner of the chest of drawers before and after slimming.</strong> The detail you see in the game comes from one picture of 4096&nbsp;&times;&nbsp;4096 pixels that the triangles wear. Behind hairline gaps lies the colour of the room around them, so they do not show.</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-block">
+      <h2 class="title">2. The things in it</h2>
+      <p>
+        A chair you can throw needs a back and an underside, and the scan has only what a camera saw. <a href="https://github.com/facebookresearch/sam-3d-objects" target="_blank" rel="noopener">SAM&nbsp;3D Objects</a>,
+        a generative model by Meta, makes the whole shape from one photo and an outline. That took 13 to 26 seconds per photo on an RTX&nbsp;A5000.
+      </p>
+      <figure>
+        <ol class="pr-steps">
+          <li><img src="assets/playroom/armchair_photo.webp" loading="lazy" alt="Photo of a yellow armchair with its outline in blue"><p><b>Photo and outline</b> The cushion in front is left out.</p></li>
+          <li><img src="assets/playroom/armchair_front.webp" loading="lazy" alt="Generated armchair from the front"><p><b>Generated shape</b> The backrest behind the cushion is complete.</p></li>
+          <li><img src="assets/playroom/armchair_back.webp" loading="lazy" alt="Generated armchair from behind"><p><b>From behind</b> This side is the model&apos;s guess.</p></li>
+          <li><img src="assets/playroom/armchair_fit.webp" loading="lazy" alt="Grey armchair with blue points of the scan on it"><p><b>Fitted to the scan</b> Half of the scanned points (blue) are closer than 1.4&nbsp;cm.</p></li>
+          <li><img src="assets/playroom/armchair_parts.webp" loading="lazy" alt="Armchair pulled apart into coloured blocks"><p><b>14 solid parts</b> Simple blocks for the physics, here pulled apart.</p></li>
+        </ol>
+        <figcaption><strong>From one photo to a chair you can throw.</strong> Over all things of the four photographed rooms, the median distance to the scan is 0.1 to 2&nbsp;cm, with one exception: a chair in the lounge that got the shape of its twin, at 4.4&nbsp;cm.</figcaption>
+      </figure>
+      <figure class="pr-gap">
+        <img class="pr-bare" src="assets/playroom/explode.webp" loading="lazy" alt="Cut-open living room whose sofa, armchairs, table, cushions and dishes float above their places">
+        <figcaption><strong>The living room taken apart:</strong> one fixed part and 39 loose things. This room and the kitchen were built by artists, so their things were separate from the start and need no generated shapes.</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-block">
+      <h2 class="title">3. The light</h2>
+      <h3 class="subtitle">Light adds up</h3>
+      <p>
+        The light of two lamps is the sum of the light of each. So every lamp is traced once, alone, with white light, and the result is stored at each corner of the mesh.
+        The game adds up the lamps that are on. Switching, dimming or colouring a lamp is then one multiplication, however far its light reaches.
+      </p>
+      <figure>
+        <div class="pr-mixer" data-pr-mixer>
+          <div class="pr-stage"><img src="assets/playroom/mixer_still.webp" alt="Cut-open living room at night with fireplace, floor lamp and fairy lights on"><canvas hidden></canvas></div>
+          <div class="pr-hours" role="radiogroup" aria-label="Time of day"></div>
+          <div class="pr-lamps"></div>
+          <p class="pr-sum" aria-live="polite"></p>
+        </div>
+        <figcaption><strong>Try it.</strong> Each button shows one lamp alone, as the game drew it. The large picture is their sum, computed here in your browser with the game&apos;s formula, including the eye that gets used to bright rooms. The neon sign hangs on the wall that is cut away.</figcaption>
+      </figure>
+
+      <h3 class="subtitle">Where the light of one lamp goes</h3>
+      <p>
+        150,000 points are spread over the surfaces of the room. For each of them, rays test which parts of a lamp it can see, which gives soft shadows. Then the light is passed on
+        three times from surface to surface. One room takes about a minute on four processor cores, and all its lamps together need 0.3 to 0.8&nbsp;MB.
+      </p>
+      <figure>
+        <div class="pr-sumrow">
+          <div><img class="pr-bare" src="assets/playroom/onelamp_direct.webp" loading="lazy" alt="White room, lit only where the floor lamp shines directly, with blue lines from the lamp"><p><b>Straight from the lamp</b> The shade lets most light out above and below.</p></div>
+          <i aria-hidden="true">+</i>
+          <div><img class="pr-bare" src="assets/playroom/onelamp_bounced.webp" loading="lazy" alt="The same room, dimly lit everywhere, with lines that go on from the walls"><p><b>After one to three bounces</b> Walls and floor light the rest of the room.</p></div>
+          <i aria-hidden="true">=</i>
+          <div><img class="pr-bare" src="assets/playroom/onelamp_both.webp" loading="lazy" alt="The same room with both kinds of light"><p><b>What is stored</b> One value per corner of the mesh.</p></div>
+        </div>
+        <figcaption><strong>The floor lamp of the living room, shown on white surfaces.</strong> The blue lines are real paths, 34 of them.</figcaption>
+      </figure>
+
+      <h3 class="subtitle">Taking the old light out of a photo</h3>
+      <p>
+        A photo already contains light. Switch on a second lamp in it, and the first one is still there. So the light at the time of the photo is estimated from where the lamps and
+        windows are, and the photo is divided by it. The result is the colour of the surface, which can then be lit anew.
+      </p>
+      <figure>
+        <div class="pr-sumrow pr-four">
+          <div><img src="assets/playroom/lobby_day.webp" loading="lazy" alt="Lobby as photographed"><p><b>Photo</b> on the mesh</p></div>
+          <i aria-hidden="true">&divide;</i>
+          <div><img src="assets/playroom/lobby_light.webp" loading="lazy" alt="Light in the photo, grey"><p><b>Light</b> in the photo</p></div>
+          <i aria-hidden="true">=</i>
+          <div><img src="assets/playroom/lobby_colour.webp" loading="lazy" alt="Surface colours"><p><b>Colour</b> of the surface</p></div>
+          <i aria-hidden="true">&rarr;</i>
+          <div><img src="assets/playroom/lobby_night.webp" loading="lazy" alt="Lobby at night in pink light"><p><b>New light:</b> pink, and a floor lamp</p></div>
+        </div>
+        <figcaption><strong>The lobby, relit.</strong> The estimate is not perfect: a bright rim above the chest of drawers is left over from the real hanging lamps. The rooms built by artists do not have this problem, because their true colours are known.</figcaption>
+      </figure>
+
+      <h3 class="subtitle">Light for things that move</h3>
+      <p>
+        A chair in your hand has no stored light of its own. It looks it up in a coarse grid: one point every half metre, at six heights, and at each point the light from six directions.
+        There is one such table per lamp, and they add up like everything else. This is the light table of our paper, filled here from the traced lamps.
+      </p>
+      <figure>
+        <div class="pr-swap" data-pr-swap>
+          <img src="assets/playroom/probes_night.webp" loading="lazy" alt="Cut-open living room at night with white balls in the air, warm near the fire and the lamp">
+          <img src="assets/playroom/probes_tv.webp" loading="lazy" alt="The same with blue light from the TV" hidden>
+          <div class="pr-chips"><button type="button" aria-pressed="true">Fireplace and floor lamp</button><button type="button" aria-pressed="false">TV and fairy lights</button></div>
+        </div>
+        <figcaption><strong>The light table of the living room, made visible.</strong> Each white ball hangs at one point of the grid and is lit only by that point. Two of the six heights are shown. Torch, glow balls and contact shadows are computed live.</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-block">
+      <h2 class="title">4. The physics</h2>
+      <p>
+        What you see and what you can bump into are two different shapes. The physics engine, <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>, gets a second, simpler copy of the
+        room and computes 60 steps per second with it.
+      </p>
+      <figure>
+        <div class="compare-box pr-bare" data-compare>
+          <img class="base-img" src="assets/playroom/touch_solid.webp" loading="lazy" alt="Living room as large triangles and coloured blocks">
+          <div class="compare-overlay"><img src="assets/playroom/touch_seen.webp" loading="lazy" alt="Living room as you see it"></div>
+          <div class="compare-divider"></div><div class="compare-knob">&#8646;</div>
+          <span class="compare-label left">What you see</span><span class="compare-label right">What stops you</span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare what you see with what stops you">
+        </div>
+        <figcaption><strong>The living room twice.</strong> The fixed part has 36,000 triangles instead of 238,540, and 99% of the surface you see is less than 1&nbsp;mm away from it. The 39 loose things consist of 101 solid blocks, one colour each.</figcaption>
+      </figure>
+
+      <h3 class="subtitle">Why a chair does not go through the table</h3>
+      <p>
+        In every step, all parts of the thing in your hand are moved along their way as a test, and they stop 4&nbsp;mm before anything solid. If something is between the chair and your hand,
+        a short search looks for the way out over the floor, around table legs if need be. The chair is pulled out along it and lifted as soon as the air above it is free.
+      </p>
+      <figure>
+        <div class="pr-two">
+          <div><img class="pr-bare" src="assets/playroom/chair_before.webp" loading="lazy" alt="Chair that moves straight up through a table top, drawn in red"><p><b class="pr-bad">Before</b> Straight to the hand, and through the table top.</p></div>
+          <div><img class="pr-bare" src="assets/playroom/chair_after.webp" loading="lazy" alt="Chair that is pulled out from under the table and then lifted, drawn in blue"><p><b class="pr-good">Now</b> Pulled out 45&nbsp;cm, then lifted. The line is a recording from the game.</p></div>
+        </div>
+        <figcaption><strong>Taking a chair from under the kitchen table.</strong> As a test, every loose thing in all six rooms was picked up, most of them from two sides: 259 times. In 257 cases no part entered a surface. The other two are a fan in the office that stands wedged between a wall, a coat and a bag.</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-block">
+      <h2 class="title">5. The games</h2>
+      <div class="pr-two pr-top">
+        <figure>
+          <div class="pr-golf" data-pr-golf><img src="assets/playroom/golf_plan.webp" loading="lazy" alt="The kitchen from above"><canvas></canvas><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <div class="pr-chips" data-pr-holes></div>
+          <figcaption><strong>Mini golf finds its own course.</strong> The kitchen from above. The colour shows how far the ball has to travel from the tee, around tables and legs. Nine holes of different length are chosen from such maps, on whatever floor is free. The ball is a body like any other, so it also bounces off a chair that you moved.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/playroom/fight.webp" loading="lazy" alt="Two robots in a boxing ring in the living room">
+          <svg class="pr-net" viewBox="0 0 520 190" role="img" aria-label="26 numbers go through two layers of 64 cells and become a direction and one of six moves">
+            <g fill="#f1f5f9" stroke="#cbd5e1"><rect x="1" y="8" width="168" height="38" rx="9"/><rect x="1" y="52" width="168" height="38" rx="9"/><rect x="1" y="96" width="168" height="38" rx="9"/><rect x="1" y="140" width="168" height="38" rx="9"/><rect x="351" y="30" width="168" height="38" rx="9"/><rect x="351" y="92" width="168" height="66" rx="9"/></g>
+            <g stroke="#93b4f5" stroke-width="1.1" id="pr-net-lines"></g>
+            <g fill="#2563eb" id="pr-net-cells"></g>
+            <g font-size="12.5" font-weight="700" fill="#1f2937"><text x="12" y="25">Own state</text><text x="12" y="69">Opponent</text><text x="12" y="113">Where and how fast</text><text x="12" y="157">Ropes and floor</text><text x="362" y="47">Direction</text><text x="362" y="109">One of six moves</text></g>
+            <g font-size="11.5" fill="#6b7280"><text x="12" y="39">strength, energy ... (7)</text><text x="12" y="83">strength, guard ... (7)</text><text x="12" y="127">distance, speeds (4)</text><text x="12" y="171">distances, grip (8)</text><text x="362" y="61">forward, sideways</text><text x="362" y="125">walk, punch, kick,</text><text x="362" y="140">block, jump, power punch</text><text x="209" y="186">64</text><text x="289" y="186">64</text></g>
+          </svg>
+          <figcaption><strong>The boxers are trained networks.</strong> Rookie, Boxer and Champion are three small networks from the phone app, trained by playing against each other (PPO). Each decides 4 to 12 times a second from 26 numbers. All three together are 77&nbsp;KB.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="title">6. Numbers</h2>
+      <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Room</th><th>Made from</th><th>Triangles</th><th>Loose things</th><th>Solid blocks</th><th>Lamps</th><th>Download</th><th>FPS, walking</th><th>FPS, night, all lamps</th></tr></thead>
+        <tbody>
+          <tr><td>Lobby</td><td>photos (Eyeful Tower)</td><td>397,488</td><td>7</td><td>48</td><td>6</td><td>9.7 MB</td><td>1010</td><td>323</td></tr>
+          <tr><td>Kitchen</td><td>artist&apos;s model</td><td>227,544</td><td>42</td><td>149</td><td>6</td><td>8.2 MB</td><td>1442</td><td>530</td></tr>
+          <tr><td>Living room</td><td>artist&apos;s model</td><td>238,540</td><td>39</td><td>101</td><td>6</td><td>8.9 MB</td><td>1610</td><td>464</td></tr>
+          <tr><td>Lounge</td><td>laser scan and photos (ScanNet++)</td><td>394,926</td><td>20</td><td>119</td><td>9</td><td>9.6 MB</td><td>936</td><td>305</td></tr>
+          <tr><td>Seminar room</td><td>laser scan and photos (ScanNet++)</td><td>218,360</td><td>16</td><td>170</td><td>6</td><td>6.3 MB</td><td>741</td><td>416</td></tr>
+          <tr><td>Office</td><td>laser scan and photos (ScanNet++)</td><td>211,145</td><td>12</td><td>103</td><td>6</td><td>6.2 MB</td><td>914</td><td>397</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pr-note">FPS = pictures per second at 1920&nbsp;&times;&nbsp;1080 on one RTX&nbsp;A5000, WebGL&nbsp;2, four processor cores, without a limit, 19&nbsp;December 2026. Laptops and phones were not measured.</p>
+      <div class="pr-two pr-top pr-gap">
+        <div class="card"><h3 class="subtitle" style="margin-top:0">What is real</h3><ul>
+          <li>In the four photographed rooms, the shape and the colours of the room.</li>
+          <li>The places of their loose things, and the sides of them that a photo shows.</li>
+          <li>The hanging lamps in the lobby and the ceiling lights in the other photographed rooms.</li></ul>
+          <h3 class="subtitle">What was added</h3><ul>
+          <li>Backs and undersides of loose things in the photographed rooms (generated).</li>
+          <li>Kitchen and living room (built by artists).</li>
+          <li>Fairy lights, neon signs, some floor and table lamps, and the furniture you can bring in.</li></ul></div>
+        <div class="card"><h3 class="subtitle" style="margin-top:0">What it cannot do</h3><ul>
+          <li>Loose things cast no shadow in the light of the lamps. They have only a soft contact shadow below them.</li>
+          <li>If you move a thing, the stored light on walls and floor stays as it was.</li>
+          <li>Light in old photos is estimated. Where the estimate is off, a faint trace of it remains.</li>
+          <li>Glass is hard to scan. The glass booth in the lobby looks broken up.</li>
+          <li>The pictures are made for play. They are not the renderer of the paper, and no result of the paper comes from them.</li></ul></div>
+      </div>
+      <p class="pr-note">
+        <strong>Sources.</strong> Lobby: &ldquo;seating_area&rdquo; from <a href="https://github.com/facebookresearch/EyefulTower" target="_blank" rel="noopener">Eyeful Tower</a> by Meta (MIT licence; Xu et al., VR-NeRF, SIGGRAPH Asia 2023).
+        Kitchen: &ldquo;Country Kitchen&rdquo; by Jay-Artist, living room: &ldquo;The Grey &amp; White Room&rdquo; by Wig42, both CC&nbsp;BY&nbsp;3.0, prepared by <a href="https://benedikt-bitterli.me/resources/" target="_blank" rel="noopener">Benedikt Bitterli</a>, changed here (loose things separated, lamps added, light computed anew).
+        Robot: Tom&aacute;s Laulh&eacute;, CC0. The pictures on this page show only these three rooms.
+      </p>
+    </div>
+
+    </div>
+    <script src="assets/playroom/playroom.js" defer></script>
+  </div>
+  <!-- END_PLAYROOM_TAB -->
 </main>
 
 <footer>
