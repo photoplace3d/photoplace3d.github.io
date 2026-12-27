@@ -107,3 +107,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pr * { transition: none !important; }
 }
+
+/* two pictures that belong together, side by side */
+.pr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pr-pair img { width: 100%; border: 0; border-radius: 10px; }

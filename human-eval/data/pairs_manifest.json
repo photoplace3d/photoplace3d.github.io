@@ -2,10 +2,10 @@
   "study_version": "photoplace_2afc_v1",
   "generated_at": "2026-12-09T07:46:45.682098+00:00",
   "counts": {
-    "total_pairs": 109,
-    "static_image_pairs": 102,
+    "total_pairs": 85,
+    "static_image_pairs": 80,
     "sync_video_pairs": 5,
-    "attention_checks": 2
+    "attention_checks": 0
   },
   "baselines_included": [
     "claude_opus_5_5_agent",
@@ -154,160 +154,6 @@
       "baseline_src": "media/static/scene0084_00_claude_opus_5_5_agent.png",
       "empty_ref_src": "media/static/scene0084_00_empty.png",
       "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_placeit3d_unlit",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "placeit3d_unlit",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_placeit3d_unlit.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_pure_3dgrut",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "pure_3dgrut",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_pure_3dgrut.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_pixlrelight",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "pixlrelight",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_pixlrelight.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_sdxl_inpaint",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "sdxl_inpaint",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_sdxl_inpaint.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_qwen_image_edit_20b",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "qwen_image_edit_20b",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_qwen_image_edit_20b.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_claude_opus_5_5_agent",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "claude_opus_5_5_agent",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_claude_opus_5_5_agent.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_placeit3d_unlit",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "placeit3d_unlit",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_placeit3d_unlit.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_pure_3dgrut",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "pure_3dgrut",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_pure_3dgrut.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_pixlrelight",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "pixlrelight",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_pixlrelight.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_sdxl_inpaint",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "sdxl_inpaint",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_sdxl_inpaint.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_qwen_image_edit_20b",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "qwen_image_edit_20b",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_qwen_image_edit_20b.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_claude_opus_5_5_agent",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "claude_opus_5_5_agent",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_claude_opus_5_5_agent.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "attn_07ff1c45bb_vs_naive_ar",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (ScanNet++ \u00b7 Grey Carpet)",
-      "media_type": "image",
-      "baseline_key": "naive_ar_attention",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_naive_ar_attn.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": true
-    },
-    {
-      "pair_id": "attn_9071e139d9_vs_naive_ar",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (ScanNet++ \u00b7 Satin Hardwood)",
-      "media_type": "image",
-      "baseline_key": "naive_ar_attention",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_naive_ar_attn.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": true
     },
     {
       "pair_id": "still_acd69a1746_armchair_vs_placeit3d_unlit",
@@ -563,28 +409,6 @@
       "is_attention_check": false
     },
     {
-      "pair_id": "still_07ff1c45bb_vs_codex_gpt61_sol_agent",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (Grey Matte Carpet) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "codex_gpt61_sol_agent",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_codex_gpt61_sol_agent.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_codex_gpt61_sol_agent",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (Satin Hardwood) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "codex_gpt61_sol_agent",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_codex_gpt61_sol_agent.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
       "pair_id": "still_s12_acd69a1746_vs_qwen_image_edit_20b",
       "scene_id": "acd69a1746",
       "scene_label": "Office Studio (Grey Carpet \u00b7 Oak End Table) (ScanNet++)",
@@ -805,28 +629,6 @@
       "is_attention_check": false
     },
     {
-      "pair_id": "still_07ff1c45bb_vs_nano_banana_3_relight",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (Grey Matte Carpet) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "nano_banana_3_relight",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_nano_banana_3_relight.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_nano_banana_3_relight",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (Satin Hardwood) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "nano_banana_3_relight",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_nano_banana_3_relight.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
       "pair_id": "still_s12_acd69a1746_vs_nano_banana_3_relight",
       "scene_id": "acd69a1746",
       "scene_label": "Office Studio (Grey Carpet \u00b7 Oak End Table) (ScanNet++)",
@@ -912,28 +714,6 @@
       "photoplace_src": "media/static/scene0084_00_photoplace.png",
       "baseline_src": "media/static/scene0084_00_nano_banana_3_e2e_place.png",
       "empty_ref_src": "media/static/scene0084_00_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_07ff1c45bb_vs_nano_banana_3_e2e_place",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (Grey Matte Carpet) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "nano_banana_3_e2e_place",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_nano_banana_3_e2e_place.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_nano_banana_3_e2e_place",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (Satin Hardwood) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "nano_banana_3_e2e_place",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_nano_banana_3_e2e_place.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
       "is_attention_check": false
     },
     {
@@ -1025,28 +805,6 @@
       "is_attention_check": false
     },
     {
-      "pair_id": "still_07ff1c45bb_vs_gpt_image_26_relight",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (Grey Matte Carpet) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "gpt_image_26_relight",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_gpt_image_26_relight.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_gpt_image_26_relight",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (Satin Hardwood) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "gpt_image_26_relight",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_gpt_image_26_relight.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
       "pair_id": "still_s12_acd69a1746_vs_gpt_image_26_relight",
       "scene_id": "acd69a1746",
       "scene_label": "Office Studio (Grey Carpet \u00b7 Oak End Table) (ScanNet++)",
@@ -1135,28 +893,6 @@
       "is_attention_check": false
     },
     {
-      "pair_id": "still_07ff1c45bb_vs_gpt_image_26_e2e_place",
-      "scene_id": "07ff1c45bb",
-      "scene_label": "Conference Room (Grey Matte Carpet) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "gpt_image_26_e2e_place",
-      "photoplace_src": "media/static/07ff1c45bb_photoplace.png",
-      "baseline_src": "media/static/07ff1c45bb_gpt_image_26_e2e_place.png",
-      "empty_ref_src": "media/static/07ff1c45bb_empty.png",
-      "is_attention_check": false
-    },
-    {
-      "pair_id": "still_9071e139d9_vs_gpt_image_26_e2e_place",
-      "scene_id": "9071e139d9",
-      "scene_label": "Walnut Lounge (Satin Hardwood) (ScanNet++)",
-      "media_type": "image",
-      "baseline_key": "gpt_image_26_e2e_place",
-      "photoplace_src": "media/static/9071e139d9_photoplace.png",
-      "baseline_src": "media/static/9071e139d9_gpt_image_26_e2e_place.png",
-      "empty_ref_src": "media/static/9071e139d9_empty.png",
-      "is_attention_check": false
-    },
-    {
       "pair_id": "still_s12_acd69a1746_vs_gpt_image_26_e2e_place",
       "scene_id": "acd69a1746",
       "scene_label": "Office Studio (Grey Carpet \u00b7 Oak End Table) (ScanNet++)",
@@ -1222,5 +958,13 @@
       "empty_ref_src": "media/static/s12_5942004064_empty.png",
       "is_attention_check": false
     }
-  ]
+  ],
+  "quarantined_sec29_damaged_rooms": {
+    "reason": "Claude Sec. 29.2 #4: static 07ff1c45bb and 9071e139d9 editor composites were damaged/squeezed 1600x1080->640x480; removed from live human-rater pool.",
+    "removed_count": 24,
+    "removed_scene_ids": [
+      "07ff1c45bb",
+      "9071e139d9"
+    ]
+  }
 }
