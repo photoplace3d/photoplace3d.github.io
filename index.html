@@ -9,17 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
   <style>
-    /* Warm Technical Paper & Optical Lab Notebook palette (unslop-ui) */
+    /* Crisp Pure-White Research & Dashboard palette (unslop-ui) */
     :root {
-      --bg: #f7f4ee;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --bg-soft: #f1ece2;
-      --surface-raised: #efe9df;
-      --border: rgba(31, 27, 22, 0.11);
-      --border-strong: rgba(31, 27, 22, 0.18);
-      --ink: #1f1b16;
-      --ink-2: #5e554a;
-      --ink-3: #7b7266;
+      --bg-soft: #f8fafc;
+      --surface-raised: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.17);
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --ink-3: #64748b;
       --ink-secondary: var(--ink-2);
       --bg-subtle: var(--bg-soft);
       --text: var(--ink);
@@ -29,12 +29,12 @@
       --accent-hover: #1e40af;
       --link: var(--accent);
       --good: #15803d;
-      --good-bg: #f2f9f4;
+      --good-bg: #f0fdf4;
       --bad: #b91c1c;
       --danger: var(--bad);
-      --bad-bg: #fdf4f4;
+      --bad-bg: #fef2f2;
       --warn: #b45309;
-      --warn-bg: #fcf8ee;
+      --warn-bg: #fffbeb;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
@@ -60,17 +60,17 @@
     a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
     /* Slim scrollbars for horizontal nav & wide tables */
     .scroll-quiet {
       scrollbar-width: thin;
-      scrollbar-color: rgba(31, 27, 22, 0.22) transparent;
+      scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
       scrollbar-gutter: stable;
     }
     .scroll-quiet::-webkit-scrollbar { width: 6px; height: 6px; }
     .scroll-quiet::-webkit-scrollbar-track { background: transparent; }
-    .scroll-quiet::-webkit-scrollbar-thumb { background: rgba(31, 27, 22, 0.22); border-radius: 999px; }
+    .scroll-quiet::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.22); border-radius: 999px; }
 
     /* Calm Technical Publication Hero */
     .hero { padding: 32px 0 16px; text-align: center; }
@@ -112,7 +112,7 @@
       border: 1px solid var(--border-strong);
       transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     }
-    .btn-pill:hover { background: var(--surface-raised); border-color: rgba(31, 27, 22, 0.28); text-decoration: none; }
+    .btn-pill:hover { background: var(--surface-raised); border-color: rgba(15, 23, 42, 0.28); text-decoration: none; }
     .btn-pill.primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -127,7 +127,7 @@
       max-width: 76ch;
     }
 
-    /* Exception-only tag (never for default/completed headings) */
+    /* Quiet flat status & exception tags for advisor scanning */
     .tag-exception, .badge-exception {
       display: inline-block;
       font-family: 'IBM Plex Mono', monospace;
@@ -140,6 +140,19 @@
       background: var(--bad-bg);
       color: var(--bad);
       border: 1px solid rgba(185, 28, 28, 0.22);
+    }
+    .tag-resolved {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+      background: var(--good-bg);
+      color: var(--good);
+      border: 1px solid rgba(21, 128, 61, 0.24);
     }
     .tag-muted {
       display: inline-block;
@@ -160,7 +173,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(247, 244, 238, 0.97);
+      background: rgba(255, 255, 255, 0.96);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       margin: 12px 0 28px;
@@ -180,8 +193,8 @@
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
-      padding: 8px 9px;
-      font-size: 0.84rem;
+      padding: 8px 7px;
+      font-size: 0.815rem;
       font-weight: 500;
       color: var(--ink-2);
       cursor: pointer;
@@ -203,7 +216,7 @@
       gap: 8px;
       padding: 10px 12px;
       margin: 0 0 28px;
-      background: var(--surface);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
       position: sticky;
@@ -211,7 +224,7 @@
       z-index: 30;
     }
     .res-sub-btn {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       color: var(--ink-2);
       height: 32px;
@@ -222,7 +235,7 @@
       cursor: pointer;
       transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     }
-    .res-sub-btn:hover { background: var(--surface-raised); color: var(--ink); border-color: rgba(31, 27, 22, 0.28); }
+    .res-sub-btn:hover { background: var(--surface-raised); color: var(--ink); border-color: rgba(15, 23, 42, 0.28); }
     .res-sub-btn.active { background: var(--ink); border-color: var(--ink); color: #ffffff; }
     .res-sub-btn .sub-cnt { opacity: 0.72; font-weight: 400; font-size: 0.76rem; margin-left: 4px; }
     .section-block.res-hidden { display: none !important; }
@@ -247,7 +260,7 @@
     p { margin: 0 0 14px; color: var(--ink); }
     .section-block > p, .abstract-box p, .card p { max-width: 78ch; }
     .abstract-box {
-      background: var(--surface);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px 24px;
@@ -271,11 +284,12 @@
     @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
     .kpi-card {
-      background: var(--surface);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
       text-align: left;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
     .kpi-val {
       font-family: 'IBM Plex Sans', sans-serif;
@@ -315,23 +329,58 @@
     .callout-good h3 { color: var(--good); margin-top: 0; }
     .callout-bad h3 { color: var(--bad); margin-top: 0; }
 
-    /* Editorial Paper Writing Notes Tab (quiet surfaces, zero rainbow stripes) */
+    /* Paper Writing Notes Tab (restrained semantic category coding + jump legend) */
     .pn-hero {
-      background: var(--surface);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px 24px;
       margin-bottom: 20px;
     }
     .pn-hero h2.title { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+    .pn-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .pn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: opacity 140ms var(--ease), transform 140ms var(--ease);
+    }
+    a.pn-pill:hover { opacity: 0.86; text-decoration: none; transform: translateY(-1px); }
+    .pn-pill.emerald { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .pn-pill.indigo  { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .pn-pill.violet  { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+    .pn-pill.amber   { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .pn-pill.teal    { background: #f0fdfa; color: #115e59; border-color: #99f6e4; }
+    .pn-pill.rose    { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
     .pn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin-bottom: 16px; }
     .pn-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left-width: 4px;
       border-radius: 12px;
       padding: 20px 22px;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 68px;
     }
+    .pn-card.pn-emerald { border-left-color: #10b981; background: #fcfffd; }
+    .pn-card.pn-indigo  { border-left-color: #4f46e5; background: #fcfdff; }
+    .pn-card.pn-violet  { border-left-color: #7c3aed; background: #fdfcff; }
+    .pn-card.pn-amber   { border-left-color: #d97706; background: #fffefb; }
+    .pn-card.pn-teal    { border-left-color: #0d9488; background: #fbfffe; }
+    .pn-card.pn-rose    { border-left-color: #e11d48; background: #fffcfd; }
     .pn-card h3 {
       margin: 0 0 12px;
       font-size: 1.02rem;
@@ -354,7 +403,7 @@
     .pn-card ul, .pn-card ol { margin: 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.58; color: var(--ink); }
     .pn-card li { margin-bottom: 8px; }
     .pn-rebuttal {
-      background: var(--bg);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px 16px;
@@ -429,7 +478,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(31, 27, 22, 0.16);
+      border: 1px solid rgba(15, 23, 42, 0.16);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
       pointer-events: none;
     }
@@ -482,7 +531,7 @@
       color: var(--ink);
       border-bottom: 1px solid var(--border-strong);
     }
-    tbody tr:hover td { background: rgba(31, 27, 22, 0.025); }
+    tbody tr:hover td { background: rgba(15, 23, 42, 0.025); }
     tr.best td { background: rgba(21, 128, 61, 0.07); font-weight: 600; color: var(--ink); }
     tr.group-row td {
       background: var(--bg-soft);
@@ -511,9 +560,9 @@
     .c-part { color: var(--warn); font-weight: 600; background: var(--warn-bg); }
     .c-no { color: var(--ink-3); font-weight: 400; }
 
-    /* Tactile Paper-Note Scrum Board (3 columns, calm unslop sticky notes) */
+    /* Tactile Sticky-Note Experiment Board (color-coded columns + paper tape notes) */
     .scrum-header, .scrum-banner {
-      background: var(--surface);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 22px;
@@ -533,55 +582,78 @@
       font-weight: 500;
       padding: 4px 10px;
       border-radius: 6px;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink-2);
       border: 1px solid var(--border);
     }
+    .scrum-chip.shipped { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .scrum-chip.open    { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .scrum-chip.drop    { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
     .scrum-board {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
       align-items: start;
     }
     @media (max-width: 900px) { .scrum-board { grid-template-columns: 1fr; } }
     .scrum-col {
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
     }
     .scrum-col-head {
       font-size: 0.9rem;
       font-weight: 600;
-      padding: 6px 4px 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: var(--ink);
     }
+    .col-shipped .scrum-col-head { background: #dcfce7; color: #14532d; }
+    .col-open .scrum-col-head    { background: #dbeafe; color: #1e3a8a; }
+    .col-drop .scrum-col-head    { background: #ffe4e6; color: #881337; }
     .scrum-col-head span:last-child {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--ink-2);
+      font-weight: 600;
+      opacity: 0.85;
     }
     .sticky-card {
       position: relative;
-      border-radius: 8px;
-      padding: 14px 14px 12px;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      padding: 15px 14px 12px;
+      margin-bottom: 14px;
       border: 1px solid var(--border);
-      border-top-width: 3px;
-      box-shadow: 0 1px 3px rgba(31, 27, 22, 0.06);
-      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 170ms var(--ease), box-shadow 170ms var(--ease), border-color 170ms var(--ease);
     }
+    .sticky-card::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.2deg);
+      width: 40px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      border-radius: 2px;
+    }
+    .sticky-card:nth-child(odd)  { transform: rotate(-0.55deg); }
+    .sticky-card:nth-child(even) { transform: rotate(0.45deg); }
     .sticky-card:last-child { margin-bottom: 0; }
-    .sticky-card:hover { border-color: var(--border-strong); }
-    .col-shipped .sticky-card { background: #fbfdf9; border-top-color: rgba(21, 128, 61, 0.45); }
-    .col-open .sticky-card { background: #fdfbf4; border-top-color: rgba(29, 78, 216, 0.45); }
-    .col-drop .sticky-card { background: #fdf9f9; border-top-color: rgba(185, 28, 28, 0.40); }
+    .sticky-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10);
+      border-color: var(--border-strong);
+      z-index: 4;
+    }
+    .col-shipped .sticky-card { background: #f2fdf6; border-color: #bbf7d0; }
+    .col-open .sticky-card    { background: #f3f8ff; border-color: #bfdbfe; }
+    .col-drop .sticky-card    { background: #fff5f6; border-color: #fecdd3; }
     .sticky-title {
       font-size: 0.91rem;
       font-weight: 600;
@@ -599,19 +671,20 @@
     .stag {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.72rem;
-      font-weight: 400;
+      font-weight: 500;
       padding: 2px 7px;
       border-radius: 4px;
-      background: rgba(31, 27, 22, 0.045);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--ink-2);
       border: 1px solid var(--border);
     }
+    .stag.win  { background: #dcfce7; color: #166534; border-color: #86efac; }
     .stag.drop { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 28, 28, 0.22); }
 
     pre.log-box {
       font-family: 'IBM Plex Mono', monospace;
-      background: #1c1a18;
-      color: #efe9de;
+      background: #0f172a;
+      color: #e2e8f0;
       padding: 18px 20px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -2493,7 +2566,7 @@
       </p>
 
       <div class="card">
-        <h3 class="subtitle" style="margin-top:0;">1. Unconstrained 2D Neural Shadows Leak on Sparse Depth Holes (Resolved via 3D Floor Gating)</h3>
+        <h3 class="subtitle" style="margin-top:0;">1. Unconstrained 2D Neural Shadows Leak on Sparse Depth Holes <span class="tag-resolved">RESOLVED</span></h3>
         <p>
           Even after scaling <code>NeuralRT v2</code> to 1,240 cluttered textured rooms (cutting synthetic far-field leakage 35&times;), running it unconstrained
           on raw ScanNet++ photos with sparse depth holes still smudged one bright tan conference table (mean real leak <code>0.0335</code>).
@@ -2504,7 +2577,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">2. Frame-to-Frame 3DGRUT Video Flicker &amp; Flashing Floor Blobs (Resolved)</h3>
+          <h3 class="subtitle" style="margin-top:0;">2. Frame-to-Frame 3DGRUT Video Flicker &amp; Flashing Floor Blobs <span class="tag-resolved">RESOLVED</span></h3>
           <p>
             <strong>Root Cause:</strong> Two upstream CUDA bugs in NVIDIA 3DGRUT Playground: (a) <code>playgroundKernel.cu</code> never wrote <code>params.rayHitDistance</code>, so <code>pred_dist</code> read uninitialized <code>torch::empty</code> GPU memory (causing random floor reflection blobs and mesh stippling), and (b) <code>hybridTracer.cpp</code> destroyed stack-allocated <code>cuEnvMap</code> before asynchronous <code>optixLaunch</code> finished.
             <strong>Fix:</strong> Patched <code>playgroundKernel.cu</code> to output exact deterministic primary mesh <code>firstMeshHitT</code>, patched <code>hybridTracer.cpp</code> with <code>torch::full</code> + <code>cudaStreamSynchronize</code>, fixed <code>frame_id=0</code>, and composited 8&times; MSAA meshes onto deterministic <code>scene_mog.trace()</code> backgrounds (<code>L1=0.000000</code> stationary flicker).
@@ -2512,7 +2585,7 @@
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">3. 3DGS Mid-Air Floaters, Fog Veils &amp; Blank Wall Holes (Resolved)</h3>
+          <h3 class="subtitle" style="margin-top:0;">3. 3DGS Mid-Air Floaters, Fog Veils &amp; Blank Wall Holes <span class="tag-resolved">RESOLVED</span></h3>
           <p>
             <strong>Root Cause:</strong> Unposed 26 s sparse-view 3DGS scans accumulate translucent mid-air fog blobs (e.g., left-side haze wall on <code>acd69a1746</code>) and blank wall holes on unseen cluster scans, while naive distance pruning against sparse clouds carves floor holes on specular wood.
             <strong>Fix:</strong> (1) <strong>Floor-Safe Geometry-Guided Floater Pruning</strong> protects the metric floor slab (<code>|z - z_floor| &le; 24 cm</code>) for +24&ndash;49% OptiX FPS with zero floor holes; and (2) posed <code>gsplat</code> MCMC + random-BG + flat-surfel rebuild (~2.0 min/room) lifted all 12 ScanNet++ rooms from <strong>18.70 &rarr; 24.38 dB (+5.68 dB</strong>; restoring <code>e398684d27</code>&apos;s floor from 2 to <strong>16,023</strong> Gaussians).
@@ -2520,7 +2593,7 @@
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">4. Raw Scale-Free SfM (LoopMap / VGGT) Breaks Furniture Sizing (Resolved)</h3>
+          <h3 class="subtitle" style="margin-top:0;">4. Raw Scale-Free SfM (LoopMap / VGGT) Breaks Furniture Sizing <span class="tag-resolved">RESOLVED</span></h3>
           <p>
             <strong>Finding (20 ScanNet++ Rooms):</strong> Raw uncalibrated <code>Meta LoopMap</code> (66.2 cm raw Chamfer) and <code>VGGT</code> (125.7 cm) lack metric scale for 1:1 furniture sizing, while RGB-only <code>MapAnything</code> can yaw-drift on wide-baseline rooms (29.5 cm).
             <strong>Fix:</strong> Shipped <strong><code>Pi3X + Ref Poses (20v)</code></strong> (<code>2.69 s</code>, #1 raw metric CD <code>15.4 cm</code>, #1 Free-Pose F1 <code>0.610</code>), plus a server-side non-WebXR metric scale prior (eye-height + ceiling-slab guard) for monocular phone scans.
@@ -2528,7 +2601,7 @@
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">5. Pretrained AnySplat Needle Splats in 3DGRUT (Resolved)</h3>
+          <h3 class="subtitle" style="margin-top:0;">5. Pretrained AnySplat Needle Splats in 3DGRUT <span class="tag-resolved">RESOLVED</span></h3>
           <p>
             <strong>Issue:</strong> Zero-shot pretrained <code>AnySplat</code> emits <code>82.1%</code> thin Gaussians (&gt;10:1 axis ratio on 3 ScanNet++ rooms) that create wire streaks on bookshelves and stall OptiX ray tracing (<code>54.6 FPS</code> at deg-2).
             <strong>Fix:</strong> Fine-tuning only the 32.8M Gaussian head on indoor ARKitScenes with isotropy + max-scale regularization cut thin Gaussians to <strong><code>0.15%</code></strong> and boosted OptiX kernel-degree-2 viewer speed <strong><code>+19%</code> (<code>65.3 FPS</code></strong> at tied held-out PSNR <code>24.75 vs. 24.77 dB</code> across 36 unseen photos).
@@ -2536,7 +2609,7 @@
         </div>
 
         <div class="card">
-          <h3 class="subtitle" style="margin-top:0;">6. Non-WebXR Monocular Scale Compression &amp; Tight-Room Placement (Resolved)</h3>
+          <h3 class="subtitle" style="margin-top:0;">6. Non-WebXR Monocular Scale Compression &amp; Tight-Room Placement <span class="tag-resolved">RESOLVED</span></h3>
           <p>
             <strong>Field Finding:</strong> On non-WebXR iPhone scans captured close to walls, monocular <code>Pi3X</code> compressed room scale slightly (<code>med_eye_h = 1.15&ndash;1.32 m</code>), causing 1:1 ABO furniture dropped <code>1.0&ndash;1.5 m</code> from a <code>43&deg;</code> portrait lens to fill the frame.
             <strong>Fix:</strong> Added <code>_estimate_non_xr_metric_scale()</code> (2D PCA + empty-air ceiling slab + seated-scan guard) and Phase-2 room-wide open-spot search in <code>suggest_open_spot()</code> with an immediate finder arrow and horizon-safe tap-to-move floor placement.
@@ -2572,9 +2645,9 @@
           <div class="scrum-sub">Status of every tested hypothesis, shipped system component, open camera-ready task, and retired direction.</div>
         </div>
         <div class="scrum-counters">
-          <span class="scrum-chip">14 Shipped</span>
-          <span class="scrum-chip">3 Open for Camera-Ready</span>
-          <span class="scrum-chip">7 Dropped</span>
+          <span class="scrum-chip shipped">14 Shipped</span>
+          <span class="scrum-chip open">3 Open for Camera-Ready</span>
+          <span class="scrum-chip drop">7 Dropped</span>
         </div>
       </div>
 
@@ -2752,7 +2825,7 @@
 
       <div class="card">
         
-<svg viewBox="0 0 1060 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Literature vs PhotoPlace Novelty Demarcation" style="width:100%;height:auto;display:block;border-radius:6px;background:#ffffff;border:1px solid #e7e1d5;">
+<svg viewBox="0 0 1060 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Literature vs PhotoPlace Novelty Demarcation" style="width:100%;height:auto;display:block;border-radius:6px;background:#ffffff;border:1px solid #e2e8f0;">
   <defs>
     <marker id="arwN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
@@ -2760,29 +2833,29 @@
   </defs>
 
   <!-- LEFT BAND: Off-the-Shelf Foundations We Reuse -->
-  <rect x="16" y="16" width="446" height="368" rx="8" fill="#f7f4ee" stroke="#d6cfc2" stroke-width="1.4"/>
-  <rect x="16" y="16" width="446" height="44" rx="8" fill="#efeae0"/>
-  <text x="239" y="43" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#1f1b16">Existing literature (foundations reused)</text>
+  <rect x="16" y="16" width="446" height="368" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="16" y="16" width="446" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="239" y="43" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Existing literature (foundations reused)</text>
 
-  <rect x="32" y="74" width="414" height="52" rx="6" fill="#ffffff" stroke="#e7e1d5"/>
-  <text x="46" y="95" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#1f1b16">1. Sparse Metric Geometry &amp; 2D Semantics</text>
-  <text x="46" y="114" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#575046">Pi3X / MapAnything (feed-forward 3D) &amp; Mask2Former ADE20K</text>
+  <rect x="32" y="74" width="414" height="52" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="46" y="95" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0f172a">1. Sparse Metric Geometry &amp; 2D Semantics</text>
+  <text x="46" y="114" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#475569">Pi3X / MapAnything (feed-forward 3D) &amp; Mask2Former ADE20K</text>
 
-  <rect x="32" y="136" width="414" height="52" rx="6" fill="#ffffff" stroke="#e7e1d5"/>
-  <text x="46" y="157" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#1f1b16">2. Single-View HDR &amp; Vision Backbones</text>
-  <text x="46" y="176" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#575046">DiffusionLight-Turbo (chrome ball), DINOv2 ViT-L/14, Qwen2.5/3-VL</text>
+  <rect x="32" y="136" width="414" height="52" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="46" y="157" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0f172a">2. Single-View HDR &amp; Vision Backbones</text>
+  <text x="46" y="176" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#475569">DiffusionLight-Turbo (chrome ball), DINOv2 ViT-L/14, Qwen2.5/3-VL</text>
 
-  <rect x="32" y="198" width="414" height="52" rx="6" fill="#ffffff" stroke="#e7e1d5"/>
-  <text x="46" y="219" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#1f1b16">3. Feed-Forward 3DGS Backbone</text>
-  <text x="46" y="238" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#575046">AnySplat (VGGT-1B aggregator, SIGGRAPH Asia&apos;25) &amp; gsplat MCMC</text>
+  <rect x="32" y="198" width="414" height="52" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="46" y="219" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0f172a">3. Feed-Forward 3DGS Backbone</text>
+  <text x="46" y="238" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#475569">AnySplat (VGGT-1B aggregator, SIGGRAPH Asia&apos;25) &amp; gsplat MCMC</text>
 
-  <rect x="32" y="260" width="414" height="52" rx="6" fill="#ffffff" stroke="#e7e1d5"/>
-  <text x="46" y="281" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#1f1b16">4. Hybrid Gaussian-Mesh Ray-Tracing Engine</text>
-  <text x="46" y="300" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#575046">NVIDIA 3DGRUT (OptiX primary occlusion &amp; reflections; no floor shadows)</text>
+  <rect x="32" y="260" width="414" height="52" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="46" y="281" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#0f172a">4. Hybrid Gaussian-Mesh Ray-Tracing Engine</text>
+  <text x="46" y="300" font-family="IBM Plex Sans, sans-serif" font-size="10.8" fill="#475569">NVIDIA 3DGRUT (OptiX primary occlusion &amp; reflections; no floor shadows)</text>
 
-  <rect x="32" y="322" width="414" height="48" rx="6" fill="#f3efe6" stroke="#d6cfc2" stroke-dasharray="4,3"/>
-  <text x="46" y="342" font-family="IBM Plex Sans, sans-serif" font-size="11.4" font-weight="600" fill="#575046">Gap in Prior Literature:</text>
-  <text x="46" y="359" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#786f63">PlaceIt3D has no relighting; 3DGRUT lacks floor shadows &amp; takes 15 min; 2D diffusion drifts &amp; breaks 3D.</text>
+  <rect x="32" y="322" width="414" height="48" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="46" y="342" font-family="IBM Plex Sans, sans-serif" font-size="11.4" font-weight="600" fill="#334155">Gap in Prior Literature:</text>
+  <text x="46" y="359" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#64748b">PlaceIt3D has no relighting; 3DGRUT lacks floor shadows &amp; takes 15 min; 2D diffusion drifts &amp; breaks 3D.</text>
 
   <!-- RIGHT BAND: PhotoPlace's Novel Technical Contributions -->
   <rect x="506" y="16" width="538" height="368" rx="8" fill="#f8fafd" stroke="#1d4ed8" stroke-width="1.6"/>
@@ -2791,19 +2864,19 @@
 
   <rect x="522" y="74" width="506" height="52" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
   <text x="536" y="95" font-family="IBM Plex Sans, sans-serif" font-size="11.8" font-weight="600" fill="#1e3a8a">N1. Collision- &amp; Lighting-Aware 3D Language Placement (3.0 ms)</text>
-  <text x="536" y="114" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#575046">Oriented-box OBB-SDF (4 cm): meets all criteria in 30.2% of 3,500 official tasks.</text>
+  <text x="536" y="114" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#475569">Oriented-box OBB-SDF (4 cm): meets all criteria in 30.2% of 3,500 official tasks.</text>
 
   <rect x="522" y="136" width="506" height="52" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
   <text x="536" y="157" font-family="IBM Plex Sans, sans-serif" font-size="11.8" font-weight="600" fill="#1e3a8a">N2. Single-Pass DINOv2 ViT-L/14 PBR (23 ms, No Cap) + VLM Priors</text>
-  <text x="536" y="176" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#575046">Co-trained on IV + HS (1.02 MAW, 0.421 metal IoU) + local VLM floor priors.</text>
+  <text x="536" y="176" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#475569">Co-trained on IV + HS (1.02 MAW, 0.421 metal IoU) + local VLM floor priors.</text>
 
   <rect x="522" y="198" width="506" height="52" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
   <text x="536" y="219" font-family="IBM Plex Sans, sans-serif" font-size="11.8" font-weight="600" fill="#1e3a8a">N3. Scale-Regularized Indoor PhotoPlace-AnySplat (25.9 s, +19% RT)</text>
-  <text x="536" y="238" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#575046">Isotropy head cuts thin splats 82.1%&rarr;0.15% (+19% OptiX deg-2 FPS, tied PSNR).</text>
+  <text x="536" y="238" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#475569">Isotropy head cuts thin splats 82.1%&rarr;0.15% (+19% OptiX deg-2 FPS, tied PSNR).</text>
 
   <rect x="522" y="260" width="506" height="52" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
   <text x="536" y="281" font-family="IBM Plex Sans, sans-serif" font-size="11.8" font-weight="600" fill="#1e3a8a">N4. Zero-Flicker Material- &amp; Shadow-Aware 3DGRUT (0.0000 Leak)</text>
-  <text x="536" y="300" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#575046">GPU room-mesh normals, 64&sup3; voxel shadows (+2&ndash;3 ms), reflections, reversible edits.</text>
+  <text x="536" y="300" font-family="IBM Plex Sans, sans-serif" font-size="10.2" fill="#475569">GPU room-mesh normals, 64&sup3; voxel shadows (+2&ndash;3 ms), reflections, reversible edits.</text>
 
   <rect x="522" y="322" width="506" height="48" rx="6" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.2"/>
   <text x="536" y="342" font-family="IBM Plex Sans, sans-serif" font-size="11.8" font-weight="600" fill="#1e3a8a">N5. Online 62 KB 3D Irradiance Grid + Deterministic Fresnel Rays</text>
@@ -2816,7 +2889,7 @@
   <line x1="462" y1="286" x2="502" y2="286" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arwN)"/>
 </svg>
 
-        <figcaption><strong>System Boundary &amp; Novelty Demarcation:</strong> Left (warm neutral) lists off-the-shelf foundations we build upon; Right (slate blue) highlights PhotoPlace&apos;s algorithmic and systems contributions across placement, calibrated single-pass materials, RT-ready Gaussians, online irradiance transport, and 12-activity Phone AR.</figcaption>
+        <figcaption><strong>System Boundary &amp; Novelty Demarcation:</strong> Left (neutral slate) lists off-the-shelf foundations we build upon; Right (cobalt blue) highlights PhotoPlace&apos;s algorithmic and systems contributions across placement, calibrated single-pass materials, RT-ready Gaussians, online irradiance transport, and 12-activity Phone AR.</figcaption>
       </div>
 
       <h3 class="subtitle">Head-to-Head Capability Matrix Against Existing Literature &amp; Modern Baselines</h3>
@@ -2885,13 +2958,20 @@
       <div class="pn-hero">
         <h2 class="title" style="text-align:left;margin-bottom:8px;">Paper Writing Notes, Narrative Motivation &amp; Rebuttal Playbook</h2>
         <p style="margin:0;color:var(--ink-secondary);font-size:0.95rem;">
-          Living reference for SIGGRAPH 2027 manuscript drafting &amp; rebuttals, synchronized with <code>docs/PAPER_WRITING_NOTES.md</code> and the compiled manuscript.
+          Color-coded living reference for SIGGRAPH 2027 manuscript drafting &amp; rebuttals, synchronized with <code>docs/PAPER_WRITING_NOTES.md</code> and the compiled manuscript.
         </p>
+        <div class="pn-legend">
+          <a class="pn-pill emerald" href="#pn-thesis">Core Thesis &amp; Wins</a>
+          <a class="pn-pill indigo" href="#pn-rqs">Research Questions</a>
+          <a class="pn-pill violet" href="#pn-gap">Three-Way Chasm &amp; Gaps</a>
+          <a class="pn-pill amber" href="#pn-nuance1">Evaluation Nuances</a>
+          <a class="pn-pill teal" href="#pn-apps">Applications &amp; Systems</a>
+          <a class="pn-pill rose" href="#pn-rebuttals">Boundaries &amp; Rebuttals</a>
+        </div>
       </div>
 
-      <div class="pn-card">
-        <div class="pn-kicker">Core Thesis</div>
-        <h3>The Core Scientific Hook (Abstract &amp; Introduction Anchor)</h3>
+      <div id="pn-thesis" class="pn-card pn-emerald">
+        <h3><span class="pn-pill emerald">Thesis</span> The Core Scientific Hook (Abstract &amp; Introduction Anchor)</h3>
         <p style="font-size:0.97rem;color:var(--ink);font-weight:500;margin-bottom:10px;">
           &ldquo;Can a casual user wave a single phone camera around an arbitrary real-world room for a few seconds and immediately interact with a metric, physically grounded, photorealistically lit 3D digital twin &mdash; placing 1:1 objects, editing materials and lighting, and playing physics-obeying AR games at real-time frame rates?&rdquo;
         </p>
@@ -2902,9 +2982,8 @@
       </div>
 
       <div class="pn-grid">
-        <div class="pn-card">
-          <div class="pn-kicker">Research Questions</div>
-          <h3>Five Research Questions (Mirrors Manuscript Structure)</h3>
+        <div id="pn-rqs" class="pn-card pn-indigo">
+          <h3><span class="pn-pill indigo">RQs</span> Five Research Questions (Mirrors Manuscript Structure)</h3>
           <ul>
             <li><strong>RQ1 (Placement):</strong> Oriented-box OBB-SDF search (<code>4 cm</code> clearance) + local VLM prompt parsing meets every requirement in <strong>30.2%</strong> of <code>3,500</code> official PlaceIt3D tasks vs. <code>14.9%</code> PlaceWizard (with ScanNet labels; <code>3.0 ms</code> median CPU solve).</li>
             <li><strong>RQ2 (Insertion &amp; Editing):</strong> Patched zero-flicker 3DGRUT + GPU room-mesh normals achieves <code>0.0005</code> far-BG L1 (<code>479&ndash;911&times;</code> faster than Nano Banana 3 / ChatGPT Images 2.6 on A5000) and bit-exact <code>L1=0.000000</code> reversible 3DGS material edits in <code>2.8 ms</code>.</li>
@@ -2914,9 +2993,8 @@
           </ul>
         </div>
 
-        <div class="pn-card">
-          <div class="pn-kicker">Literature Gap</div>
-          <h3>The Three-Way Chasm &amp; Industry Blind Spots</h3>
+        <div id="pn-gap" class="pn-card pn-violet">
+          <h3><span class="pn-pill violet">Gap</span> The Three-Way Chasm &amp; Industry Blind Spots</h3>
           <ul>
             <li><strong>Commercial &amp; Gaming AR (Niantic Lightship / Pok&eacute;mon GO, IKEA Place, RealityKit):</strong> Fast and tracked, yet cannot render real-time directional cast shadows, glossy floor Fresnel reflections, multi-bounce GI, or room relighting; retail AR collides with clutter 58&ndash;67% of the time.</li>
             <li><strong>Generative Relighters &amp; Frontier Editors (SyncLight, GR3EN, DiffusionRenderer, Nano Banana 3, ChatGPT Images 2.6):</strong> Rich single-frame shading, yet 30&ndash;5,000&times; too slow, blur or re-render real rooms (<code>0.009&ndash;0.139</code> far-BG L1), break multi-view 3D geometry, collapse on arbitrary new lights, and offer 0% collision physics.</li>
@@ -2926,18 +3004,16 @@
       </div>
 
       <div class="pn-grid">
-        <div class="pn-card">
-          <div class="pn-kicker">Evaluation Nuance 1</div>
-          <h3>Online <code>62 KB</code> Irradiance Grid vs. Offline Neural GI &amp; Albedo Calibration</h3>
+        <div id="pn-nuance1" class="pn-card pn-amber">
+          <h3><span class="pn-pill amber">Evaluation Nuance 1</span> Online <code>62 KB</code> Irradiance Grid vs. Offline Neural GI &amp; Albedo Calibration</h3>
           <ul>
             <li><strong>Why Online <code>62 KB</code> Radiosity Replaced Offline CNNs:</strong> Display-space 2D heads collapse &minus;5.5 to &minus;15.2 dB on unseen Mitsuba 3; offline linear-HDR 3D CNNs trail whole-room ambient (<code>23.42 vs. 24.27 dB</code>) because only <code>24.5%</code> of bounced light comes from visible surfaces. Solving 6 Jacobi passes directly on the room&apos;s mesh BVH requires zero offline training data, serializes to <strong><code>62 KB</code>/lamp</strong> (<code>0.16 s</code> fill / <code>11.5 ms</code> warm / <code>0.68 ms</code> query), reaches <strong><code>28.73 dB</code> (+3.15 dB) true / <code>26.03 dB</code> (+1.76 dB; <code>25.25</code> held-out; <code>28.47</code> bedroom) predicted</strong> (<code>29.99 / 26.45 dB</code> with +1 ray OptiX in <code>13.9 ms</code>), and pairs with deterministic Fresnel rays for <strong><code>+6.56 dB</code></strong> on real ScanNet++.</li>
             <li><strong>No Albedo Cap Needed with <code>DINOv2 L/14</code>:</strong> Co-training on InteriorVerse + HiFiScenes calibrates predicted diffuse reflectance directly (<code>1.02</code> on 874 real MAW photos, <code>0.99</code> across 4 Mitsuba 3 rooms), reaching <strong><code>31.49 / 34.92 dB</code> (+7.96 / +8.58 dB</strong> over best constant) on our 10-photo MapAnything mesh at realistic <code>0.75</code> walls (1,024-spp ref).</li>
           </ul>
         </div>
 
-        <div class="pn-card">
-          <div class="pn-kicker">Evaluation Nuance 2</div>
-          <h3>Nano Banana 3 vs. ChatGPT Images 2.6 &amp; Oracle-Pose Assist</h3>
+        <div id="pn-nuance2" class="pn-card pn-amber">
+          <h3><span class="pn-pill amber">Evaluation Nuance 2</span> Nano Banana 3 vs. ChatGPT Images 2.6 &amp; Oracle-Pose Assist</h3>
           <ul>
             <li><strong>The Glossy Re-Synthesis Trap:</strong> ChatGPT Images 2.6 looks high-contrast at first glance because it silently re-renders the entire room (stock hardwood floors, brand-new apartment on <code>5942004064</code> T2) &mdash; scoring <strong>4.7&times; worse far-BG drift on Track 1 (<code>0.0411</code> vs. <code>0.0087</code>, 8 clean rooms)</strong>, <strong>5.3&times; worse on Track 2 (<code>0.0605</code> vs. <code>0.0114</code>, 10 rooms)</strong>, and <strong>82&ndash;121&times; worse than PhotoPlace (<code>0.0005</code>)</strong>.</li>
             <li><strong>Track 1 (Oracle Pose) vs. Track 2 (Fair E2E):</strong> Both frontier models look strong only when PhotoPlace hands them the exact 3D unlit pose. In standalone Track 2, both shift object pose/orientation across views, repaint surrounding room surfaces, and take <strong>38.2&ndash;48.1 s/img</strong> mean (<strong>479&ndash;911&times; slower</strong> than PhotoPlace on RTX A5000).</li>
@@ -2946,9 +3022,8 @@
       </div>
 
       <div class="pn-grid">
-        <div class="pn-card">
-          <div class="pn-kicker">Applications</div>
-          <h3>Broader Downstream Impact</h3>
+        <div id="pn-apps" class="pn-card pn-teal">
+          <h3><span class="pn-pill teal">Applications</span> Broader Downstream Impact</h3>
           <ul>
             <li><strong>E-Commerce &amp; Interior Renovation:</strong> True 1:1 fit and room-lighting try-on plus instant reversible material swaps and dusk/lamp previews.</li>
             <li><strong>Embodied AI Real-to-Sim-to-Real Twins:</strong> 10-second phone walk &rarr; metric, collision-accurate, PBR-material-annotated (<code>roughness</code>, <code>friction &mu;</code>) 3DGS sim with weather/lighting randomization.</li>
@@ -2957,9 +3032,8 @@
           </ul>
         </div>
 
-        <div class="pn-card">
-          <div class="pn-kicker">Systems</div>
-          <h3>Key Systems &amp; Field-Level Breakthroughs</h3>
+        <div id="pn-systems" class="pn-card pn-teal">
+          <h3><span class="pn-pill teal">Systems</span> Key Systems &amp; Field-Level Breakthroughs</h3>
           <ul>
             <li><strong>RT Co-Design &amp; 5-GPU Scaling:</strong> Isotropy regularization cuts AnySplat thin Gaussians (<code>&gt;10:1</code>) from <strong><code>82.1% &rarr; 0.15%</code></strong> and runs <strong><code>+19%</code> faster at kernel degree 2</strong> (<code>54.6 &rarr; 65.3 FPS</code> at tied held-out PSNR <code>24.75 vs. 24.77 dB</code>); Blackwell Gen-4 RT hits <strong>411.7 FPS</strong> Pure OptiX (<strong>7.65&times; RT-less H100</strong>).</li>
             <li><strong>Analytical OBB-SDF vs. GPU Simulators:</strong> <strong>0.77 ms (1,323 Hz, 0.00 cm pen)</strong> beats PyBullet (1.03 ms) and Skild AI / Newton GPU (14.22 ms = 18.5&times; slower, 109 s JIT) with zero GPU contention.</li>
@@ -2968,9 +3042,8 @@
         </div>
       </div>
 
-      <div class="pn-card">
-        <div class="pn-kicker">Honest Boundaries &amp; Rebuttals</div>
-        <h3>Reviewer Rebuttal Cards (Click to Expand)</h3>
+      <div id="pn-rebuttals" class="pn-card pn-rose">
+        <h3><span class="pn-pill rose">Rebuttals</span> Reviewer Rebuttal Cards (Click to Expand)</h3>
         <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:12px;">
           <strong>Acknowledge Up Front:</strong> (1) Dense botanical foliage (<code>Mip-NeRF 360 flowers</code>), (2) close-up tabletops with zero open floor (<code>synclight_scene16</code> safely rejected, 7/8 zero-shot), (3) non-significant sunlit-request gain (<code>+3.6</code> points, 95% CI <code>&minus;2.6</code> to <code>9.9</code>) under the new OBB search, and (4) iOS WebKit lacking the WebXR Device API (full 6-DoF on Android Chrome; photo-scan + gyro fallback on iOS browsers).
         </p>
@@ -3661,6 +3734,10 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
     switchResultsSub(subPart || 'rq1', false);
     if (tabId && document.getElementById('tab-' + tabId)) {
       switchTab(tabId);
+    } else if (tabId && tabId.startsWith('pn-')) {
+      switchTab('paper-notes');
+      const target = document.getElementById(tabId);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     }
   })();
 
