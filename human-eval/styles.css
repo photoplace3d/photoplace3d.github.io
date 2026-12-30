@@ -33,8 +33,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(8, 13, 26, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(8, 13, 26, 0.96);
   border-bottom: 1px solid var(--border);
   padding: 10px 20px;
   display: flex;
@@ -421,8 +420,7 @@ kbd {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(5, 8, 18, 0.86);
-  backdrop-filter: blur(8px);
+  background: rgba(5, 8, 18, 0.92);
   display: none;
   align-items: center;
   justify-content: center;
