@@ -744,7 +744,7 @@
       <a class="btn-pill" href="#playroom" onclick="switchTab('playroom');return false;">Playroom</a>
       <a class="btn-pill" href="PROGRESS_LOG.md">Progress Log</a>
     </div>
-    <div class="status-note">Updated December 27, 2026 &mdash; Synced with SIGGRAPH manuscript and live Phone AR codebase. All videos load metadata only and play on hover or click.</div>
+    <div class="status-note">Updated December 30, 2026 &mdash; Synced with Vermeer SIGGRAPH manuscript (&pi;&#8308; primary reconstruction + Pi3X fallback) and live Phone AR codebase. All videos load metadata only and play on hover or click.</div>
   </div>
 </header>
 
@@ -757,6 +757,7 @@
       <button type="button" role="tab" id="tab-btn-data-io" aria-controls="tab-data-io" aria-selected="false" class="tab-btn" data-tab="data-io" onclick="switchTab('data-io')">Data &amp; Model I/O</button>
       <button type="button" role="tab" id="tab-btn-results" aria-controls="tab-results" aria-selected="false" class="tab-btn" data-tab="results" onclick="switchTab('results')">Results</button>
       <button type="button" role="tab" id="tab-btn-playroom" aria-controls="tab-playroom" aria-selected="false" class="tab-btn" data-tab="playroom" onclick="switchTab('playroom')">Playroom</button>
+      <button type="button" role="tab" id="tab-btn-app-guide" aria-controls="tab-app-guide" aria-selected="false" class="tab-btn" data-tab="app-guide" onclick="switchTab('app-guide')">App Guide</button>
       <button type="button" role="tab" id="tab-btn-appendix" aria-controls="tab-appendix" aria-selected="false" class="tab-btn" data-tab="appendix" onclick="switchTab('appendix')">Appendix</button>
       <button type="button" role="tab" id="tab-btn-failures" aria-controls="tab-failures" aria-selected="false" class="tab-btn" data-tab="failures" onclick="switchTab('failures')">Failure Cases</button>
       <button type="button" role="tab" id="tab-btn-ideas" aria-controls="tab-ideas" aria-selected="false" class="tab-btn" data-tab="ideas" onclick="switchTab('ideas')">Scrum Board</button>
@@ -3415,6 +3416,368 @@ Execute a full paper-grade comparative &amp; systems sprint: (1) benchmark direc
 2. **Spatially-Varying Room Lighting &amp; Track A NeuralRT v1:** 0.03 ms SV-HDR field + 135 FPS NeuralRT v1 (38.5 dB clean PSNR, 430x faster than Oxford PIXLRelight at 3.21 s/frame).
 3. **Track B NVIDIA 3DGRUT:** Hybrid Gaussian-mesh ray tracing across 3 ScanNet++ rooms at ~50 FPS (1-pass) / ~28 FPS (4x MSAA).
 </pre>
+    </div>
+  </div>
+
+  <!-- ==================== TAB: APP INTERNALS VISUAL GUIDE ==================== -->
+  <div id="tab-app-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-app-guide" hidden>
+    <div class="abstract-box">
+      <h2 class="title" style="text-align:left;font-size:1.30rem;margin-bottom:8px;">Phone AR Internals: Progressive SLAM, Scan-Only Lighting &amp; Photo-to-3D Assets</h2>
+      <p>
+        This guide documents three Phone AR engineering choices that go beyond the core Vermeer manuscript:
+        <strong>(1) progressive room growth</strong> stitching new frames onto a live scan via <code>&pi;&#8308;</code>, pose/depth-conditioned <code>Pi3X</code> anchor submaps, and 7-DoF surface refinement;
+        <strong>(2) scan-only lighting</strong> estimating shadows and reflections from room photos without known bulb coordinates; and
+        <strong>(3) single-photo asset completion &amp; PBR relighting</strong> explaining why we retain <code>SAM 3D Objects</code> over <code>TRELLIS.2</code> and <code>Kandinsky3D</code>.
+      </p>
+    </div>
+
+    <!-- GUIDE 1: PROGRESSIVE FEED-FORWARD SLAM -->
+    <div class="section-block">
+      <h2 class="title">1. Progressive Room SLAM: How New Views Grow the Twin Without Moving Pinned Furniture</h2>
+      <p>
+        A naive sliding window overwrites old views after 16 frames and inherits ARCore vertical drift (~12 cm over 17 min). Instead, the Phone AR backend (<code>server.py</code> + <code>room_extension.py</code>) splits room capture into a fast initial <code>&pi;&#8308;</code> full-room build and an anchor-locked progressive extension loop:
+      </p>
+
+      <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:18px;margin:16px 0;overflow-x:auto;">
+        <svg viewBox="0 0 1080 315" width="100%" role="img" aria-label="Diagram of Vermeer Phone AR progressive feed-forward SLAM pipeline">
+          <defs>
+            <marker id="ag-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="ag-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+
+          <text x="16" y="24" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="600" fill="#0f172a">Stage A &mdash; Initial Room Build (1st Scan)</text>
+
+          <rect x="16" y="38" width="170" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="101" y="61" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Auto-Scan Frames</text>
+          <text x="101" y="80" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">YOLO11s person gate</text>
+          <text x="101" y="96" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#64748b">5&ndash;16 diverse views</text>
+
+          <line x1="186" y1="75" x2="222" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#ag-arr)"/>
+
+          <rect x="226" y="34" width="246" height="82" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="349" y="56" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">&ge;12 views: &pi;&#8308; (Primary, 2.7 GB)</text>
+          <text x="349" y="74" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#1e40af">2.95 s, Free-Pose F1 0.616 (#1)</text>
+          <line x1="242" y1="84" x2="456" y2="84" stroke="#bfdbfe" stroke-width="1"/>
+          <text x="349" y="101" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">&lt;12 views: Pi3X + ARCore poses (no flips)</text>
+
+          <line x1="472" y1="75" x2="508" y2="75" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ag-arr-blue)"/>
+
+          <rect x="512" y="38" width="224" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="624" y="61" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Metric Frame Alignment</text>
+          <text x="624" y="80" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Gated 7-DoF Umeyama Sim(3)</text>
+          <text x="624" y="96" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#64748b">3&deg; / 10 cm ARCore check</text>
+
+          <line x1="736" y1="75" x2="772" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#ag-arr)"/>
+
+          <rect x="776" y="38" width="286" height="74" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+          <text x="919" y="61" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#14532d">Stored Room Keyframe Bank</text>
+          <text x="919" y="80" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#166534">Per-view depth + pose + floor y = 0</text>
+          <text x="919" y="96" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#15803d">up to MAX_ROOM_VIEWS = 80</text>
+
+          <line x1="16" y1="142" x2="1062" y2="142" stroke="#e2e8f0" stroke-dasharray="5 4"/>
+
+          <text x="16" y="168" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="600" fill="#0f172a">Stage B &mdash; Progressive Room Growth (Adding New Corners via room_extension.py)</text>
+
+          <rect x="16" y="184" width="188" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="110" y="206" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0f172a">1. Pick 5 Nearest Anchors</text>
+          <text x="110" y="224" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Up to 10 new photos +</text>
+          <text x="110" y="240" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">5 closest stored views</text>
+          <text x="110" y="260" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#64748b">choose_anchors()</text>
+
+          <line x1="204" y1="230" x2="232" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#ag-arr)"/>
+
+          <rect x="236" y="184" width="208" height="92" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+          <text x="340" y="206" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">2. Conditioned Submap</text>
+          <text x="340" y="224" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Pi3X conditioned on anchor</text>
+          <text x="340" y="240" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">poses, K &amp; depth maps</text>
+          <text x="340" y="260" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1d4ed8">5 anchors + 10 new</text>
+
+          <line x1="444" y1="230" x2="472" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#ag-arr)"/>
+
+          <rect x="476" y="184" width="188" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="570" y="206" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0f172a">3. IRLS Sim(3) Stitch</text>
+          <text x="570" y="224" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">~12,500 same-pixel anchor</text>
+          <text x="570" y="240" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">3D matches; gate &le;8 cm</text>
+          <text x="570" y="260" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#64748b">align_by_anchors()</text>
+
+          <line x1="664" y1="230" x2="692" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#ag-arr)"/>
+
+          <rect x="696" y="184" width="180" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="786" y="206" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0f172a">4. 7-DoF Surface BA</text>
+          <text x="786" y="224" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Point-to-plane + floor y=0</text>
+          <text x="786" y="240" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Old views locked (pins stay)</text>
+          <text x="786" y="260" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#64748b">refine_views(fixed=old)</text>
+
+          <line x1="876" y1="230" x2="904" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#ag-arr)"/>
+
+          <rect x="908" y="184" width="154" height="92" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+          <text x="985" y="206" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#14532d">5. Clean Fusion</text>
+          <text x="985" y="224" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#166534">Visibility carving +</text>
+          <text x="985" y="240" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#166534">SpotLess recolor +</text>
+          <text x="985" y="260" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#15803d">4.5 cm TSDF mesh</text>
+
+          <text x="16" y="302" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#64748b">Why Pi3X for Stage B? &pi;&#8308; excels at full unposed builds (&ge;12 views, 2.7 GB VRAM) but has no pose/depth conditioning input; Pi3X natively conditions on anchor poses and depths.</text>
+        </svg>
+      </div>
+
+      <h3 class="subtitle">Audit Against Recent 2025&ndash;2026 Feed-Forward SLAM Literature</h3>
+      <div class="table-wrap scroll-quiet">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Submap Alignment</th>
+              <th>Loop Closure</th>
+              <th>Update Cadence</th>
+              <th>Honest Verdict vs. Our Phone App</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ours-row">
+              <td><strong>Our App (&pi;&#8308; + Pi3X Anchor Submaps)</strong></td>
+              <td>IRLS 7-DoF Sim(3) on ~12.5k shared anchor pixels + 7-DoF point-to-plane BA + floor plane</td>
+              <td>Local via 5 nearest stored anchors; old prefix locked so AR pins never shift</td>
+              <td>Chunked (10 new + 5 anchors, ~2.5 s GPU)</td>
+              <td><strong>Near-optimal for single rooms (15&ndash;80 views).</strong> Calibrated phone intrinsics and floor constraint prevent drift; lacks multi-room global loop relaxation.</td>
+            </tr>
+            <tr>
+              <td><strong>MASt3R-SLAM</strong> (2025)</td>
+              <td>Dense ray/pointmap 7-DoF Sim(3) Gauss-Newton factor graph</td>
+              <td>Full global pose-graph loop closure across all keyframes</td>
+              <td>Online per-frame (~15 FPS)</td>
+              <td>Better for long multi-room hallways; our anchor-conditioned 15-view <code>Pi3X</code> submap gives stronger local room geometry than 2-view MASt3R.</td>
+            </tr>
+            <tr>
+              <td><strong>VGGT-SLAM / 2.0</strong> (2025&ndash;26)</td>
+              <td>15-DoF SL(4) projective manifold (v1) &rarr; stabilized factor graph + VGGT attention loops (v2)</td>
+              <td>Training-free VGGT attention descriptor loop closure</td>
+              <td>Submap chunks</td>
+              <td>SL(4) is needed only for uncalibrated cameras; our phones supply calibrated intrinsics + gravity + floor plane, making 7-DoF Sim(3) cleaner and immune to planar wall degeneracy.</td>
+            </tr>
+            <tr>
+              <td><strong>SLAM3R</strong> (2025)</td>
+              <td>Sliding-window local clips registered via feed-forward Local-to-World head</td>
+              <td>No global pose-graph loop closure</td>
+              <td>Streaming window</td>
+              <td>Similar chunk strategy, but our explicit IRLS Sim(3) + floor-leveled Gauss-Newton BA + visibility carving enforces tighter floor flatness and removes moving people.</td>
+            </tr>
+            <tr>
+              <td><strong>CUT3R / StreamVGGT</strong> (2025&ndash;26)</td>
+              <td>Persistent recurrent state / causal KV-cache (no submap stitch)</td>
+              <td>Implicit memory only (slow drift over long loops)</td>
+              <td>Online streaming (10&ndash;25 FPS)</td>
+              <td>Lower per-frame latency, but weaker global multi-view consistency than full-attention <code>&pi;&#8308;</code>/<code>Pi3X</code>; promising future live-preview tier.</td>
+            </tr>
+            <tr>
+              <td><strong>SING3R-SLAM / MASt3R-GS</strong> (2025)</td>
+              <td>Submap alignment initializing a differentiable 3D Gaussian map</td>
+              <td>Global Sim(3) + photometric Gaussian BA</td>
+              <td>Online GPU optimization</td>
+              <td>Gives photorealistic 3D preview instead of voxel point cloud + TSDF, at higher per-room GPU cost.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GUIDE 2: HOW LIGHTS, SHADOWS & REFLECTIONS WORK FROM JUST A PHONE SCAN -->
+    <div class="section-block">
+      <h2 class="title">2. How Lighting, Shadows &amp; Reflections Work From Just Phone Photos</h2>
+      <p>
+        A common question: <em>if the user only scans the room and we do not know where the ceiling lamps or windows are beforehand, how does an inserted armchair or flying eagle get believable shadows and reflections?</em>
+        The short answer is that <strong>we never assume known bulb coordinates during real-room scanning or AR insertion</strong>. Instead, we turn the reconstructed 3D colored point cloud itself into a 360&deg; light probe &mdash; and fall back safely to soft overhead lighting whenever the ceiling was never filmed.
+      </p>
+
+      <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:18px;margin:16px 0;overflow-x:auto;">
+        <svg viewBox="0 0 1080 335" width="100%" role="img" aria-label="Diagram of scan-only room light estimation, overhead fallback, and PBR reflection pipeline">
+          <defs>
+            <marker id="lt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="lt-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+            </marker>
+            <marker id="lt-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+            </marker>
+          </defs>
+
+          <rect x="16" y="70" width="194" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="113" y="95" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#0f172a">1. Virtual 360&deg; Probe</text>
+          <text x="113" y="114" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Project ~35k 3D scan points</text>
+          <text x="113" y="130" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">onto 96&times;48 sphere at</text>
+          <text x="113" y="146" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">0.95 m above room floor</text>
+          <text x="113" y="170" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#64748b">sh_probes.py</text>
+
+          <line x1="210" y1="129" x2="244" y2="129" stroke="#475569" stroke-width="1.5" marker-end="url(#lt-arr)"/>
+
+          <rect x="248" y="70" width="212" height="118" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+          <text x="354" y="95" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">2. HDR Lift &amp; Exposure</text>
+          <text x="354" y="114" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Boost clipped highlights</text>
+          <text x="354" y="130" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">(lum &gt; 0.86; ceiling 2.5&times;)</text>
+          <text x="354" y="146" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Measure median room_luma</text>
+          <text x="354" y="170" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1d4ed8">dim room stays dim</text>
+
+          <line x1="460" y1="96" x2="516" y2="54" stroke="#15803d" stroke-width="1.5" marker-end="url(#lt-arr-green)"/>
+          <line x1="460" y1="129" x2="516" y2="152" stroke="#b45309" stroke-width="1.5" marker-end="url(#lt-arr-warn)"/>
+          <line x1="460" y1="164" x2="516" y2="254" stroke="#475569" stroke-width="1.5" marker-end="url(#lt-arr)"/>
+
+          <rect x="520" y="16" width="276" height="82" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+          <text x="658" y="37" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="600" fill="#14532d">3a. Ceiling / Window Filmed (upper cov &ge; 22%)</text>
+          <text x="658" y="55" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#166534">Peak direction (&ge;29&deg; elev) + color temp</text>
+          <text x="658" y="72" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#15803d">2048&sup2; PCF shadow, radius 4.5, op 0.38&ndash;0.58</text>
+
+          <rect x="520" y="114" width="276" height="82" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+          <text x="658" y="135" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="600" fill="#78350f">3b. Ceiling Unfilmed (Safe Overhead Fallback)</text>
+          <text x="658" y="153" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#92400e">Never guesses a lamp from a bright wall patch;</text>
+          <text x="658" y="170" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#b45309">straight-down key, soft radius 7.5, op &le;0.38</text>
+
+          <rect x="520" y="212" width="276" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="658" y="233" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">3c. Hole-Filled 360&deg; Room IBL (Always Active)</text>
+          <text x="658" y="251" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">Inpaint gaps from room upper/lower means,</text>
+          <text x="658" y="267" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#475569">wrap-blur, flip yaw &rarr; Three.js PMREM envMap</text>
+          <text x="658" y="285" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#64748b">synced to worldRoot quaternion yaw</text>
+
+          <line x1="796" y1="57" x2="842" y2="132" stroke="#15803d" stroke-width="1.4" marker-end="url(#lt-arr-green)"/>
+          <line x1="796" y1="155" x2="842" y2="155" stroke="#b45309" stroke-width="1.4" marker-end="url(#lt-arr-warn)"/>
+          <line x1="796" y1="255" x2="842" y2="178" stroke="#475569" stroke-width="1.4" marker-end="url(#lt-arr)"/>
+
+          <rect x="846" y="88" width="218" height="134" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="955" y="112" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">4. Shaded Armchair &amp; Eagle</text>
+          <text x="955" y="133" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#1e40af">&bull; Real room-tinted reflections</text>
+          <text x="955" y="151" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#1e40af">&bull; Exposure matched to room</text>
+          <text x="955" y="169" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#1e40af">&bull; Grounded floor shadow</text>
+          <text x="955" y="187" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#1e40af">&bull; No double-counted hemi</text>
+          <text x="955" y="207" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#475569">60 FPS WebGL / WebXR</text>
+
+          <text x="16" y="322" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#64748b">Code path: server.py:_estimate_room_lighting() (v3) &rarr; sh_probes.py:{render_pointcloud_local_envmap, extract_dominant_lights} &rarr; app.js:applyRoomEnvironmentMap().</text>
+        </svg>
+      </div>
+
+      <h3 class="subtitle">Why Paper RQ3 Knows Lamp Positions While Real Room Scans Do Not</h3>
+      <div class="table-wrap scroll-quiet">
+        <table>
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Are Light Positions Known?</th>
+              <th>What Is Physically Grounded</th>
+              <th>What Is Approximated (Honest Limit)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phone AR App</strong> (inserted armchair, flying Eagle)</td>
+              <td><strong>No</strong> &mdash; inferred from scan point cloud only</td>
+              <td>Room-wide 360&deg; PBR reflection map (<code>PMREM</code>), measured brightness/exposure, color temperature, and dominant upper-hemisphere shadow direction when filmed</td>
+              <td>One far-field directional key light (no 3D local bulb triangulation per corner); soft straight-down overhead fallback if ceiling unfilmed; shadows land on floor catcher plane, not walls/sofas; 62 KB irradiance grid not wired on phone yet</td>
+            </tr>
+            <tr>
+              <td><strong>Vermeer Desktop 3DGRUT</strong> (paper RQ2, Teaser, Fig. 5)</td>
+              <td><strong>No</strong> &mdash; same scan-driven <code>sh_probes</code> + Mask2Former window portals</td>
+              <td>Multi-light directional + ambient occlusion shadows (<code>MeshSoftShadowField</code>), true ray-traced glossy floor reflections of the inserted mesh, and ray-traced glass/water refraction of the captured 3D Gaussians</td>
+              <td>Shadow darkness strength (<code>&kappa;_D, &kappa;_A</code>) is hand-tuned because SDR photos do not reveal the exact direct-to-ambient ratio of unseen fixtures; shadows cast onto floor only</td>
+            </tr>
+            <tr>
+              <td><strong>Vermeer New-Lamp Relighting</strong> (paper RQ3 Mitsuba 3 &amp; synthetic)</td>
+              <td><strong>Yes &mdash; for the NEW lamp only</strong> (the user places it)</td>
+              <td>Exact linear light transport: <code>L_total = &alpha; L_captured + L_new_lamp</code>. Direct shadows + 62 KB 6-bounce irradiance grid are computed on the room mesh with DINOv2-L/14 predicted materials without needing to invert the original room&apos;s unseen lights</td>
+              <td>Original room lights remain baked in <code>L_captured</code>; only the added lamp or detected window portal is simulated dynamically</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GUIDE 3: PHOTO-TO-3D ASSET COMPLETION & PBR BENCHMARK -->
+    <div class="section-block">
+      <h2 class="title">3. Single-Photo Asset Completion &amp; PBR Relighting: SAM 3D vs. TRELLIS.2 vs. Kandinsky3D</h2>
+      <p>
+        Both custom photo-to-3D insertion and background Rearrange object completion rebuild partially occluded furniture from real room cutouts. To test whether newer PBR generators improve relighting over vertex-colored <code>SAM 3D Objects</code>, we ran a matched benchmark on an NVIDIA RTX 6000 Ada (48&nbsp;GB) across six real cluttered indoor cutouts (<code>floor_lamp</code>, <code>dining_chair</code>, <code>fruit_basket</code>, <code>table_lamp</code>, <code>red_office_chair</code>, <code>blue_office_chair</code>), including a hybrid arm that pairs <code>SAM 3D</code> geometry with <code>Kandinsky3D-tex</code> 2048&sup2; PBR textures, followed by 4-rig Blender 4.2 Cycles relighting (neutral, warm right 2700&nbsp;K, cool left 6500&nbsp;K, grazing rim).
+      </p>
+
+      <div class="table-wrap scroll-quiet">
+        <table>
+          <thead>
+            <tr>
+              <th>Backend (RTX 6000 Ada)</th>
+              <th>Success</th>
+              <th>Mean Time / Obj</th>
+              <th>Peak VRAM</th>
+              <th>DINOv2 (Best / 4-View)</th>
+              <th>GLB Roughness Std</th>
+              <th>GLB Metallic &gt; 0.3</th>
+              <th>Cycles L/R Contrast</th>
+              <th>Cycles Chrom Shift</th>
+              <th>Verdict on Occluded Room Cutouts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ours-row">
+              <td><strong>SAM 3D Objects</strong> (retained)</td>
+              <td class="num"><strong>6 / 6</strong></td>
+              <td class="num"><strong>9.5 s</strong></td>
+              <td class="num">19.6 GB</td>
+              <td class="num"><strong>0.528 / 0.477</strong></td>
+              <td class="num">0.000</td>
+              <td class="num">0.0%</td>
+              <td class="num"><strong>0.347</strong></td>
+              <td class="num">0.144</td>
+              <td>Only model that amodally completes full 4-legged chairs, bowls &amp; lampshades; strongest directional Cycles relighting</td>
+            </tr>
+            <tr>
+              <td><strong>TRELLIS.2-4B</strong> (<code>512</code> PBR)</td>
+              <td class="num">5 / 6</td>
+              <td class="num">64.4 s</td>
+              <td class="num">2.8 GB*</td>
+              <td class="num">0.470 / 0.381</td>
+              <td class="num"><strong>0.071</strong></td>
+              <td class="num">16.3%</td>
+              <td class="num">0.171</td>
+              <td class="num">0.171</td>
+              <td>Clean metal/matte split on <code>floor_lamp</code>, but flat matte (<code>rough=1.0</code>) on chairs, fails amodal completion, CuMesh crash on <code>table_lamp</code></td>
+            </tr>
+            <tr>
+              <td><strong>Kandinsky3D</strong> (Geo + Tex)</td>
+              <td class="num">5 / 6</td>
+              <td class="num">412.0 s</td>
+              <td class="num">24.6 GB</td>
+              <td class="num">0.506 / 0.423</td>
+              <td class="num">0.028</td>
+              <td class="num">88.6%</td>
+              <td class="num">0.100</td>
+              <td class="num"><strong>0.177</strong></td>
+              <td>43&times; slower (~6.9 min/obj), <code>xatlas</code> 300 s timeout on <code>fruit_basket</code>, extrudes partial cutouts, severe metallic over-prediction</td>
+            </tr>
+            <tr>
+              <td><strong>SAM 3D + Kandinsky3D-tex</strong></td>
+              <td class="num"><strong>6 / 6</strong></td>
+              <td class="num">93.7 s</td>
+              <td class="num">24.6 GB</td>
+              <td class="num">0.522 / 0.465</td>
+              <td class="num">0.067</td>
+              <td class="num">100.0%</td>
+              <td class="num">0.258</td>
+              <td class="num">0.060</td>
+              <td>Sharper base-color textures on SAM 3D geometry, but predicts <code>metallic = 0.77&ndash;1.00</code> on fabric, wood &amp; wicker, darkening diffuse relighting</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:8px;">
+        *TRELLIS.2 peak VRAM reports PyTorch allocated memory under low-VRAM CPU offload; warm per-object runtime is 19&ndash;25 s. Kandinsky3D-tex ran with official Blender 4.1.1 after confirming Blender 4.2 AOV naming breaks its six-view shader export. Roughness and metallic statistics are measured directly on the exported glTF <code>metallicRoughnessTexture</code> channels (<code>G</code> roughness, <code>B</code> metallic).
+      </p>
+
+      <figure style="margin:18px 0 0;">
+        <img src="assets/figures/photo3d_pbr_comparison.png" loading="lazy" alt="Side-by-side neutral Cycles renders comparing SAM 3D Objects, TRELLIS.2, Kandinsky3D, and SAM 3D plus Kandinsky3D-tex on six real occluded indoor cutouts" style="width:100%;height:auto;border:1px solid var(--border);border-radius:8px;display:block;">
+        <figcaption style="font-size:0.88rem;color:var(--text-muted);margin-top:8px;">
+          <strong>Matched 6-object bakeoff on real occluded indoor cutouts.</strong> Columns left to right: input mask crop, <code>SAM 3D Objects</code>, <code>TRELLIS.2-4B</code>, <code>Kandinsky3D</code> (Geo+Tex), and <code>SAM 3D + Kandinsky3D-tex</code>. Only <code>SAM 3D Objects</code> reliably hallucinates complete occluded legs, seats, and vessels in ~9.5 s; <code>TRELLIS.2</code> and <code>Kandinsky3D-geo</code> extrude the partial mask boundary, and <code>Kandinsky3D-tex</code> over-predicts metallic values (0.77&ndash;1.00) on diffuse furniture, weakening warm/cool directional Cycles relighting. We therefore retain <code>SAM 3D Objects</code> for both Phone AR and Playroom asset generation.
+        </figcaption>
+      </figure>
     </div>
   </div>
 
